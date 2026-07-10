@@ -1,0 +1,71 @@
+﻿l_english:
+ # Replace the old SIA_founding_frontier.500-.520 Hudson localization keys with this block.
+
+ SIA_frontier_settle_up_hudson: "Settle Up the Hudson"
+ SIA_frontier_settle_up_hudson_desc: "Complete Manhatta Province by settling Tappan and Nochpeem, securing Manhattan's western crossing, inland approaches, farms, woodlands, and local administration."
+
+ SIA_reference_tooltip_location_tappan: "Tappan\nThe western-shore settlement of Manhatta Province, directly across the river from Manhattan."
+ SIA_reference_tooltip_location_nochpeem: "Nochpeem\nThe inland settlement of Manhatta Province, covering the roads, fields, and woodlands immediately beyond Manhattan."
+
+ SIA_founding_frontier.500.title: "The Country Beyond Manhattan"
+ SIA_founding_frontier.500.desc: "Manhattan is established, but its own province is not yet whole. Across the river lies Tappan, the natural western landing and crossing point. Beyond the settled edge lies Nochpeem, commanding the nearest inland roads, fields, and woodlands. Before we look farther up the river, these lands must be settled and tied directly to the capital."
+ SIA_founding_frontier.500.a: "Establish ferries, landings, and regular crossings."
+ SIA_founding_frontier.500.a.tt: "Organizes Tappan and Nochpeem around crossings and markets. Tappan receives additional #TOOLTIP:SIA_building_tooltip_market_village #high Market Village#!#! development, Nochpeem receives a #TOOLTIP:SIA_building_tooltip_market_village #high Market Village#!#!, and both ultimately receive #TOOLTIP:SIA_static_modifier_tooltip_SIA_manhattan_ferry_network #high Manhatta Ferry Network#!#!."
+ SIA_founding_frontier.500.b: "Lay out farms to provision the capital."
+ SIA_founding_frontier.500.b.tt: "Organizes Tappan and Nochpeem around food production. Both gain terrain-appropriate fields, pasture, or hunting development and ultimately receive #TOOLTIP:SIA_static_modifier_tooltip_SIA_manhattan_provisioning_district #high Manhatta Provisioning District#!#!."
+ SIA_founding_frontier.500.c: "Mark woodland claims and working paths."
+ SIA_founding_frontier.500.c.tt: "Organizes Tappan and Nochpeem around lumber and woodland production. Both gain terrain-appropriate #TOOLTIP:SIA_building_tooltip_lumber_mill #high Lumber Mill#!#! or #TOOLTIP:SIA_building_tooltip_sia_hunting_trapping_camp #high Hunting/Trapping Camp#!#! development and ultimately receive #TOOLTIP:SIA_static_modifier_tooltip_SIA_manhattan_woodland_claims #high Manhatta Woodland Claims#!#!."
+ SIA_founding_frontier.500.d: "Secure the approaches with watches and musters."
+ SIA_founding_frontier.500.d.tt: "Organizes Tappan and Nochpeem around patrols, warnings, and local musters. Their settlement packages emphasize markets, scouts, and hunting paths, and both ultimately receive #TOOLTIP:SIA_static_modifier_tooltip_SIA_manhattan_provincial_watch #high Manhatta Provincial Watch#!#!."
+
+ SIA_founding_frontier.501.title: "Tappan and the Western Shore"
+ SIA_founding_frontier.501.desc: "Tappan lies across the broad river from Manhattan, close enough that the two shores share boats, rumors, labor, and danger. Permanent settlement here will secure the western landing, regularize the crossing, and place the riverbank opposite the capital under firm authority."
+ SIA_founding_frontier.501.a: "Establish the western shore."
+ SIA_founding_frontier.501.a.tt: "Transfers #TOOLTIP:SIA_reference_tooltip_location_tappan #high Tappan#!#!, moves settlers from Manhattan, expands its local raw-material capacity by one level, and builds at least one #TOOLTIP:SIA_building_tooltip_market_village #high Market Village#!#! plus the selected policy's additional development."
+
+ SIA_founding_frontier.502.title: "Nochpeem and the Inland Approaches"
+ SIA_founding_frontier.502.desc: "Nochpeem commands the country immediately beyond Manhattan's settled edge. Its paths lead toward nearby fields and woodland, while every inland traveler approaching the capital must pass through its country. A permanent settlement will close the gap between Manhattan and its own hinterland."
+ SIA_founding_frontier.502.a: "Secure the inland approaches."
+ SIA_founding_frontier.502.a.tt: "Transfers #TOOLTIP:SIA_reference_tooltip_location_nochpeem #high Nochpeem#!#!, moves settlers from Manhattan, expands its local raw-material capacity by one level, and adds terrain-appropriate agricultural, pastoral, or hunting development plus the selected policy's additional building."
+
+ SIA_founding_frontier.503.title: "Manhatta Province Made Whole"
+ SIA_founding_frontier.503.desc: "Manhattan, Tappan, and Nochpeem now form a single settled and administered province. The capital is no longer an island settlement surrounded by uncertain approaches. Ferries cross under regular authority, roads lead into governed country, and nearby farms and woodlands answer to Manhattan's administration."
+ SIA_founding_frontier.503.a: "The home province is whole."
+ SIA_founding_frontier.503.a.tt: "Integrates #TOOLTIP:SIA_reference_tooltip_location_tappan #high Tappan#!#! and #TOOLTIP:SIA_reference_tooltip_location_nochpeem #high Nochpeem#!#!, sets their control to maximum, applies #TOOLTIP:SIA_static_modifier_tooltip_SIA_manhattan_provincial_center #high Manhatta Provincial Center#!#! to Manhattan, and applies the selected provincial modifier to both settlements."
+
+ # Static-modifier display names and descriptions
+ SIA_manhattan_ferry_network: "Manhatta Ferry Network"
+ SIA_manhattan_ferry_network_desc: "Regular landings, ferries, market days, and maintained approaches bind Tappan and Nochpeem directly to Manhattan."
+ STATIC_MODIFIER_NAME_SIA_manhattan_ferry_network: "Manhatta Ferry Network"
+ STATIC_MODIFIER_DESC_SIA_manhattan_ferry_network: "Regular landings, ferries, market days, and maintained approaches bind Tappan and Nochpeem directly to Manhattan."
+ SIA_static_modifier_tooltip_SIA_manhattan_ferry_network: "$SIA_manhattan_ferry_network$\n$SIA_manhattan_ferry_network_desc$\n\n#high Modifier effects:#!\n- Local Market Access: +0.015\n- Local Supply Limit Modifier: +0.01\n- Local Distance From Capital Speed Propagation: +0.015"
+
+ SIA_manhattan_provisioning_district: "Manhatta Provisioning District"
+ SIA_manhattan_provisioning_district_desc: "Nearby fields, pasture, hunting grounds, and settlement obligations are organized to feed Manhattan and support a growing provincial population."
+ STATIC_MODIFIER_NAME_SIA_manhattan_provisioning_district: "Manhatta Provisioning District"
+ STATIC_MODIFIER_DESC_SIA_manhattan_provisioning_district: "Nearby fields, pasture, hunting grounds, and settlement obligations are organized to feed Manhattan and support a growing provincial population."
+ SIA_static_modifier_tooltip_SIA_manhattan_provisioning_district: "$SIA_manhattan_provisioning_district$\n$SIA_manhattan_provisioning_district_desc$\n\n#high Modifier effects:#!\n- Local Monthly Food Modifier: +0.015\n- Local Population Capacity Modifier: +0.015\n- Local Monthly Prosperity: +0.005"
+
+ SIA_manhattan_woodland_claims: "Manhatta Woodland Claims"
+ SIA_manhattan_woodland_claims_desc: "Surveyed woodlots, marked claims, hunting paths, and working roads turn the province's nearby woodland into a dependable source of materials."
+ STATIC_MODIFIER_NAME_SIA_manhattan_woodland_claims: "Manhatta Woodland Claims"
+ STATIC_MODIFIER_DESC_SIA_manhattan_woodland_claims: "Surveyed woodlots, marked claims, hunting paths, and working roads turn the province's nearby woodland into a dependable source of materials."
+ SIA_static_modifier_tooltip_SIA_manhattan_woodland_claims: "$SIA_manhattan_woodland_claims$\n$SIA_manhattan_woodland_claims_desc$\n\n#high Modifier effects:#!\n- Local Lumber Output Modifier: +0.015\n- Local Raw Material Output: +0.005\n- Local Construction Speed: +0.005"
+
+ SIA_manhattan_provincial_watch: "Manhatta Provincial Watch"
+ SIA_manhattan_provincial_watch_desc: "Watch points, patrol paths, warning procedures, and local musters secure the western crossing and inland approaches to Manhattan."
+ STATIC_MODIFIER_NAME_SIA_manhattan_provincial_watch: "Manhatta Provincial Watch"
+ STATIC_MODIFIER_DESC_SIA_manhattan_provincial_watch: "Watch points, patrol paths, warning procedures, and local musters secure the western crossing and inland approaches to Manhattan."
+ SIA_static_modifier_tooltip_SIA_manhattan_provincial_watch: "$SIA_manhattan_provincial_watch$\n$SIA_manhattan_provincial_watch_desc$\n\n#high Modifier effects:#!\n- Local Monthly Control: +0.01\n- Local Garrison Growth: +0.01\n- Local Supply Limit Modifier: +0.005"
+
+ SIA_manhattan_provincial_center: "Manhatta Provincial Center"
+ SIA_manhattan_provincial_center_desc: "With Tappan and Nochpeem settled, Manhattan functions as the recognized administrative, commercial, and transport center of a complete home province."
+ STATIC_MODIFIER_NAME_SIA_manhattan_provincial_center: "Manhatta Provincial Center"
+ STATIC_MODIFIER_DESC_SIA_manhattan_provincial_center: "With Tappan and Nochpeem settled, Manhattan functions as the recognized administrative, commercial, and transport center of a complete home province."
+ SIA_static_modifier_tooltip_SIA_manhattan_provincial_center: "$SIA_manhattan_provincial_center$\n$SIA_manhattan_provincial_center_desc$\n\n#high Modifier effects:#!\n- Local Market Access: +0.01\n- Local Monthly Prosperity: +0.005\n- Local Distance From Capital Speed Propagation: +0.015"
+
+ # Later-chain wording revised to treat Tappan/Nochpeem as the home province, not an upriver outer county.
+ SIA_frontier_link_outer_settlements_desc: "Link Manhatta's western shore and inland approaches with Long Island, the Connecticut shore, and Raritan through ferries, roads, markets, and patrol routes."
+ SIA_founding_frontier.700.desc: "The frontier no longer points in a single direction. Tappan and Nochpeem complete the capital's home province. Long Island has its farms, commons, and shore stations. The Quinnipiac shore has its Sound crossings and inland paths. Raritan has its mainland roads, salt, copper, and river landings. These places are ours, but they are not yet joined into one working network."
+ SIA_frontier_charter_outer_counties_desc: "Turn Long Island, the Connecticut shore, and Raritan into formal outer counties with courts, sheriffs, land records, road duties, ferry obligations, market rules, and recognized local authority."
+ SIA_founding_frontier.800.desc: "The outer country is no longer a scattering of settlements. Long Island, the Quinnipiac shore, and Raritan are linked to Manhattan by ferries, roads, markets, patrols, and records, while Tappan and Nochpeem form part of the capital's own province. Yet a linked frontier is not the same as a governed country. The time has come to decide what kind of county government will bind the true outer settlements together."

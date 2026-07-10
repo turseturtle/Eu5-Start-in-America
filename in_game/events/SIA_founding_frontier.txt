@@ -986,8 +986,13 @@ scripted_effect SIA_frontier_add_integrated_settlement_combined_if_owned = {
     }
 }
 
+scripted_effect SIA_manhattan_hudson_clear_for_foundation_consolidation = {
+    SIA_manhattan_hudson_clear_modifiers = yes
+}
+
 scripted_effect SIA_frontier_apply_foundation_combined_modifiers = {
     SIA_frontier_clear_all_foundation_modifiers = yes
+    SIA_manhattan_hudson_clear_for_foundation_consolidation = yes
 
     location:manhattan = {
         add_location_modifier = {
@@ -1007,14 +1012,8 @@ scripted_effect SIA_frontier_apply_foundation_combined_modifiers = {
     location:raritan = { SIA_frontier_add_integrated_settlement_combined_if_owned = yes }
     location:navisink = { SIA_frontier_add_integrated_settlement_combined_if_owned = yes }
     location:piscopeek = { SIA_frontier_add_integrated_settlement_combined_if_owned = yes }
-    location:poughkeepsie = { SIA_frontier_add_integrated_settlement_combined_if_owned = yes }
-    location:ponkhockie = { SIA_frontier_add_integrated_settlement_combined_if_owned = yes }
-    location:minisink = { SIA_frontier_add_integrated_settlement_combined_if_owned = yes }
-    location:kitchawanc = { SIA_frontier_add_integrated_settlement_combined_if_owned = yes }
-    location:mahicannituck = { SIA_frontier_add_integrated_settlement_combined_if_owned = yes }
-    location:horicon = { SIA_frontier_add_integrated_settlement_combined_if_owned = yes }
-    location:esquatak = { SIA_frontier_add_integrated_settlement_combined_if_owned = yes }
-    location:lenape = { SIA_frontier_add_integrated_settlement_combined_if_owned = yes }
+    location:tappan = { SIA_frontier_add_integrated_settlement_combined_if_owned = yes }
+    location:nochpeem = { SIA_frontier_add_integrated_settlement_combined_if_owned = yes }
 }
 
 
@@ -4488,114 +4487,40 @@ scripted_trigger SIA_hudson_event_trigger = {
     }
 }
 
+# Settle Up the Hudson now completes Manhattan Province only:
+# Manhattan, Tappan, and Nochpeem.
 scripted_effect SIA_hudson_clean_policy_variables = {
+    # Current policies
+    remove_variable = SIA_hudson_policy_crossings
+    remove_variable = SIA_hudson_policy_farms
+    remove_variable = SIA_hudson_policy_woodlands
+    remove_variable = SIA_hudson_policy_watch
+
+    # Obsolete policies, removed for save compatibility
     remove_variable = SIA_hudson_policy_landings
     remove_variable = SIA_hudson_policy_timber
     remove_variable = SIA_hudson_policy_paths
-    remove_variable = SIA_hudson_policy_watch
 }
 
-scripted_effect SIA_hudson_clear_lower_modifiers = {
+scripted_effect SIA_manhattan_hudson_clear_modifiers = {
     hidden_effect = {
-            location:poughkeepsie = {
-                remove_location_modifier = SIA_hudson_lower_river_landings
-                remove_location_modifier = SIA_hudson_lower_timber_claims
-                remove_location_modifier = SIA_hudson_lower_inland_paths
-                remove_location_modifier = SIA_hudson_lower_watch_posts
-                remove_location_modifier = SIA_hudson_lower_mixed_district
-            }
+        location:manhattan = {
+            remove_location_modifier = SIA_manhattan_provincial_center
+        }
 
-            location:ponkhockie = {
-                remove_location_modifier = SIA_hudson_lower_river_landings
-                remove_location_modifier = SIA_hudson_lower_timber_claims
-                remove_location_modifier = SIA_hudson_lower_inland_paths
-                remove_location_modifier = SIA_hudson_lower_watch_posts
-                remove_location_modifier = SIA_hudson_lower_mixed_district
-            }
+        location:tappan = {
+            remove_location_modifier = SIA_manhattan_ferry_network
+            remove_location_modifier = SIA_manhattan_provisioning_district
+            remove_location_modifier = SIA_manhattan_woodland_claims
+            remove_location_modifier = SIA_manhattan_provincial_watch
+        }
 
-            location:minisink = {
-                remove_location_modifier = SIA_hudson_lower_river_landings
-                remove_location_modifier = SIA_hudson_lower_timber_claims
-                remove_location_modifier = SIA_hudson_lower_inland_paths
-                remove_location_modifier = SIA_hudson_lower_watch_posts
-                remove_location_modifier = SIA_hudson_lower_mixed_district
-            }
-
-            location:kitchawanc = {
-                remove_location_modifier = SIA_hudson_lower_river_landings
-                remove_location_modifier = SIA_hudson_lower_timber_claims
-                remove_location_modifier = SIA_hudson_lower_inland_paths
-                remove_location_modifier = SIA_hudson_lower_watch_posts
-                remove_location_modifier = SIA_hudson_lower_mixed_district
-            }
-    }
-}
-
-scripted_effect SIA_hudson_clear_chain_modifiers = {
-    hidden_effect = {
-            location:poughkeepsie = {
-                remove_location_modifier = SIA_hudson_river_landings
-                remove_location_modifier = SIA_hudson_timber_corridor
-                remove_location_modifier = SIA_hudson_inland_paths
-                remove_location_modifier = SIA_hudson_watch_posts
-                remove_location_modifier = SIA_hudson_mixed_river_chain
-            }
-
-            location:ponkhockie = {
-                remove_location_modifier = SIA_hudson_river_landings
-                remove_location_modifier = SIA_hudson_timber_corridor
-                remove_location_modifier = SIA_hudson_inland_paths
-                remove_location_modifier = SIA_hudson_watch_posts
-                remove_location_modifier = SIA_hudson_mixed_river_chain
-            }
-
-            location:minisink = {
-                remove_location_modifier = SIA_hudson_river_landings
-                remove_location_modifier = SIA_hudson_timber_corridor
-                remove_location_modifier = SIA_hudson_inland_paths
-                remove_location_modifier = SIA_hudson_watch_posts
-                remove_location_modifier = SIA_hudson_mixed_river_chain
-            }
-
-            location:kitchawanc = {
-                remove_location_modifier = SIA_hudson_river_landings
-                remove_location_modifier = SIA_hudson_timber_corridor
-                remove_location_modifier = SIA_hudson_inland_paths
-                remove_location_modifier = SIA_hudson_watch_posts
-                remove_location_modifier = SIA_hudson_mixed_river_chain
-            }
-
-            location:mahicannituck = {
-                remove_location_modifier = SIA_hudson_river_landings
-                remove_location_modifier = SIA_hudson_timber_corridor
-                remove_location_modifier = SIA_hudson_inland_paths
-                remove_location_modifier = SIA_hudson_watch_posts
-                remove_location_modifier = SIA_hudson_mixed_river_chain
-            }
-
-            location:horicon = {
-                remove_location_modifier = SIA_hudson_river_landings
-                remove_location_modifier = SIA_hudson_timber_corridor
-                remove_location_modifier = SIA_hudson_inland_paths
-                remove_location_modifier = SIA_hudson_watch_posts
-                remove_location_modifier = SIA_hudson_mixed_river_chain
-            }
-
-            location:esquatak = {
-                remove_location_modifier = SIA_hudson_river_landings
-                remove_location_modifier = SIA_hudson_timber_corridor
-                remove_location_modifier = SIA_hudson_inland_paths
-                remove_location_modifier = SIA_hudson_watch_posts
-                remove_location_modifier = SIA_hudson_mixed_river_chain
-            }
-
-            location:lenape = {
-                remove_location_modifier = SIA_hudson_river_landings
-                remove_location_modifier = SIA_hudson_timber_corridor
-                remove_location_modifier = SIA_hudson_inland_paths
-                remove_location_modifier = SIA_hudson_watch_posts
-                remove_location_modifier = SIA_hudson_mixed_river_chain
-            }
+        location:nochpeem = {
+            remove_location_modifier = SIA_manhattan_ferry_network
+            remove_location_modifier = SIA_manhattan_provisioning_district
+            remove_location_modifier = SIA_manhattan_woodland_claims
+            remove_location_modifier = SIA_manhattan_provincial_watch
+        }
     }
 }
 
@@ -4692,7 +4617,7 @@ scripted_effect SIA_hudson_add_fields_or_pasture = {
     }
 }
 
-scripted_effect SIA_hudson_move_settlers_to_poughkeepsie = {
+scripted_effect SIA_hudson_move_settlers_to_tappan = {
     location:manhattan = {
         random_pop = {
             limit = {
@@ -4702,13 +4627,13 @@ scripted_effect SIA_hudson_move_settlers_to_poughkeepsie = {
 
             split_pop = {
                 size = 1
-                location = location:poughkeepsie
+                location = location:tappan
             }
         }
     }
 }
 
-scripted_effect SIA_hudson_move_settlers_to_ponkhockie = {
+scripted_effect SIA_hudson_move_settlers_to_nochpeem = {
     location:manhattan = {
         random_pop = {
             limit = {
@@ -4718,608 +4643,128 @@ scripted_effect SIA_hudson_move_settlers_to_ponkhockie = {
 
             split_pop = {
                 size = 1
-                location = location:ponkhockie
+                location = location:nochpeem
             }
         }
     }
 }
 
-scripted_effect SIA_hudson_move_settlers_to_mahicannituck = {
+scripted_effect SIA_hudson_transfer_tappan = {
+    location:tappan = {
+        change_location_owner = root
+        change_location_controller = root
+        add_core = root
+        discover_location = root
+        change_max_raw_material_workers = 1
+    }
+
+    SIA_hudson_move_settlers_to_tappan = yes
+}
+
+scripted_effect SIA_hudson_transfer_nochpeem = {
+    location:nochpeem = {
+        change_location_owner = root
+        change_location_controller = root
+        add_core = root
+        discover_location = root
+        change_max_raw_material_workers = 1
+    }
+
+    SIA_hudson_move_settlers_to_nochpeem = yes
+}
+
+scripted_effect SIA_hudson_specialize_tappan = {
+    location:tappan = {
+        # Tappan is always the province's river crossing and western landing.
+        change_building_level_in_location = {
+            building = building_type:market_village
+            value = 1
+            owner = root
+        }
+
+        if = {
+            limit = { root = { has_variable = SIA_hudson_policy_crossings } }
+            change_building_level_in_location = {
+                building = building_type:market_village
+                value = 1
+                owner = root
+            }
+        }
+        else_if = {
+            limit = { root = { has_variable = SIA_hudson_policy_farms } }
+            SIA_hudson_add_fields_or_pasture = yes
+        }
+        else_if = {
+            limit = { root = { has_variable = SIA_hudson_policy_woodlands } }
+            SIA_hudson_add_lumber_or_hunting = yes
+        }
+        else = {
+            change_building_level_in_location = {
+                building = building_type:sia_hunting_trapping_camp
+                value = 1
+                owner = root
+            }
+        }
+    }
+}
+
+scripted_effect SIA_hudson_specialize_nochpeem = {
+    location:nochpeem = {
+        # Nochpeem is always the inland agricultural or woodland settlement.
+        SIA_hudson_add_fields_or_pasture = yes
+
+        if = {
+            limit = { root = { has_variable = SIA_hudson_policy_crossings } }
+            change_building_level_in_location = {
+                building = building_type:market_village
+                value = 1
+                owner = root
+            }
+        }
+        else_if = {
+            limit = { root = { has_variable = SIA_hudson_policy_farms } }
+            SIA_hudson_add_fields_or_pasture = yes
+        }
+        else_if = {
+            limit = { root = { has_variable = SIA_hudson_policy_woodlands } }
+            SIA_hudson_add_lumber_or_hunting = yes
+        }
+        else = {
+            change_building_level_in_location = {
+                building = building_type:market_village
+                value = 1
+                owner = root
+            }
+        }
+    }
+}
+
+scripted_effect SIA_hudson_apply_settlement_modifiers = {
+    SIA_manhattan_hudson_clear_modifiers = yes
+
     location:manhattan = {
-        random_pop = {
-            limit = {
-                pop_size >= 2
-                pop_type = pop_type:peasants
-            }
-
-            split_pop = {
-                size = 1
-                location = location:mahicannituck
-            }
+        add_location_modifier = {
+            modifier = SIA_manhattan_provincial_center
+            years = -1
+            mode = replace
+            recalculate_immediately = yes
         }
     }
-}
-
-scripted_effect SIA_hudson_transfer_poughkeepsie = {
-    location:poughkeepsie = {
-        change_location_owner = root
-        change_location_controller = root
-        add_core = root
-        discover_location = root
-        change_max_raw_material_workers = 1
-    }
-
-    SIA_hudson_move_settlers_to_poughkeepsie = yes
-}
-
-scripted_effect SIA_hudson_transfer_ponkhockie = {
-    location:ponkhockie = {
-        change_location_owner = root
-        change_location_controller = root
-        add_core = root
-        discover_location = root
-        change_max_raw_material_workers = 1
-    }
-
-    SIA_hudson_move_settlers_to_ponkhockie = yes
-}
-
-scripted_effect SIA_hudson_transfer_kitchawanc = {
-    location:kitchawanc = {
-        change_location_owner = root
-        change_location_controller = root
-        add_core = root
-        discover_location = root
-        change_max_raw_material_workers = 1
-    }
-}
-
-scripted_effect SIA_hudson_transfer_minisink = {
-    location:minisink = {
-        change_location_owner = root
-        change_location_controller = root
-        add_core = root
-        discover_location = root
-        change_max_raw_material_workers = 1
-    }
-}
-
-scripted_effect SIA_hudson_transfer_mahicannituck = {
-    location:mahicannituck = {
-        change_location_owner = root
-        change_location_controller = root
-        add_core = root
-        discover_location = root
-        change_max_raw_material_workers = 1
-    }
-
-    SIA_hudson_move_settlers_to_mahicannituck = yes
-}
-
-scripted_effect SIA_hudson_transfer_horicon = {
-    location:horicon = {
-        change_location_owner = root
-        change_location_controller = root
-        add_core = root
-        discover_location = root
-        change_max_raw_material_workers = 1
-    }
-}
-
-scripted_effect SIA_hudson_transfer_esquatak = {
-    location:esquatak = {
-        change_location_owner = root
-        change_location_controller = root
-        add_core = root
-        discover_location = root
-        change_max_raw_material_workers = 1
-    }
-}
-
-scripted_effect SIA_hudson_transfer_lenape = {
-    location:lenape = {
-        change_location_owner = root
-        change_location_controller = root
-        add_core = root
-        discover_location = root
-        change_max_raw_material_workers = 1
-    }
-}
-
-scripted_effect SIA_hudson_specialize_poughkeepsie = {
-    location:poughkeepsie = {
-        change_building_level_in_location = {
-            building = building_type:market_village
-            value = 1
-            owner = root
-        }
-
-        SIA_hudson_add_fields_or_pasture = yes
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_landings }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:market_village
-                value = 1
-                owner = root
-            }
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_timber }
-            }
-
-            SIA_hudson_add_lumber_or_hunting = yes
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_paths }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:sia_hunting_trapping_camp
-                value = 1
-                owner = root
-            }
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_watch }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:market_village
-                value = 1
-                owner = root
-            }
-        }
-    }
-}
-
-scripted_effect SIA_hudson_specialize_ponkhockie = {
-    location:ponkhockie = {
-        change_building_level_in_location = {
-            building = building_type:market_village
-            value = 1
-            owner = root
-        }
-
-        SIA_hudson_add_fields_or_pasture = yes
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_landings }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:market_village
-                value = 1
-                owner = root
-            }
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_timber }
-            }
-
-            SIA_hudson_add_lumber_or_hunting = yes
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_paths }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:sia_hunting_trapping_camp
-                value = 1
-                owner = root
-            }
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_watch }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:sia_hunting_trapping_camp
-                value = 1
-                owner = root
-            }
-        }
-    }
-}
-
-scripted_effect SIA_hudson_specialize_kitchawanc = {
-    location:kitchawanc = {
-        change_building_level_in_location = {
-            building = building_type:sia_hunting_trapping_camp
-            value = 1
-            owner = root
-        }
-
-        change_building_level_in_location = {
-            building = building_type:market_village
-            value = 1
-            owner = root
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_landings }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:market_village
-                value = 1
-                owner = root
-            }
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_timber }
-            }
-
-            SIA_hudson_add_lumber_or_hunting = yes
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_paths }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:sia_hunting_trapping_camp
-                value = 1
-                owner = root
-            }
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_watch }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:market_village
-                value = 1
-                owner = root
-            }
-        }
-    }
-}
-
-scripted_effect SIA_hudson_specialize_minisink = {
-    location:minisink = {
-        change_building_level_in_location = {
-            building = building_type:sia_hunting_trapping_camp
-            value = 1
-            owner = root
-        }
-
-        SIA_hudson_add_lumber_or_hunting = yes
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_landings }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:market_village
-                value = 1
-                owner = root
-            }
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_timber }
-            }
-
-            SIA_hudson_add_lumber_or_hunting = yes
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_paths }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:sia_hunting_trapping_camp
-                value = 1
-                owner = root
-            }
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_watch }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:market_village
-                value = 1
-                owner = root
-            }
-        }
-    }
-}
-
-scripted_effect SIA_hudson_specialize_mahicannituck = {
-    location:mahicannituck = {
-        change_building_level_in_location = {
-            building = building_type:market_village
-            value = 1
-            owner = root
-        }
-
-        SIA_hudson_add_fields_or_pasture = yes
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_landings }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:market_village
-                value = 1
-                owner = root
-            }
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_timber }
-            }
-
-            SIA_hudson_add_lumber_or_hunting = yes
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_paths }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:sia_hunting_trapping_camp
-                value = 1
-                owner = root
-            }
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_watch }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:market_village
-                value = 1
-                owner = root
-            }
-        }
-    }
-}
-
-scripted_effect SIA_hudson_specialize_horicon = {
-    location:horicon = {
-        change_building_level_in_location = {
-            building = building_type:sia_hunting_trapping_camp
-            value = 1
-            owner = root
-        }
-
-        SIA_hudson_add_lumber_or_hunting = yes
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_landings }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:market_village
-                value = 1
-                owner = root
-            }
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_timber }
-            }
-
-            SIA_hudson_add_lumber_or_hunting = yes
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_paths }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:sia_hunting_trapping_camp
-                value = 1
-                owner = root
-            }
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_watch }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:market_village
-                value = 1
-                owner = root
-            }
-        }
-    }
-}
-
-scripted_effect SIA_hudson_specialize_esquatak = {
-    location:esquatak = {
-        change_building_level_in_location = {
-            building = building_type:sia_hunting_trapping_camp
-            value = 1
-            owner = root
-        }
-
-        change_building_level_in_location = {
-            building = building_type:market_village
-            value = 1
-            owner = root
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_landings }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:market_village
-                value = 1
-                owner = root
-            }
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_timber }
-            }
-
-            SIA_hudson_add_lumber_or_hunting = yes
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_paths }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:sia_hunting_trapping_camp
-                value = 1
-                owner = root
-            }
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_watch }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:market_village
-                value = 1
-                owner = root
-            }
-        }
-    }
-}
-
-scripted_effect SIA_hudson_specialize_lenape = {
-    location:lenape = {
-        change_building_level_in_location = {
-            building = building_type:sia_hunting_trapping_camp
-            value = 1
-            owner = root
-        }
-
-        SIA_hudson_add_fields_or_pasture = yes
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_landings }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:market_village
-                value = 1
-                owner = root
-            }
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_timber }
-            }
-
-            SIA_hudson_add_lumber_or_hunting = yes
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_paths }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:sia_hunting_trapping_camp
-                value = 1
-                owner = root
-            }
-        }
-
-        if = {
-            limit = {
-                root = { has_variable = SIA_hudson_policy_watch }
-            }
-
-            change_building_level_in_location = {
-                building = building_type:market_village
-                value = 1
-                owner = root
-            }
-        }
-    }
-}
-
-scripted_effect SIA_hudson_apply_lower_modifiers = {
-    SIA_hudson_clear_lower_modifiers = yes
 
     if = {
-        limit = {
-            has_variable = SIA_hudson_policy_landings
-        }
+        limit = { has_variable = SIA_hudson_policy_crossings }
 
-        location:poughkeepsie = {
+        location:tappan = {
             add_location_modifier = {
-                modifier = SIA_hudson_lower_river_landings
+                modifier = SIA_manhattan_ferry_network
                 years = -1
                 mode = replace
                 recalculate_immediately = yes
             }
         }
-
-        location:ponkhockie = {
+        location:nochpeem = {
             add_location_modifier = {
-                modifier = SIA_hudson_lower_river_landings
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-
-        location:minisink = {
-            add_location_modifier = {
-                modifier = SIA_hudson_lower_river_landings
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-
-        location:kitchawanc = {
-            add_location_modifier = {
-                modifier = SIA_hudson_lower_river_landings
+                modifier = SIA_manhattan_ferry_network
                 years = -1
                 mode = replace
                 recalculate_immediately = yes
@@ -5327,40 +4772,19 @@ scripted_effect SIA_hudson_apply_lower_modifiers = {
         }
     }
     else_if = {
-        limit = {
-            has_variable = SIA_hudson_policy_timber
-        }
+        limit = { has_variable = SIA_hudson_policy_farms }
 
-        location:poughkeepsie = {
+        location:tappan = {
             add_location_modifier = {
-                modifier = SIA_hudson_lower_timber_claims
+                modifier = SIA_manhattan_provisioning_district
                 years = -1
                 mode = replace
                 recalculate_immediately = yes
             }
         }
-
-        location:ponkhockie = {
+        location:nochpeem = {
             add_location_modifier = {
-                modifier = SIA_hudson_lower_timber_claims
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-
-        location:minisink = {
-            add_location_modifier = {
-                modifier = SIA_hudson_lower_timber_claims
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-
-        location:kitchawanc = {
-            add_location_modifier = {
-                modifier = SIA_hudson_lower_timber_claims
+                modifier = SIA_manhattan_provisioning_district
                 years = -1
                 mode = replace
                 recalculate_immediately = yes
@@ -5368,81 +4792,19 @@ scripted_effect SIA_hudson_apply_lower_modifiers = {
         }
     }
     else_if = {
-        limit = {
-            has_variable = SIA_hudson_policy_paths
-        }
+        limit = { has_variable = SIA_hudson_policy_woodlands }
 
-        location:poughkeepsie = {
+        location:tappan = {
             add_location_modifier = {
-                modifier = SIA_hudson_lower_inland_paths
+                modifier = SIA_manhattan_woodland_claims
                 years = -1
                 mode = replace
                 recalculate_immediately = yes
             }
         }
-
-        location:ponkhockie = {
+        location:nochpeem = {
             add_location_modifier = {
-                modifier = SIA_hudson_lower_inland_paths
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-
-        location:minisink = {
-            add_location_modifier = {
-                modifier = SIA_hudson_lower_inland_paths
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-
-        location:kitchawanc = {
-            add_location_modifier = {
-                modifier = SIA_hudson_lower_inland_paths
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-    }
-    else_if = {
-        limit = {
-            has_variable = SIA_hudson_policy_watch
-        }
-
-        location:poughkeepsie = {
-            add_location_modifier = {
-                modifier = SIA_hudson_lower_watch_posts
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-
-        location:ponkhockie = {
-            add_location_modifier = {
-                modifier = SIA_hudson_lower_watch_posts
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-
-        location:minisink = {
-            add_location_modifier = {
-                modifier = SIA_hudson_lower_watch_posts
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-
-        location:kitchawanc = {
-            add_location_modifier = {
-                modifier = SIA_hudson_lower_watch_posts
+                modifier = SIA_manhattan_woodland_claims
                 years = -1
                 mode = replace
                 recalculate_immediately = yes
@@ -5450,387 +4812,17 @@ scripted_effect SIA_hudson_apply_lower_modifiers = {
         }
     }
     else = {
-        location:poughkeepsie = {
+        location:tappan = {
             add_location_modifier = {
-                modifier = SIA_hudson_lower_mixed_district
+                modifier = SIA_manhattan_provincial_watch
                 years = -1
                 mode = replace
                 recalculate_immediately = yes
             }
         }
-
-        location:ponkhockie = {
+        location:nochpeem = {
             add_location_modifier = {
-                modifier = SIA_hudson_lower_mixed_district
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-
-        location:minisink = {
-            add_location_modifier = {
-                modifier = SIA_hudson_lower_mixed_district
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-
-        location:kitchawanc = {
-            add_location_modifier = {
-                modifier = SIA_hudson_lower_mixed_district
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-    }
-}
-
-scripted_effect SIA_hudson_apply_chain_modifiers = {
-    SIA_hudson_clear_chain_modifiers = yes
-
-    if = {
-        limit = {
-            has_variable = SIA_hudson_policy_landings
-        }
-
-        location:poughkeepsie = {
-            add_location_modifier = {
-                modifier = SIA_hudson_river_landings
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:ponkhockie = {
-            add_location_modifier = {
-                modifier = SIA_hudson_river_landings
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:minisink = {
-            add_location_modifier = {
-                modifier = SIA_hudson_river_landings
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:kitchawanc = {
-            add_location_modifier = {
-                modifier = SIA_hudson_river_landings
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:mahicannituck = {
-            add_location_modifier = {
-                modifier = SIA_hudson_river_landings
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:horicon = {
-            add_location_modifier = {
-                modifier = SIA_hudson_river_landings
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:esquatak = {
-            add_location_modifier = {
-                modifier = SIA_hudson_river_landings
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:lenape = {
-            add_location_modifier = {
-                modifier = SIA_hudson_river_landings
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-    }
-    else_if = {
-        limit = {
-            has_variable = SIA_hudson_policy_timber
-        }
-
-        location:poughkeepsie = {
-            add_location_modifier = {
-                modifier = SIA_hudson_timber_corridor
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:ponkhockie = {
-            add_location_modifier = {
-                modifier = SIA_hudson_timber_corridor
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:minisink = {
-            add_location_modifier = {
-                modifier = SIA_hudson_timber_corridor
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:kitchawanc = {
-            add_location_modifier = {
-                modifier = SIA_hudson_timber_corridor
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:mahicannituck = {
-            add_location_modifier = {
-                modifier = SIA_hudson_timber_corridor
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:horicon = {
-            add_location_modifier = {
-                modifier = SIA_hudson_timber_corridor
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:esquatak = {
-            add_location_modifier = {
-                modifier = SIA_hudson_timber_corridor
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:lenape = {
-            add_location_modifier = {
-                modifier = SIA_hudson_timber_corridor
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-    }
-    else_if = {
-        limit = {
-            has_variable = SIA_hudson_policy_paths
-        }
-
-        location:poughkeepsie = {
-            add_location_modifier = {
-                modifier = SIA_hudson_inland_paths
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:ponkhockie = {
-            add_location_modifier = {
-                modifier = SIA_hudson_inland_paths
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:minisink = {
-            add_location_modifier = {
-                modifier = SIA_hudson_inland_paths
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:kitchawanc = {
-            add_location_modifier = {
-                modifier = SIA_hudson_inland_paths
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:mahicannituck = {
-            add_location_modifier = {
-                modifier = SIA_hudson_inland_paths
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:horicon = {
-            add_location_modifier = {
-                modifier = SIA_hudson_inland_paths
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:esquatak = {
-            add_location_modifier = {
-                modifier = SIA_hudson_inland_paths
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:lenape = {
-            add_location_modifier = {
-                modifier = SIA_hudson_inland_paths
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-    }
-    else_if = {
-        limit = {
-            has_variable = SIA_hudson_policy_watch
-        }
-
-        location:poughkeepsie = {
-            add_location_modifier = {
-                modifier = SIA_hudson_watch_posts
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:ponkhockie = {
-            add_location_modifier = {
-                modifier = SIA_hudson_watch_posts
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:minisink = {
-            add_location_modifier = {
-                modifier = SIA_hudson_watch_posts
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:kitchawanc = {
-            add_location_modifier = {
-                modifier = SIA_hudson_watch_posts
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:mahicannituck = {
-            add_location_modifier = {
-                modifier = SIA_hudson_watch_posts
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:horicon = {
-            add_location_modifier = {
-                modifier = SIA_hudson_watch_posts
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:esquatak = {
-            add_location_modifier = {
-                modifier = SIA_hudson_watch_posts
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:lenape = {
-            add_location_modifier = {
-                modifier = SIA_hudson_watch_posts
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-    }
-    else = {
-        location:poughkeepsie = {
-            add_location_modifier = {
-                modifier = SIA_hudson_mixed_river_chain
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:ponkhockie = {
-            add_location_modifier = {
-                modifier = SIA_hudson_mixed_river_chain
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:minisink = {
-            add_location_modifier = {
-                modifier = SIA_hudson_mixed_river_chain
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:kitchawanc = {
-            add_location_modifier = {
-                modifier = SIA_hudson_mixed_river_chain
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:mahicannituck = {
-            add_location_modifier = {
-                modifier = SIA_hudson_mixed_river_chain
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:horicon = {
-            add_location_modifier = {
-                modifier = SIA_hudson_mixed_river_chain
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:esquatak = {
-            add_location_modifier = {
-                modifier = SIA_hudson_mixed_river_chain
-                years = -1
-                mode = replace
-                recalculate_immediately = yes
-            }
-        }
-        location:lenape = {
-            add_location_modifier = {
-                modifier = SIA_hudson_mixed_river_chain
+                modifier = SIA_manhattan_provincial_watch
                 years = -1
                 mode = replace
                 recalculate_immediately = yes
@@ -5840,49 +4832,13 @@ scripted_effect SIA_hudson_apply_chain_modifiers = {
 }
 
 scripted_effect SIA_hudson_integrate_and_control_locations = {
-    location:poughkeepsie = {
+    location:tappan = {
         change_integration_level = integrated
         change_integration_progress = 100
         change_control = 100
     }
 
-    location:ponkhockie = {
-        change_integration_level = integrated
-        change_integration_progress = 100
-        change_control = 100
-    }
-
-    location:minisink = {
-        change_integration_level = integrated
-        change_integration_progress = 100
-        change_control = 100
-    }
-
-    location:kitchawanc = {
-        change_integration_level = integrated
-        change_integration_progress = 100
-        change_control = 100
-    }
-
-    location:mahicannituck = {
-        change_integration_level = integrated
-        change_integration_progress = 100
-        change_control = 100
-    }
-
-    location:horicon = {
-        change_integration_level = integrated
-        change_integration_progress = 100
-        change_control = 100
-    }
-
-    location:esquatak = {
-        change_integration_level = integrated
-        change_integration_progress = 100
-        change_control = 100
-    }
-
-    location:lenape = {
+    location:nochpeem = {
         change_integration_level = integrated
         change_integration_progress = 100
         change_control = 100
@@ -5898,8 +4854,6 @@ SIA_founding_frontier.500 = {
     desc = SIA_founding_frontier.500.desc
     outcome = neutral
 
-
-
     illustration_tags = {
         10 = regular
         10 = exterior
@@ -5910,14 +4864,15 @@ SIA_founding_frontier.500 = {
             foreground = estate_type:burghers_estate
             background = estate_type:peasants_estate
         }
+
+        SIA_hudson_clean_policy_variables = yes
+        SIA_manhattan_hudson_clear_modifiers = yes
     }
 
     option = {
         name = SIA_founding_frontier.500.a
-        custom_tooltip = {
-            text = "SIA_founding_frontier.500.a.tt"
-        }
-        set_variable = SIA_hudson_policy_landings
+        custom_tooltip = { text = "SIA_founding_frontier.500.a.tt" }
+        set_variable = SIA_hudson_policy_crossings
 
         trigger_event_non_silently = {
             id = SIA_founding_frontier.501
@@ -5927,10 +4882,8 @@ SIA_founding_frontier.500 = {
 
     option = {
         name = SIA_founding_frontier.500.b
-        custom_tooltip = {
-            text = "SIA_founding_frontier.500.b.tt"
-        }
-        set_variable = SIA_hudson_policy_timber
+        custom_tooltip = { text = "SIA_founding_frontier.500.b.tt" }
+        set_variable = SIA_hudson_policy_farms
 
         trigger_event_non_silently = {
             id = SIA_founding_frontier.501
@@ -5940,10 +4893,8 @@ SIA_founding_frontier.500 = {
 
     option = {
         name = SIA_founding_frontier.500.c
-        custom_tooltip = {
-            text = "SIA_founding_frontier.500.c.tt"
-        }
-        set_variable = SIA_hudson_policy_paths
+        custom_tooltip = { text = "SIA_founding_frontier.500.c.tt" }
+        set_variable = SIA_hudson_policy_woodlands
 
         trigger_event_non_silently = {
             id = SIA_founding_frontier.501
@@ -5953,9 +4904,7 @@ SIA_founding_frontier.500 = {
 
     option = {
         name = SIA_founding_frontier.500.d
-        custom_tooltip = {
-            text = "SIA_founding_frontier.500.d.tt"
-        }
+        custom_tooltip = { text = "SIA_founding_frontier.500.d.tt" }
         set_variable = SIA_hudson_policy_watch
 
         trigger_event_non_silently = {
@@ -5974,8 +4923,6 @@ SIA_founding_frontier.501 = {
     desc = SIA_founding_frontier.501.desc
     outcome = neutral
 
-
-
     illustration_tags = {
         10 = regular
         10 = exterior
@@ -5983,22 +4930,20 @@ SIA_founding_frontier.501 = {
 
     immediate = {
         event_illustration_estate_effect = {
-            foreground = estate_type:burghers_estate
-            background = estate_type:peasants_estate
+            foreground = estate_type:peasants_estate
+            background = estate_type:burghers_estate
         }
     }
 
     option = {
         name = SIA_founding_frontier.501.a
-        custom_tooltip = {
-            text = "SIA_founding_frontier.501.a.tt"
-        }
-        SIA_hudson_transfer_poughkeepsie = yes
-        SIA_hudson_specialize_poughkeepsie = yes
+        custom_tooltip = { text = "SIA_founding_frontier.501.a.tt" }
+        SIA_hudson_transfer_tappan = yes
+        SIA_hudson_specialize_tappan = yes
 
         trigger_event_non_silently = {
             id = SIA_founding_frontier.502
-            months = { 3 6 }
+            months = { 2 4 }
         }
     }
 }
@@ -6012,8 +4957,6 @@ SIA_founding_frontier.502 = {
     desc = SIA_founding_frontier.502.desc
     outcome = neutral
 
-
-
     illustration_tags = {
         10 = regular
         10 = exterior
@@ -6021,22 +4964,20 @@ SIA_founding_frontier.502 = {
 
     immediate = {
         event_illustration_estate_effect = {
-            foreground = estate_type:burghers_estate
+            foreground = estate_type:peasants_estate
             background = estate_type:peasants_estate
         }
     }
 
     option = {
         name = SIA_founding_frontier.502.a
-        custom_tooltip = {
-            text = "SIA_founding_frontier.502.a.tt"
-        }
-        SIA_hudson_transfer_ponkhockie = yes
-        SIA_hudson_specialize_ponkhockie = yes
+        custom_tooltip = { text = "SIA_founding_frontier.502.a.tt" }
+        SIA_hudson_transfer_nochpeem = yes
+        SIA_hudson_specialize_nochpeem = yes
 
         trigger_event_non_silently = {
             id = SIA_founding_frontier.503
-            months = { 3 6 }
+            months = { 2 4 }
         }
     }
 }
@@ -6048,336 +4989,30 @@ SIA_founding_frontier.503 = {
 
     title = SIA_founding_frontier.503.title
     desc = SIA_founding_frontier.503.desc
-    outcome = neutral
-
-
+    outcome = positive
 
     illustration_tags = {
-        10 = regular
+        10 = happy
         10 = exterior
     }
 
     immediate = {
         event_illustration_estate_effect = {
-            foreground = estate_type:peasants_estate
-            background = estate_type:burghers_estate
+            foreground = estate_type:burghers_estate
+            background = estate_type:peasants_estate
         }
     }
 
     option = {
         name = SIA_founding_frontier.503.a
-        custom_tooltip = {
-            text = "SIA_founding_frontier.503.a.tt"
-        }
-        SIA_hudson_transfer_kitchawanc = yes
-        SIA_hudson_specialize_kitchawanc = yes
-
-        trigger_event_non_silently = {
-            id = SIA_founding_frontier.504
-            months = { 3 6 }
-        }
-    }
-}
-
-SIA_founding_frontier.504 = {
-    hide_portraits = yes
-    type = country_event
-    category = situation_event
-
-    title = SIA_founding_frontier.504.title
-    desc = SIA_founding_frontier.504.desc
-    outcome = neutral
-
-
-
-    illustration_tags = {
-        10 = regular
-        10 = exterior
-    }
-
-    immediate = {
-        event_illustration_estate_effect = {
-            foreground = estate_type:peasants_estate
-            background = estate_type:peasants_estate
-        }
-    }
-
-    option = {
-        name = SIA_founding_frontier.504.a
-        custom_tooltip = {
-            text = "SIA_founding_frontier.504.a.tt"
-        }
-        SIA_hudson_transfer_minisink = yes
-        SIA_hudson_specialize_minisink = yes
-
-        trigger_event_non_silently = {
-            id = SIA_founding_frontier.505
-            months = { 3 6 }
-        }
-    }
-}
-
-SIA_founding_frontier.505 = {
-    hide_portraits = yes
-    type = country_event
-    category = situation_event
-
-    title = SIA_founding_frontier.505.title
-    desc = SIA_founding_frontier.505.desc
-    outcome = positive
-
-
-
-    illustration_tags = {
-        10 = happy
-        10 = exterior
-    }
-
-    immediate = {
-        event_illustration_estate_effect = {
-            foreground = estate_type:burghers_estate
-            background = estate_type:peasants_estate
-        }
-    }
-
-    option = {
-        name = SIA_founding_frontier.505.a
-        custom_tooltip = {
-            text = "SIA_founding_frontier.505.a.tt"
-        }
-        SIA_hudson_apply_lower_modifiers = yes
-
-        trigger_event_non_silently = {
-            id = SIA_founding_frontier.506
-            months = { 3 6 }
-        }
-    }
-}
-
-SIA_founding_frontier.506 = {
-    hide_portraits = yes
-    type = country_event
-    category = situation_event
-
-    title = SIA_founding_frontier.506.title
-    desc = SIA_founding_frontier.506.desc
-    outcome = neutral
-
-
-
-    illustration_tags = {
-        10 = regular
-        10 = exterior
-    }
-
-    immediate = {
-        event_illustration_estate_effect = {
-            foreground = estate_type:burghers_estate
-            background = estate_type:peasants_estate
-        }
-    }
-
-    option = {
-        name = SIA_founding_frontier.506.a
-        custom_tooltip = {
-            text = "SIA_founding_frontier.506.a.tt"
-        }
-        SIA_hudson_transfer_mahicannituck = yes
-        SIA_hudson_specialize_mahicannituck = yes
-
-        trigger_event_non_silently = {
-            id = SIA_founding_frontier.507
-            months = { 3 6 }
-        }
-    }
-}
-
-SIA_founding_frontier.507 = {
-    hide_portraits = yes
-    type = country_event
-    category = situation_event
-
-    title = SIA_founding_frontier.507.title
-    desc = SIA_founding_frontier.507.desc
-    outcome = neutral
-
-
-
-    illustration_tags = {
-        10 = regular
-        10 = exterior
-    }
-
-    immediate = {
-        event_illustration_estate_effect = {
-            foreground = estate_type:peasants_estate
-            background = estate_type:peasants_estate
-        }
-    }
-
-    option = {
-        name = SIA_founding_frontier.507.a
-        custom_tooltip = {
-            text = "SIA_founding_frontier.507.a.tt"
-        }
-        SIA_hudson_transfer_horicon = yes
-        SIA_hudson_specialize_horicon = yes
-
-        trigger_event_non_silently = {
-            id = SIA_founding_frontier.508
-            months = { 3 6 }
-        }
-    }
-}
-
-SIA_founding_frontier.508 = {
-    hide_portraits = yes
-    type = country_event
-    category = situation_event
-
-    title = SIA_founding_frontier.508.title
-    desc = SIA_founding_frontier.508.desc
-    outcome = neutral
-
-
-
-    illustration_tags = {
-        10 = regular
-        10 = exterior
-    }
-
-    immediate = {
-        event_illustration_estate_effect = {
-            foreground = estate_type:peasants_estate
-            background = estate_type:burghers_estate
-        }
-    }
-
-    option = {
-        name = SIA_founding_frontier.508.a
-        custom_tooltip = {
-            text = "SIA_founding_frontier.508.a.tt"
-        }
-        SIA_hudson_transfer_esquatak = yes
-        SIA_hudson_specialize_esquatak = yes
-
-        trigger_event_non_silently = {
-            id = SIA_founding_frontier.509
-            months = { 3 6 }
-        }
-    }
-}
-
-SIA_founding_frontier.509 = {
-    hide_portraits = yes
-    type = country_event
-    category = situation_event
-
-    title = SIA_founding_frontier.509.title
-    desc = SIA_founding_frontier.509.desc
-    outcome = neutral
-
-
-
-    illustration_tags = {
-        10 = regular
-        10 = exterior
-    }
-
-    immediate = {
-        event_illustration_estate_effect = {
-            foreground = estate_type:peasants_estate
-            background = estate_type:peasants_estate
-        }
-    }
-
-    option = {
-        name = SIA_founding_frontier.509.a
-        custom_tooltip = {
-            text = "SIA_founding_frontier.509.a.tt"
-        }
-        SIA_hudson_transfer_lenape = yes
-        SIA_hudson_specialize_lenape = yes
-
-        trigger_event_non_silently = {
-            id = SIA_founding_frontier.510
-            months = { 3 6 }
-        }
-    }
-}
-
-SIA_founding_frontier.510 = {
-    hide_portraits = yes
-    type = country_event
-    category = situation_event
-
-    title = SIA_founding_frontier.510.title
-    desc = SIA_founding_frontier.510.desc
-    outcome = positive
-
-
-
-    illustration_tags = {
-        10 = happy
-        10 = exterior
-    }
-
-    immediate = {
-        event_illustration_estate_effect = {
-            foreground = estate_type:burghers_estate
-            background = estate_type:peasants_estate
-        }
-    }
-
-    option = {
-        name = SIA_founding_frontier.510.a
-        custom_tooltip = {
-            text = "SIA_founding_frontier.510.a.tt"
-        }
-        SIA_hudson_apply_chain_modifiers = yes
-
-        trigger_event_non_silently = {
-            id = SIA_founding_frontier.520
-            months = { 2 4 }
-        }
-    }
-}
-
-SIA_founding_frontier.520 = {
-    hide_portraits = yes
-    type = country_event
-    category = situation_event
-
-    title = SIA_founding_frontier.520.title
-    desc = SIA_founding_frontier.520.desc
-    outcome = positive
-
-
-
-    illustration_tags = {
-        10 = happy
-        10 = exterior
-    }
-
-    immediate = {
-        event_illustration_estate_effect = {
-            foreground = estate_type:burghers_estate
-            background = estate_type:burghers_estate
-        }
-    }
-
-    option = {
-        name = SIA_founding_frontier.520.a
-        custom_tooltip = {
-            text = "SIA_founding_frontier.520.a.tt"
-        }
+        custom_tooltip = { text = "SIA_founding_frontier.503.a.tt" }
+        SIA_hudson_apply_settlement_modifiers = yes
         SIA_hudson_integrate_and_control_locations = yes
         SIA_hudson_clean_policy_variables = yes
 
         remove_variable = SIA_frontier_event_chain_active
     }
 }
-
 
 scripted_trigger SIA_outer_links_event_trigger = {
     this = c:SWS
@@ -6404,140 +5039,102 @@ scripted_effect SIA_outer_links_clean_policy_variables = {
 
 scripted_effect SIA_outer_links_clear_location_modifiers = {
     hidden_effect = {
-            location:manhattan = {
-                remove_location_modifier = SIA_outer_links_manhattan_hub
-            }
+        location:massapequa = {
+            remove_location_modifier = SIA_outer_links_water_routes
+            remove_location_modifier = SIA_outer_links_road_network
+            remove_location_modifier = SIA_outer_links_market_circuit
+            remove_location_modifier = SIA_outer_links_patrol_routes
+            remove_location_modifier = SIA_outer_links_mixed_network
+        }
 
-            location:massapequa = {
-                remove_location_modifier = SIA_outer_links_water_routes
-                remove_location_modifier = SIA_outer_links_road_network
-                remove_location_modifier = SIA_outer_links_market_circuit
-                remove_location_modifier = SIA_outer_links_patrol_routes
-                remove_location_modifier = SIA_outer_links_mixed_network
-            }
-            location:unquachog = {
-                remove_location_modifier = SIA_outer_links_water_routes
-                remove_location_modifier = SIA_outer_links_road_network
-                remove_location_modifier = SIA_outer_links_market_circuit
-                remove_location_modifier = SIA_outer_links_patrol_routes
-                remove_location_modifier = SIA_outer_links_mixed_network
-            }
-            location:montauk = {
-                remove_location_modifier = SIA_outer_links_water_routes
-                remove_location_modifier = SIA_outer_links_road_network
-                remove_location_modifier = SIA_outer_links_market_circuit
-                remove_location_modifier = SIA_outer_links_patrol_routes
-                remove_location_modifier = SIA_outer_links_mixed_network
-            }
+        location:unquachog = {
+            remove_location_modifier = SIA_outer_links_water_routes
+            remove_location_modifier = SIA_outer_links_road_network
+            remove_location_modifier = SIA_outer_links_market_circuit
+            remove_location_modifier = SIA_outer_links_patrol_routes
+            remove_location_modifier = SIA_outer_links_mixed_network
+        }
 
-            location:quinnipiac = {
-                remove_location_modifier = SIA_outer_links_water_routes
-                remove_location_modifier = SIA_outer_links_road_network
-                remove_location_modifier = SIA_outer_links_market_circuit
-                remove_location_modifier = SIA_outer_links_patrol_routes
-                remove_location_modifier = SIA_outer_links_mixed_network
-            }
-            location:rippowam = {
-                remove_location_modifier = SIA_outer_links_water_routes
-                remove_location_modifier = SIA_outer_links_road_network
-                remove_location_modifier = SIA_outer_links_market_circuit
-                remove_location_modifier = SIA_outer_links_patrol_routes
-                remove_location_modifier = SIA_outer_links_mixed_network
-            }
-            location:scatacook = {
-                remove_location_modifier = SIA_outer_links_water_routes
-                remove_location_modifier = SIA_outer_links_road_network
-                remove_location_modifier = SIA_outer_links_market_circuit
-                remove_location_modifier = SIA_outer_links_patrol_routes
-                remove_location_modifier = SIA_outer_links_mixed_network
-            }
+        location:montauk = {
+            remove_location_modifier = SIA_outer_links_water_routes
+            remove_location_modifier = SIA_outer_links_road_network
+            remove_location_modifier = SIA_outer_links_market_circuit
+            remove_location_modifier = SIA_outer_links_patrol_routes
+            remove_location_modifier = SIA_outer_links_mixed_network
+        }
 
-            location:hackensack = {
-                remove_location_modifier = SIA_outer_links_water_routes
-                remove_location_modifier = SIA_outer_links_road_network
-                remove_location_modifier = SIA_outer_links_market_circuit
-                remove_location_modifier = SIA_outer_links_patrol_routes
-                remove_location_modifier = SIA_outer_links_mixed_network
-            }
-            location:raritan = {
-                remove_location_modifier = SIA_outer_links_water_routes
-                remove_location_modifier = SIA_outer_links_road_network
-                remove_location_modifier = SIA_outer_links_market_circuit
-                remove_location_modifier = SIA_outer_links_patrol_routes
-                remove_location_modifier = SIA_outer_links_mixed_network
-            }
-            location:navisink = {
-                remove_location_modifier = SIA_outer_links_water_routes
-                remove_location_modifier = SIA_outer_links_road_network
-                remove_location_modifier = SIA_outer_links_market_circuit
-                remove_location_modifier = SIA_outer_links_patrol_routes
-                remove_location_modifier = SIA_outer_links_mixed_network
-            }
-            location:piscopeek = {
-                remove_location_modifier = SIA_outer_links_water_routes
-                remove_location_modifier = SIA_outer_links_road_network
-                remove_location_modifier = SIA_outer_links_market_circuit
-                remove_location_modifier = SIA_outer_links_patrol_routes
-                remove_location_modifier = SIA_outer_links_mixed_network
-            }
+        location:quinnipiac = {
+            remove_location_modifier = SIA_outer_links_water_routes
+            remove_location_modifier = SIA_outer_links_road_network
+            remove_location_modifier = SIA_outer_links_market_circuit
+            remove_location_modifier = SIA_outer_links_patrol_routes
+            remove_location_modifier = SIA_outer_links_mixed_network
+        }
 
-            location:poughkeepsie = {
-                remove_location_modifier = SIA_outer_links_water_routes
-                remove_location_modifier = SIA_outer_links_road_network
-                remove_location_modifier = SIA_outer_links_market_circuit
-                remove_location_modifier = SIA_outer_links_patrol_routes
-                remove_location_modifier = SIA_outer_links_mixed_network
-            }
-            location:ponkhockie = {
-                remove_location_modifier = SIA_outer_links_water_routes
-                remove_location_modifier = SIA_outer_links_road_network
-                remove_location_modifier = SIA_outer_links_market_circuit
-                remove_location_modifier = SIA_outer_links_patrol_routes
-                remove_location_modifier = SIA_outer_links_mixed_network
-            }
-            location:minisink = {
-                remove_location_modifier = SIA_outer_links_water_routes
-                remove_location_modifier = SIA_outer_links_road_network
-                remove_location_modifier = SIA_outer_links_market_circuit
-                remove_location_modifier = SIA_outer_links_patrol_routes
-                remove_location_modifier = SIA_outer_links_mixed_network
-            }
-            location:kitchawanc = {
-                remove_location_modifier = SIA_outer_links_water_routes
-                remove_location_modifier = SIA_outer_links_road_network
-                remove_location_modifier = SIA_outer_links_market_circuit
-                remove_location_modifier = SIA_outer_links_patrol_routes
-                remove_location_modifier = SIA_outer_links_mixed_network
-            }
+        location:rippowam = {
+            remove_location_modifier = SIA_outer_links_water_routes
+            remove_location_modifier = SIA_outer_links_road_network
+            remove_location_modifier = SIA_outer_links_market_circuit
+            remove_location_modifier = SIA_outer_links_patrol_routes
+            remove_location_modifier = SIA_outer_links_mixed_network
+        }
 
-            location:mahicannituck = {
-                remove_location_modifier = SIA_outer_links_water_routes
-                remove_location_modifier = SIA_outer_links_road_network
-                remove_location_modifier = SIA_outer_links_market_circuit
-                remove_location_modifier = SIA_outer_links_patrol_routes
-                remove_location_modifier = SIA_outer_links_mixed_network
-            }
-            location:horicon = {
-                remove_location_modifier = SIA_outer_links_water_routes
-                remove_location_modifier = SIA_outer_links_road_network
-                remove_location_modifier = SIA_outer_links_market_circuit
-                remove_location_modifier = SIA_outer_links_patrol_routes
-                remove_location_modifier = SIA_outer_links_mixed_network
-            }
-            location:esquatak = {
-                remove_location_modifier = SIA_outer_links_water_routes
-                remove_location_modifier = SIA_outer_links_road_network
-                remove_location_modifier = SIA_outer_links_market_circuit
-                remove_location_modifier = SIA_outer_links_patrol_routes
-                remove_location_modifier = SIA_outer_links_mixed_network
-            }
-            location:lenape = {
-                remove_location_modifier = SIA_outer_links_water_routes
-                remove_location_modifier = SIA_outer_links_road_network
-                remove_location_modifier = SIA_outer_links_market_circuit
-                remove_location_modifier = SIA_outer_links_patrol_routes
-                remove_location_modifier = SIA_outer_links_mixed_network
-            }
+        location:scatacook = {
+            remove_location_modifier = SIA_outer_links_water_routes
+            remove_location_modifier = SIA_outer_links_road_network
+            remove_location_modifier = SIA_outer_links_market_circuit
+            remove_location_modifier = SIA_outer_links_patrol_routes
+            remove_location_modifier = SIA_outer_links_mixed_network
+        }
+
+        location:hackensack = {
+            remove_location_modifier = SIA_outer_links_water_routes
+            remove_location_modifier = SIA_outer_links_road_network
+            remove_location_modifier = SIA_outer_links_market_circuit
+            remove_location_modifier = SIA_outer_links_patrol_routes
+            remove_location_modifier = SIA_outer_links_mixed_network
+        }
+
+        location:raritan = {
+            remove_location_modifier = SIA_outer_links_water_routes
+            remove_location_modifier = SIA_outer_links_road_network
+            remove_location_modifier = SIA_outer_links_market_circuit
+            remove_location_modifier = SIA_outer_links_patrol_routes
+            remove_location_modifier = SIA_outer_links_mixed_network
+        }
+
+        location:navisink = {
+            remove_location_modifier = SIA_outer_links_water_routes
+            remove_location_modifier = SIA_outer_links_road_network
+            remove_location_modifier = SIA_outer_links_market_circuit
+            remove_location_modifier = SIA_outer_links_patrol_routes
+            remove_location_modifier = SIA_outer_links_mixed_network
+        }
+
+        location:piscopeek = {
+            remove_location_modifier = SIA_outer_links_water_routes
+            remove_location_modifier = SIA_outer_links_road_network
+            remove_location_modifier = SIA_outer_links_market_circuit
+            remove_location_modifier = SIA_outer_links_patrol_routes
+            remove_location_modifier = SIA_outer_links_mixed_network
+        }
+
+        location:tappan = {
+            remove_location_modifier = SIA_outer_links_water_routes
+            remove_location_modifier = SIA_outer_links_road_network
+            remove_location_modifier = SIA_outer_links_market_circuit
+            remove_location_modifier = SIA_outer_links_patrol_routes
+            remove_location_modifier = SIA_outer_links_mixed_network
+        }
+
+        location:nochpeem = {
+            remove_location_modifier = SIA_outer_links_water_routes
+            remove_location_modifier = SIA_outer_links_road_network
+            remove_location_modifier = SIA_outer_links_market_circuit
+            remove_location_modifier = SIA_outer_links_patrol_routes
+            remove_location_modifier = SIA_outer_links_mixed_network
+        }
+
     }
 }
 
@@ -6554,307 +5151,737 @@ scripted_effect SIA_outer_links_add_manhattan_hub = {
 
 scripted_effect SIA_outer_links_apply_water_routes = {
     location:massapequa = {
-        add_location_modifier = { modifier = SIA_outer_links_water_routes years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_water_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:unquachog = {
-        add_location_modifier = { modifier = SIA_outer_links_water_routes years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_water_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:montauk = {
-        add_location_modifier = { modifier = SIA_outer_links_water_routes years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_water_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
 
     location:quinnipiac = {
-        add_location_modifier = { modifier = SIA_outer_links_water_routes years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_water_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:rippowam = {
-        add_location_modifier = { modifier = SIA_outer_links_water_routes years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_water_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:scatacook = {
-        add_location_modifier = { modifier = SIA_outer_links_water_routes years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_water_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
 
     location:hackensack = {
-        add_location_modifier = { modifier = SIA_outer_links_water_routes years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_water_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:raritan = {
-        add_location_modifier = { modifier = SIA_outer_links_water_routes years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_water_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:navisink = {
-        add_location_modifier = { modifier = SIA_outer_links_water_routes years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_water_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:piscopeek = {
-        add_location_modifier = { modifier = SIA_outer_links_water_routes years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_water_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
 
-    location:poughkeepsie = {
-        add_location_modifier = { modifier = SIA_outer_links_water_routes years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:ponkhockie = {
-        add_location_modifier = { modifier = SIA_outer_links_water_routes years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:minisink = {
-        add_location_modifier = { modifier = SIA_outer_links_water_routes years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:kitchawanc = {
-        add_location_modifier = { modifier = SIA_outer_links_water_routes years = -1 mode = replace recalculate_immediately = yes }
+    location:tappan = {
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_water_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
 
-    location:mahicannituck = {
-        add_location_modifier = { modifier = SIA_outer_links_water_routes years = -1 mode = replace recalculate_immediately = yes }
+    location:nochpeem = {
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_water_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
-    location:horicon = {
-        add_location_modifier = { modifier = SIA_outer_links_water_routes years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:esquatak = {
-        add_location_modifier = { modifier = SIA_outer_links_water_routes years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:lenape = {
-        add_location_modifier = { modifier = SIA_outer_links_water_routes years = -1 mode = replace recalculate_immediately = yes }
-    }
+
 }
 
 scripted_effect SIA_outer_links_apply_road_network = {
     location:massapequa = {
-        add_location_modifier = { modifier = SIA_outer_links_road_network years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_road_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:unquachog = {
-        add_location_modifier = { modifier = SIA_outer_links_road_network years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_road_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:montauk = {
-        add_location_modifier = { modifier = SIA_outer_links_road_network years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_road_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
 
     location:quinnipiac = {
-        add_location_modifier = { modifier = SIA_outer_links_road_network years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_road_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:rippowam = {
-        add_location_modifier = { modifier = SIA_outer_links_road_network years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_road_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:scatacook = {
-        add_location_modifier = { modifier = SIA_outer_links_road_network years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_road_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
 
     location:hackensack = {
-        add_location_modifier = { modifier = SIA_outer_links_road_network years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_road_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:raritan = {
-        add_location_modifier = { modifier = SIA_outer_links_road_network years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_road_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:navisink = {
-        add_location_modifier = { modifier = SIA_outer_links_road_network years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_road_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:piscopeek = {
-        add_location_modifier = { modifier = SIA_outer_links_road_network years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_road_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
 
-    location:poughkeepsie = {
-        add_location_modifier = { modifier = SIA_outer_links_road_network years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:ponkhockie = {
-        add_location_modifier = { modifier = SIA_outer_links_road_network years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:minisink = {
-        add_location_modifier = { modifier = SIA_outer_links_road_network years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:kitchawanc = {
-        add_location_modifier = { modifier = SIA_outer_links_road_network years = -1 mode = replace recalculate_immediately = yes }
+    location:tappan = {
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_road_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
 
-    location:mahicannituck = {
-        add_location_modifier = { modifier = SIA_outer_links_road_network years = -1 mode = replace recalculate_immediately = yes }
+    location:nochpeem = {
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_road_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
-    location:horicon = {
-        add_location_modifier = { modifier = SIA_outer_links_road_network years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:esquatak = {
-        add_location_modifier = { modifier = SIA_outer_links_road_network years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:lenape = {
-        add_location_modifier = { modifier = SIA_outer_links_road_network years = -1 mode = replace recalculate_immediately = yes }
-    }
+
 }
 
 scripted_effect SIA_outer_links_apply_market_circuit = {
     location:massapequa = {
-        add_location_modifier = { modifier = SIA_outer_links_market_circuit years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_market_circuit
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:unquachog = {
-        add_location_modifier = { modifier = SIA_outer_links_market_circuit years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_market_circuit
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:montauk = {
-        add_location_modifier = { modifier = SIA_outer_links_market_circuit years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_market_circuit
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
 
     location:quinnipiac = {
-        add_location_modifier = { modifier = SIA_outer_links_market_circuit years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_market_circuit
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:rippowam = {
-        add_location_modifier = { modifier = SIA_outer_links_market_circuit years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_market_circuit
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:scatacook = {
-        add_location_modifier = { modifier = SIA_outer_links_market_circuit years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_market_circuit
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
 
     location:hackensack = {
-        add_location_modifier = { modifier = SIA_outer_links_market_circuit years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_market_circuit
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:raritan = {
-        add_location_modifier = { modifier = SIA_outer_links_market_circuit years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_market_circuit
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:navisink = {
-        add_location_modifier = { modifier = SIA_outer_links_market_circuit years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_market_circuit
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:piscopeek = {
-        add_location_modifier = { modifier = SIA_outer_links_market_circuit years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_market_circuit
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
 
-    location:poughkeepsie = {
-        add_location_modifier = { modifier = SIA_outer_links_market_circuit years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:ponkhockie = {
-        add_location_modifier = { modifier = SIA_outer_links_market_circuit years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:minisink = {
-        add_location_modifier = { modifier = SIA_outer_links_market_circuit years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:kitchawanc = {
-        add_location_modifier = { modifier = SIA_outer_links_market_circuit years = -1 mode = replace recalculate_immediately = yes }
+    location:tappan = {
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_market_circuit
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
 
-    location:mahicannituck = {
-        add_location_modifier = { modifier = SIA_outer_links_market_circuit years = -1 mode = replace recalculate_immediately = yes }
+    location:nochpeem = {
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_market_circuit
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
-    location:horicon = {
-        add_location_modifier = { modifier = SIA_outer_links_market_circuit years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:esquatak = {
-        add_location_modifier = { modifier = SIA_outer_links_market_circuit years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:lenape = {
-        add_location_modifier = { modifier = SIA_outer_links_market_circuit years = -1 mode = replace recalculate_immediately = yes }
-    }
+
 }
 
 scripted_effect SIA_outer_links_apply_patrol_routes = {
     location:massapequa = {
-        add_location_modifier = { modifier = SIA_outer_links_patrol_routes years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_patrol_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:unquachog = {
-        add_location_modifier = { modifier = SIA_outer_links_patrol_routes years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_patrol_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:montauk = {
-        add_location_modifier = { modifier = SIA_outer_links_patrol_routes years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_patrol_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
 
     location:quinnipiac = {
-        add_location_modifier = { modifier = SIA_outer_links_patrol_routes years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_patrol_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:rippowam = {
-        add_location_modifier = { modifier = SIA_outer_links_patrol_routes years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_patrol_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:scatacook = {
-        add_location_modifier = { modifier = SIA_outer_links_patrol_routes years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_patrol_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
 
     location:hackensack = {
-        add_location_modifier = { modifier = SIA_outer_links_patrol_routes years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_patrol_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:raritan = {
-        add_location_modifier = { modifier = SIA_outer_links_patrol_routes years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_patrol_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:navisink = {
-        add_location_modifier = { modifier = SIA_outer_links_patrol_routes years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_patrol_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:piscopeek = {
-        add_location_modifier = { modifier = SIA_outer_links_patrol_routes years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_patrol_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
 
-    location:poughkeepsie = {
-        add_location_modifier = { modifier = SIA_outer_links_patrol_routes years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:ponkhockie = {
-        add_location_modifier = { modifier = SIA_outer_links_patrol_routes years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:minisink = {
-        add_location_modifier = { modifier = SIA_outer_links_patrol_routes years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:kitchawanc = {
-        add_location_modifier = { modifier = SIA_outer_links_patrol_routes years = -1 mode = replace recalculate_immediately = yes }
+    location:tappan = {
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_patrol_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
 
-    location:mahicannituck = {
-        add_location_modifier = { modifier = SIA_outer_links_patrol_routes years = -1 mode = replace recalculate_immediately = yes }
+    location:nochpeem = {
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_patrol_routes
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
-    location:horicon = {
-        add_location_modifier = { modifier = SIA_outer_links_patrol_routes years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:esquatak = {
-        add_location_modifier = { modifier = SIA_outer_links_patrol_routes years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:lenape = {
-        add_location_modifier = { modifier = SIA_outer_links_patrol_routes years = -1 mode = replace recalculate_immediately = yes }
-    }
+
 }
 
 scripted_effect SIA_outer_links_apply_mixed_network = {
     location:massapequa = {
-        add_location_modifier = { modifier = SIA_outer_links_mixed_network years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_mixed_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:unquachog = {
-        add_location_modifier = { modifier = SIA_outer_links_mixed_network years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_mixed_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:montauk = {
-        add_location_modifier = { modifier = SIA_outer_links_mixed_network years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_mixed_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
 
     location:quinnipiac = {
-        add_location_modifier = { modifier = SIA_outer_links_mixed_network years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_mixed_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:rippowam = {
-        add_location_modifier = { modifier = SIA_outer_links_mixed_network years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_mixed_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:scatacook = {
-        add_location_modifier = { modifier = SIA_outer_links_mixed_network years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_mixed_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
 
     location:hackensack = {
-        add_location_modifier = { modifier = SIA_outer_links_mixed_network years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_mixed_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:raritan = {
-        add_location_modifier = { modifier = SIA_outer_links_mixed_network years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_mixed_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:navisink = {
-        add_location_modifier = { modifier = SIA_outer_links_mixed_network years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_mixed_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
+
     location:piscopeek = {
-        add_location_modifier = { modifier = SIA_outer_links_mixed_network years = -1 mode = replace recalculate_immediately = yes }
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_mixed_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
 
-    location:poughkeepsie = {
-        add_location_modifier = { modifier = SIA_outer_links_mixed_network years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:ponkhockie = {
-        add_location_modifier = { modifier = SIA_outer_links_mixed_network years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:minisink = {
-        add_location_modifier = { modifier = SIA_outer_links_mixed_network years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:kitchawanc = {
-        add_location_modifier = { modifier = SIA_outer_links_mixed_network years = -1 mode = replace recalculate_immediately = yes }
+    location:tappan = {
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_mixed_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
 
-    location:mahicannituck = {
-        add_location_modifier = { modifier = SIA_outer_links_mixed_network years = -1 mode = replace recalculate_immediately = yes }
+    location:nochpeem = {
+        if = {
+            limit = { owner = root }
+            add_location_modifier = {
+                modifier = SIA_outer_links_mixed_network
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
     }
-    location:horicon = {
-        add_location_modifier = { modifier = SIA_outer_links_mixed_network years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:esquatak = {
-        add_location_modifier = { modifier = SIA_outer_links_mixed_network years = -1 mode = replace recalculate_immediately = yes }
-    }
-    location:lenape = {
-        add_location_modifier = { modifier = SIA_outer_links_mixed_network years = -1 mode = replace recalculate_immediately = yes }
-    }
+
 }
 
 scripted_effect SIA_outer_links_apply_selected_modifiers = {
@@ -7352,18 +6379,6 @@ scripted_effect SIA_outer_counties_apply_modifier_to_raritan = {
     location:piscopeek = { SIA_outer_counties_add_modifier_if_owned = { modifier = $modifier$ } }
 }
 
-scripted_effect SIA_outer_counties_apply_modifier_to_hudson = {
-    location:poughkeepsie = { SIA_outer_counties_add_modifier_if_owned = { modifier = $modifier$ } }
-    location:ponkhockie = { SIA_outer_counties_add_modifier_if_owned = { modifier = $modifier$ } }
-    location:minisink = { SIA_outer_counties_add_modifier_if_owned = { modifier = $modifier$ } }
-    location:kitchawanc = { SIA_outer_counties_add_modifier_if_owned = { modifier = $modifier$ } }
-
-    location:mahicannituck = { SIA_outer_counties_add_modifier_if_owned = { modifier = $modifier$ } }
-    location:horicon = { SIA_outer_counties_add_modifier_if_owned = { modifier = $modifier$ } }
-    location:esquatak = { SIA_outer_counties_add_modifier_if_owned = { modifier = $modifier$ } }
-    location:lenape = { SIA_outer_counties_add_modifier_if_owned = { modifier = $modifier$ } }
-}
-
 scripted_effect SIA_outer_counties_apply_selected_to_long_island = {
     if = {
         limit = { has_variable = SIA_outer_counties_policy_townships }
@@ -7427,28 +6442,6 @@ scripted_effect SIA_outer_counties_apply_selected_to_raritan = {
     }
     else = {
         SIA_outer_counties_apply_modifier_to_raritan = { modifier = SIA_outer_counties_mixed_charter }
-    }
-}
-
-scripted_effect SIA_outer_counties_apply_selected_to_hudson = {
-    if = {
-        limit = { has_variable = SIA_outer_counties_policy_townships }
-        SIA_outer_counties_apply_modifier_to_hudson = { modifier = SIA_outer_counties_township_courts }
-    }
-    else_if = {
-        limit = { has_variable = SIA_outer_counties_policy_magistrates }
-        SIA_outer_counties_apply_modifier_to_hudson = { modifier = SIA_outer_counties_sheriff_courts }
-    }
-    else_if = {
-        limit = { has_variable = SIA_outer_counties_policy_land_records }
-        SIA_outer_counties_apply_modifier_to_hudson = { modifier = SIA_outer_counties_land_offices }
-    }
-    else_if = {
-        limit = { has_variable = SIA_outer_counties_policy_commissioners }
-        SIA_outer_counties_apply_modifier_to_hudson = { modifier = SIA_outer_counties_road_commissioners }
-    }
-    else = {
-        SIA_outer_counties_apply_modifier_to_hudson = { modifier = SIA_outer_counties_mixed_charter }
     }
 }
 
@@ -7633,43 +6626,6 @@ SIA_founding_frontier.803 = {
             text = "SIA_founding_frontier.803.a.tt"
         }
         SIA_outer_counties_apply_selected_to_raritan = yes
-
-        trigger_event_non_silently = {
-            id = SIA_founding_frontier.804
-            months = { 2 4 }
-        }
-    }
-}
-
-SIA_founding_frontier.804 = {
-    hide_portraits = yes
-    type = country_event
-    category = situation_event
-
-    title = SIA_founding_frontier.804.title
-    desc = SIA_founding_frontier.804.desc
-    outcome = neutral
-
-
-
-    illustration_tags = {
-        10 = regular
-        10 = interior
-    }
-
-    immediate = {
-        event_illustration_estate_effect = {
-            foreground = estate_type:burghers_estate
-            background = estate_type:nobles_estate
-        }
-    }
-
-    option = {
-        name = SIA_founding_frontier.804.a
-        custom_tooltip = {
-            text = "SIA_founding_frontier.804.a.tt"
-        }
-        SIA_outer_counties_apply_selected_to_hudson = yes
 
         trigger_event_non_silently = {
             id = SIA_founding_frontier.805

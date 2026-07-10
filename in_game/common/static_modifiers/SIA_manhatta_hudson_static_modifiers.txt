@@ -1,0 +1,52 @@
+﻿# Add these to common/static_modifiers/SIA_frontier_static_modifiers.txt
+# or load this file separately from common/static_modifiers/.
+
+SIA_manhattan_ferry_network = {
+    game_data = {
+        category = location
+    }
+
+    local_market_access = 0.015
+    local_supply_limit_modifier = 0.01
+    local_distance_from_capital_speed_propagation = 0.015
+}
+
+SIA_manhattan_provisioning_district = {
+    game_data = {
+        category = location
+    }
+
+    local_monthly_food_modifier = 0.015
+    local_population_capacity_modifier = 0.015
+    local_monthly_prosperity = 0.005
+}
+
+SIA_manhattan_woodland_claims = {
+    game_data = {
+        category = location
+    }
+
+    local_lumber_output_modifier = 0.015
+    local_raw_material_output = 0.005
+    local_construction_speed = 0.005
+}
+
+SIA_manhattan_provincial_watch = {
+    game_data = {
+        category = location
+    }
+
+    local_monthly_control = 0.01
+    local_garrison_growth = 0.01
+    local_supply_limit_modifier = 0.005
+}
+
+SIA_manhattan_provincial_center = {
+    game_data = {
+        category = location
+    }
+
+    local_market_access = 0.01
+    local_monthly_prosperity = 0.005
+    local_distance_from_capital_speed_propagation = 0.015
+}
