@@ -1,0 +1,111 @@
+namespace = SIA_usa_government_reforms
+
+scripted_effect SIA_remove_sia_major_government_reforms = {
+	# Former SWS / Manhattan founding major reforms.
+	if = {
+		limit = { has_reform = government_reform:SIA_shipwrecked_survivors_government }
+		remove_reform = government_reform:SIA_shipwrecked_survivors_government
+	}
+	if = {
+		limit = { has_reform = government_reform:SIA_manhattan_governor_council }
+		remove_reform = government_reform:SIA_manhattan_governor_council
+	}
+	if = {
+		limit = { has_reform = government_reform:SIA_manhattan_civic_compact }
+		remove_reform = government_reform:SIA_manhattan_civic_compact
+	}
+	if = {
+		limit = { has_reform = government_reform:SIA_manhattan_merchant_magistracy }
+		remove_reform = government_reform:SIA_manhattan_merchant_magistracy
+	}
+
+	# USA major reforms, included so this event can safely be re-fired/debug-fired.
+	if = {
+		limit = { has_reform = government_reform:SIA_yankee_civic_industrial_commonwealth }
+		remove_reform = government_reform:SIA_yankee_civic_industrial_commonwealth
+	}
+	if = {
+		limit = { has_reform = government_reform:SIA_hudson_delaware_commercial_pluralism }
+		remove_reform = government_reform:SIA_hudson_delaware_commercial_pluralism
+	}
+	if = {
+		limit = { has_reform = government_reform:SIA_chesapeake_gentry_republic }
+		remove_reform = government_reform:SIA_chesapeake_gentry_republic
+	}
+	if = {
+		limit = { has_reform = government_reform:SIA_lowcountry_staple_oligarchy }
+		remove_reform = government_reform:SIA_lowcountry_staple_oligarchy
+	}
+	if = {
+		limit = { has_reform = government_reform:SIA_backcountry_freeholder_democracy }
+		remove_reform = government_reform:SIA_backcountry_freeholder_democracy
+	}
+	if = {
+		limit = { has_reform = government_reform:SIA_western_land_ordinance_republic }
+		remove_reform = government_reform:SIA_western_land_ordinance_republic
+	}
+}
+
+SIA_usa_government_reforms.1 = {
+	type = country_event
+	hide_portraits = yes
+
+	title = SIA_usa_government_reforms.1.title
+	desc = SIA_usa_government_reforms.1.desc
+	outcome = neutral
+
+	# No trigger block: fired directly by the Form USA action.
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	option = {
+		name = SIA_usa_government_reforms.1.a
+		custom_tooltip = SIA_usa_government_reforms.1.a.tt
+
+		SIA_remove_sia_major_government_reforms = yes
+		add_reform = government_reform:SIA_yankee_civic_industrial_commonwealth
+	}
+
+	option = {
+		name = SIA_usa_government_reforms.1.b
+		custom_tooltip = SIA_usa_government_reforms.1.b.tt
+
+		SIA_remove_sia_major_government_reforms = yes
+		add_reform = government_reform:SIA_hudson_delaware_commercial_pluralism
+	}
+
+	option = {
+		name = SIA_usa_government_reforms.1.c
+		custom_tooltip = SIA_usa_government_reforms.1.c.tt
+
+		SIA_remove_sia_major_government_reforms = yes
+		add_reform = government_reform:SIA_chesapeake_gentry_republic
+	}
+
+	option = {
+		name = SIA_usa_government_reforms.1.d
+		custom_tooltip = SIA_usa_government_reforms.1.d.tt
+
+		SIA_remove_sia_major_government_reforms = yes
+		add_reform = government_reform:SIA_lowcountry_staple_oligarchy
+	}
+
+	option = {
+		name = SIA_usa_government_reforms.1.e
+		custom_tooltip = SIA_usa_government_reforms.1.e.tt
+
+		SIA_remove_sia_major_government_reforms = yes
+		add_reform = government_reform:SIA_backcountry_freeholder_democracy
+	}
+
+	option = {
+		name = SIA_usa_government_reforms.1.f
+		custom_tooltip = SIA_usa_government_reforms.1.f.tt
+
+		SIA_remove_sia_major_government_reforms = yes
+		add_reform = government_reform:SIA_western_land_ordinance_republic
+	}
+}

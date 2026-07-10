@@ -1,0 +1,2597 @@
+﻿namespace = SIA_founding_long_way_home
+
+scripted_effect SIA_lwh_clear_foundation_stage_modifiers = {
+    hidden_effect = {
+        location:manhattan = {
+            remove_location_modifier = sia_lwh_full_naval_stores_district
+            remove_location_modifier = sia_lwh_chartered_naval_guilds
+            remove_location_modifier = sia_lwh_public_stores_private_kilns
+            remove_location_modifier = sia_lwh_repair_yards_and_tar_pits
+            remove_location_modifier = sia_lwh_licensed_fisheries_and_shore_stores
+            remove_location_modifier = sia_lwh_chartered_watermen_and_fishing_masters
+            remove_location_modifier = sia_lwh_ferries_launches_and_bay_craft
+            remove_location_modifier = sia_lwh_common_fishing_rights
+            remove_location_modifier = sia_lwh_foundation_waterfront_network
+        }
+        remove_country_modifier = sia_lwh_state_licensed_pilots
+        remove_country_modifier = sia_lwh_chartered_pilot_guild
+        remove_country_modifier = sia_lwh_naval_pilot_corps
+        remove_country_modifier = sia_lwh_free_fisher_pilots
+        remove_country_modifier = sia_lwh_full_coastal_survey
+        remove_country_modifier = sia_lwh_northward_soundings
+        remove_country_modifier = sia_lwh_hudson_and_inland_soundings
+        remove_country_modifier = sia_lwh_essential_soundings_only
+        remove_country_modifier = sia_lwh_permanent_sea_stations
+        remove_country_modifier = sia_lwh_repair_anchorages_and_supply_caches
+        remove_country_modifier = sia_lwh_seasonal_fishing_stations
+        remove_country_modifier = sia_lwh_signal_fires_and_emergency_caches
+        remove_country_modifier = sia_lwh_armed_ocean_ships
+        remove_country_modifier = sia_lwh_stout_ocean_traders
+        remove_country_modifier = sia_lwh_fast_scout_vessels
+        remove_country_modifier = sia_lwh_refitted_coasters
+        remove_country_modifier = sia_lwh_seasoned_ocean_frames
+        remove_country_modifier = sia_lwh_expanded_timber_procurement
+        remove_country_modifier = sia_lwh_green_timber_hulls
+        remove_country_modifier = sia_lwh_full_ocean_outfitting
+        remove_country_modifier = sia_lwh_local_rigging_and_sailcloth
+        remove_country_modifier = sia_lwh_stripped_fittings
+        remove_country_modifier = sia_lwh_full_northern_probe
+        remove_country_modifier = sia_lwh_grand_banks_fisheries
+        remove_country_modifier = sia_lwh_foreign_sail_search
+        remove_country_modifier = sia_lwh_cautious_far_water_trial
+        remove_country_modifier = sia_lwh_northern_stepping_stone_soundings
+        remove_country_modifier = sia_lwh_grand_banks_route
+        remove_country_modifier = sia_lwh_storm_track_search
+        remove_country_modifier = sia_lwh_measured_outer_circuit
+        remove_country_modifier = sia_lwh_pressed_through_north_atlantic_weather
+        remove_country_modifier = sia_lwh_returned_with_useful_soundings
+        remove_country_modifier = sia_lwh_wintered_at_far_anchorage
+        remove_country_modifier = sia_lwh_open_sea_exploration_allowed
+        remove_country_modifier = sia_lwh_triumphant_reconnection
+        remove_country_modifier = sia_lwh_formal_reconnection
+        remove_country_modifier = sia_lwh_practical_reconnection
+        remove_country_modifier = sia_lwh_limited_reconnection
+        remove_country_modifier = sia_lwh_battered_reconnection
+        remove_country_modifier = sia_lwh_foundation_triumphant_reconnection
+        remove_country_modifier = sia_lwh_foundation_formal_reconnection
+        remove_country_modifier = sia_lwh_foundation_practical_reconnection
+        remove_country_modifier = sia_lwh_foundation_limited_reconnection
+        remove_country_modifier = sia_lwh_foundation_battered_reconnection
+    }
+}
+
+scripted_effect SIA_lwh_apply_foundation_combined_modifiers = {
+    SIA_lwh_clear_foundation_stage_modifiers = yes
+
+    location:manhattan = {
+        add_location_modifier = {
+            modifier = sia_lwh_foundation_waterfront_network
+            years = -1
+            mode = replace
+            recalculate_immediately = yes
+        }
+    }
+
+    if = {
+        limit = { has_variable = SIA_lwh_final_triumphant_reconnection }
+        add_country_modifier = { modifier = sia_lwh_foundation_triumphant_reconnection years = -1 mode = replace recalculate_immediately = yes }
+    }
+    else_if = {
+        limit = { has_variable = SIA_lwh_final_formal_reconnection }
+        add_country_modifier = { modifier = sia_lwh_foundation_formal_reconnection years = -1 mode = replace recalculate_immediately = yes }
+    }
+    else_if = {
+        limit = { has_variable = SIA_lwh_final_practical_reconnection }
+        add_country_modifier = { modifier = sia_lwh_foundation_practical_reconnection years = -1 mode = replace recalculate_immediately = yes }
+    }
+    else_if = {
+        limit = { has_variable = SIA_lwh_final_battered_reconnection }
+        add_country_modifier = { modifier = sia_lwh_foundation_battered_reconnection years = -1 mode = replace recalculate_immediately = yes }
+    }
+    else = {
+        add_country_modifier = { modifier = sia_lwh_foundation_limited_reconnection years = -1 mode = replace recalculate_immediately = yes }
+    }
+}
+
+
+# Rebuild the Waterfront
+SIA_founding_long_way_home.100 = {
+    hide_portraits = yes
+    type = country_event
+    category = situation_event
+
+    title = SIA_founding_long_way_home.100.title
+    desc = SIA_founding_long_way_home.100.desc
+    outcome = neutral
+
+
+    illustration_tags = {
+        10 = regular
+        10 = exterior
+    }
+
+    immediate = {
+        event_illustration_estate_effect = {
+            foreground = estate_type:burghers_estate
+            background = estate_type:burghers_estate
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.100.a
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.100.a.tt"
+        }
+        high_reward_option = yes
+
+        set_variable = SIA_lwh_waterfront_full_naval_district
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.101
+            months = { 3 6 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.100.b
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.100.b.tt"
+        }
+        add_gold = 35
+        set_variable = SIA_lwh_waterfront_chartered_guilds
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.101
+            months = { 3 6 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.100.c
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.100.c.tt"
+        }
+        add_gold = 50
+        set_variable = SIA_lwh_waterfront_public_stores_private_kilns
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.101
+            months = { 3 6 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.100.d
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.100.d.tt"
+        }
+        high_risk_option = yes
+
+        add_gold = 85
+        set_variable = SIA_lwh_waterfront_repair_yards_and_tar_pits
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.101
+            months = { 3 6 }
+        }
+    }
+}
+
+# The Waterfront Works Completed
+SIA_founding_long_way_home.101 = {
+    hide_portraits = yes
+    type = country_event
+    category = situation_event
+
+    title = SIA_founding_long_way_home.101.title
+    desc = SIA_founding_long_way_home.101.desc
+    outcome = positive
+
+
+    illustration_tags = {
+        10 = happy
+        10 = exterior
+    }
+
+    immediate = {
+        event_illustration_estate_effect = {
+            foreground = estate_type:burghers_estate
+            background = estate_type:burghers_estate
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.101.a
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.101.a.tt"
+        }
+        location:manhattan = {
+            if = {
+                limit = {
+                    root = { has_variable = SIA_lwh_waterfront_full_naval_district }
+                }
+
+                change_building_level_in_location = {
+                    building = building_type:naval_supplies_guild
+                    value = 1
+                    owner = root
+                }
+
+                change_building_level_in_location = {
+                    building = building_type:tar_kiln
+                    value = 1
+                    owner = root
+                }
+
+                if = {
+                    limit = {
+                        NOT = { has_building_with_at_least_one_level = dock }
+                    }
+
+                    change_building_level_in_location = {
+                        building = building_type:dock
+                        value = 1
+                        owner = root
+                    }
+                }
+
+                change_building_level_in_location = {
+                    building = building_type:fiber_crops_farm
+                    value = 1
+                    owner = root
+                }
+
+                add_location_modifier = {
+                    modifier = sia_lwh_full_naval_stores_district
+                    years = -1
+                    mode = replace
+                    recalculate_immediately = yes
+                }
+            }
+
+            if = {
+                limit = {
+                    root = { has_variable = SIA_lwh_waterfront_chartered_guilds }
+                }
+
+                change_building_level_in_location = {
+                    building = building_type:naval_supplies_guild
+                    value = 1
+                    owner = root
+                }
+
+                change_building_level_in_location = {
+                    building = building_type:tar_kiln
+                    value = 1
+                    owner = root
+                }
+
+                add_location_modifier = {
+                    modifier = sia_lwh_chartered_naval_guilds
+                    years = -1
+                    mode = replace
+                    recalculate_immediately = yes
+                }
+            }
+
+            if = {
+                limit = {
+                    root = { has_variable = SIA_lwh_waterfront_public_stores_private_kilns }
+                }
+
+                change_building_level_in_location = {
+                    building = building_type:naval_supplies_guild
+                    value = 1
+                    owner = root
+                }
+
+                change_building_level_in_location = {
+                    building = building_type:tar_kiln
+                    value = 1
+                    owner = root
+                }
+
+                add_location_modifier = {
+                    modifier = sia_lwh_public_stores_private_kilns
+                    years = -1
+                    mode = replace
+                    recalculate_immediately = yes
+                }
+            }
+
+            if = {
+                limit = {
+                    root = { has_variable = SIA_lwh_waterfront_repair_yards_and_tar_pits }
+                }
+
+                change_building_level_in_location = {
+                    building = building_type:tar_kiln
+                    value = 1
+                    owner = root
+                }
+
+                add_location_modifier = {
+                    modifier = sia_lwh_repair_yards_and_tar_pits
+                    years = -1
+                    mode = replace
+                    recalculate_immediately = yes
+                }
+            }
+        }
+
+        remove_variable = SIA_lwh_event_chain_active
+        remove_variable = SIA_lwh_waterfront_full_naval_district
+        remove_variable = SIA_lwh_waterfront_chartered_guilds
+        remove_variable = SIA_lwh_waterfront_public_stores_private_kilns
+        remove_variable = SIA_lwh_waterfront_repair_yards_and_tar_pits
+    }
+}
+
+# Exploit the Local Waters
+SIA_founding_long_way_home.200 = {
+    hide_portraits = yes
+    type = country_event
+    category = situation_event
+
+    title = SIA_founding_long_way_home.200.title
+    desc = SIA_founding_long_way_home.200.desc
+    outcome = neutral
+
+
+    illustration_tags = {
+        10 = regular
+        10 = exterior
+    }
+
+    immediate = {
+        event_illustration_estate_effect = {
+            foreground = estate_type:burghers_estate
+            background = estate_type:burghers_estate
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.200.a
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.200.a.tt"
+        }
+        high_reward_option = yes
+
+        set_variable = SIA_lwh_local_waters_licensed_fisheries
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.201
+            months = { 2 4 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.200.b
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.200.b.tt"
+        }
+        add_gold = 25
+        set_variable = SIA_lwh_local_waters_chartered_watermen
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.201
+            months = { 2 4 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.200.c
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.200.c.tt"
+        }
+        add_gold = 35
+        set_variable = SIA_lwh_local_waters_bay_craft
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.201
+            months = { 2 4 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.200.d
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.200.d.tt"
+        }
+        add_gold = 50
+        set_variable = SIA_lwh_local_waters_common_fishing
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.201
+            months = { 2 4 }
+        }
+    }
+}
+
+# The Waters Brought Into Use
+SIA_founding_long_way_home.201 = {
+    hide_portraits = yes
+    type = country_event
+    category = situation_event
+
+    title = SIA_founding_long_way_home.201.title
+    desc = SIA_founding_long_way_home.201.desc
+    outcome = positive
+
+
+    illustration_tags = {
+        10 = happy
+        10 = exterior
+    }
+
+    immediate = {
+        event_illustration_estate_effect = {
+            foreground = estate_type:burghers_estate
+            background = estate_type:burghers_estate
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.201.a
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.201.a.tt"
+        }
+        location:manhattan = {
+            if = {
+                limit = {
+                    root = { has_variable = SIA_lwh_local_waters_licensed_fisheries }
+                }
+
+                change_building_level_in_location = {
+                    building = building_type:sia_coastal_fisheries
+                    value = 1
+                    owner = root
+                }
+
+                change_building_level_in_location = {
+                    building = building_type:market_warehouse
+                    value = 1
+                    owner = root
+                }
+
+                add_location_modifier = {
+                    modifier = sia_lwh_licensed_fisheries_and_shore_stores
+                    years = -1
+                    mode = replace
+                    recalculate_immediately = yes
+                }
+            }
+
+            if = {
+                limit = {
+                    root = { has_variable = SIA_lwh_local_waters_chartered_watermen }
+                }
+
+                change_building_level_in_location = {
+                    building = building_type:sia_coastal_fisheries
+                    value = 1
+                    owner = root
+                }
+
+                add_location_modifier = {
+                    modifier = sia_lwh_chartered_watermen_and_fishing_masters
+                    years = -1
+                    mode = replace
+                    recalculate_immediately = yes
+                }
+            }
+
+            if = {
+                limit = {
+                    root = { has_variable = SIA_lwh_local_waters_bay_craft }
+                }
+
+                change_building_level_in_location = {
+                    building = building_type:sia_coastal_fisheries
+                    value = 1
+                    owner = root
+                }
+
+                add_location_modifier = {
+                    modifier = sia_lwh_ferries_launches_and_bay_craft
+                    years = -1
+                    mode = replace
+                    recalculate_immediately = yes
+                }
+            }
+
+            if = {
+                limit = {
+                    root = { has_variable = SIA_lwh_local_waters_common_fishing }
+                }
+
+                change_building_level_in_location = {
+                    building = building_type:sia_coastal_fisheries
+                    value = 1
+                    owner = root
+                }
+
+                add_location_modifier = {
+                    modifier = sia_lwh_common_fishing_rights
+                    years = -1
+                    mode = replace
+                    recalculate_immediately = yes
+                }
+            }
+        }
+
+        remove_variable = SIA_lwh_event_chain_active
+        remove_variable = SIA_lwh_local_waters_licensed_fisheries
+        remove_variable = SIA_lwh_local_waters_chartered_watermen
+        remove_variable = SIA_lwh_local_waters_bay_craft
+        remove_variable = SIA_lwh_local_waters_common_fishing
+    }
+}
+
+# Charter the Coasting Service: The Need for Pilots
+SIA_founding_long_way_home.300 = {
+    hide_portraits = yes
+    type = country_event
+    category = situation_event
+
+    title = SIA_founding_long_way_home.300.title
+    desc = SIA_founding_long_way_home.300.desc
+    outcome = neutral
+
+
+    illustration_tags = {
+        10 = regular
+        10 = exterior
+    }
+
+    immediate = {
+        event_illustration_estate_effect = {
+            foreground = estate_type:burghers_estate
+            background = estate_type:burghers_estate
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.300.a
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.300.a.tt"
+        }
+        high_reward_option = yes
+
+        set_variable = SIA_lwh_coasting_state_licensed_pilots
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.301
+            months = { 1 2 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.300.b
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.300.b.tt"
+        }
+        add_gold = 25
+        set_variable = SIA_lwh_coasting_pilot_guild
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.301
+            months = { 1 2 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.300.c
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.300.c.tt"
+        }
+        add_gold = 10
+        set_variable = SIA_lwh_coasting_naval_pilot_corps
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.301
+            months = { 1 2 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.300.d
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.300.d.tt"
+        }
+        add_gold = 40
+        set_variable = SIA_lwh_coasting_free_fisher_pilots
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.301
+            months = { 1 2 }
+        }
+    }
+}
+
+# Charter the Coasting Service: Soundings Beyond the Bay
+SIA_founding_long_way_home.301 = {
+    hide_portraits = yes
+    type = country_event
+    category = situation_event
+
+    title = SIA_founding_long_way_home.301.title
+    desc = SIA_founding_long_way_home.301.desc
+    outcome = neutral
+
+
+    illustration_tags = {
+        10 = regular
+        10 = exterior
+    }
+
+    immediate = {
+        event_illustration_estate_effect = {
+            foreground = estate_type:burghers_estate
+            background = estate_type:burghers_estate
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.301.a
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.301.a.tt"
+        }
+        high_reward_option = yes
+
+        set_variable = SIA_lwh_coasting_full_coastal_survey
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.302
+            months = { 2 4 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.301.b
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.301.b.tt"
+        }
+        add_gold = 25
+        set_variable = SIA_lwh_coasting_northward_soundings
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.302
+            months = { 2 4 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.301.c
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.301.c.tt"
+        }
+        add_gold = 50
+        set_variable = SIA_lwh_coasting_hudson_soundings
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.302
+            months = { 2 4 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.301.d
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.301.d.tt"
+        }
+        add_gold = 60
+        set_variable = SIA_lwh_coasting_essential_soundings
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.302
+            months = { 2 4 }
+        }
+    }
+}
+
+# Charter the Coasting Service: Stations Along the Water
+SIA_founding_long_way_home.302 = {
+    hide_portraits = yes
+    type = country_event
+    category = situation_event
+
+    title = SIA_founding_long_way_home.302.title
+    desc = SIA_founding_long_way_home.302.desc
+    outcome = neutral
+
+
+    illustration_tags = {
+        10 = regular
+        10 = exterior
+    }
+
+    immediate = {
+        event_illustration_estate_effect = {
+            foreground = estate_type:burghers_estate
+            background = estate_type:burghers_estate
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.302.a
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.302.a.tt"
+        }
+        high_reward_option = yes
+
+        set_variable = SIA_lwh_coasting_permanent_sea_stations
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.303
+            months = { 2 4 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.302.b
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.302.b.tt"
+        }
+        add_gold = 25
+        set_variable = SIA_lwh_coasting_repair_anchorages
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.303
+            months = { 2 4 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.302.c
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.302.c.tt"
+        }
+        add_gold = 50
+        set_variable = SIA_lwh_coasting_seasonal_fishing_stations
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.303
+            months = { 2 4 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.302.d
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.302.d.tt"
+        }
+        add_gold = 70
+        set_variable = SIA_lwh_coasting_signal_fires_and_caches
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.303
+            months = { 2 4 }
+        }
+    }
+}
+
+# Charter the Coasting Service: The Coasting Charter
+SIA_founding_long_way_home.303 = {
+    hide_portraits = yes
+    type = country_event
+    category = situation_event
+
+    title = SIA_founding_long_way_home.303.title
+    desc = SIA_founding_long_way_home.303.desc
+    outcome = positive
+
+
+    illustration_tags = {
+        10 = happy
+        10 = exterior
+    }
+
+    immediate = {
+        event_illustration_estate_effect = {
+            foreground = estate_type:burghers_estate
+            background = estate_type:burghers_estate
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.303.a
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.303.a.tt"
+        }
+        if = {
+            limit = {
+                has_variable = SIA_lwh_coasting_state_licensed_pilots
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_state_licensed_pilots
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_coasting_pilot_guild
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_chartered_pilot_guild
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_coasting_naval_pilot_corps
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_naval_pilot_corps
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_coasting_free_fisher_pilots
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_free_fisher_pilots
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_coasting_full_coastal_survey
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_full_coastal_survey
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_coasting_northward_soundings
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_northward_soundings
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_coasting_hudson_soundings
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_hudson_and_inland_soundings
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_coasting_essential_soundings
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_essential_soundings_only
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_coasting_permanent_sea_stations
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_permanent_sea_stations
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_coasting_repair_anchorages
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_repair_anchorages_and_supply_caches
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_coasting_seasonal_fishing_stations
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_seasonal_fishing_stations
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_coasting_signal_fires_and_caches
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_signal_fires_and_emergency_caches
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        discover_area = area:massachusetts_area
+        discover_area = area:new_hampshire_area
+        discover_area = area:maine_area
+        discover_area = area:maryland_area
+        discover_area = area:virginia_area
+
+
+        set_variable = SIA_lwh_coasting_service_chartered
+
+        remove_variable = SIA_lwh_event_chain_active
+
+        remove_variable = SIA_lwh_coasting_state_licensed_pilots
+        remove_variable = SIA_lwh_coasting_pilot_guild
+        remove_variable = SIA_lwh_coasting_naval_pilot_corps
+        remove_variable = SIA_lwh_coasting_free_fisher_pilots
+
+        remove_variable = SIA_lwh_coasting_full_coastal_survey
+        remove_variable = SIA_lwh_coasting_northward_soundings
+        remove_variable = SIA_lwh_coasting_hudson_soundings
+        remove_variable = SIA_lwh_coasting_essential_soundings
+
+        remove_variable = SIA_lwh_coasting_permanent_sea_stations
+        remove_variable = SIA_lwh_coasting_repair_anchorages
+        remove_variable = SIA_lwh_coasting_seasonal_fishing_stations
+        remove_variable = SIA_lwh_coasting_signal_fires_and_caches
+    }
+}
+
+# Build Blue-Water Hulls: The Hulls We Need
+SIA_founding_long_way_home.400 = {
+    hide_portraits = yes
+    type = country_event
+    category = situation_event
+
+    title = SIA_founding_long_way_home.400.title
+    desc = SIA_founding_long_way_home.400.desc
+    outcome = neutral
+
+
+    illustration_tags = {
+        10 = regular
+        10 = exterior
+    }
+
+    immediate = {
+        event_illustration_estate_effect = {
+            foreground = estate_type:burghers_estate
+            background = estate_type:burghers_estate
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.400.a
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.400.a.tt"
+        }
+        high_reward_option = yes
+
+        set_variable = SIA_lwh_hulls_choice_armed_ocean_ships
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.401
+            months = { 3 6 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.400.b
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.400.b.tt"
+        }
+        add_gold = 40
+        set_variable = SIA_lwh_hulls_choice_stout_ocean_traders
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.401
+            months = { 3 6 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.400.c
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.400.c.tt"
+        }
+        add_gold = 80
+        set_variable = SIA_lwh_hulls_choice_fast_scout_vessels
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.401
+            months = { 3 6 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.400.d
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.400.d.tt"
+        }
+        high_risk_option = yes
+
+        add_gold = 120
+        set_variable = SIA_lwh_hulls_choice_refitted_coasters
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.401
+            months = { 3 6 }
+        }
+    }
+}
+
+# Build Blue-Water Hulls: Seasoned Timber and Ocean Frames
+SIA_founding_long_way_home.401 = {
+    hide_portraits = yes
+    type = country_event
+    category = situation_event
+
+    title = SIA_founding_long_way_home.401.title
+    desc = SIA_founding_long_way_home.401.desc
+    outcome = neutral
+
+
+    illustration_tags = {
+        10 = regular
+        10 = exterior
+    }
+
+    immediate = {
+        event_illustration_estate_effect = {
+            foreground = estate_type:burghers_estate
+            background = estate_type:burghers_estate
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.401.a
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.401.a.tt"
+        }
+        high_reward_option = yes
+
+        set_variable = SIA_lwh_hulls_choice_seasoned_timber
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.402
+            months = { 4 8 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.401.b
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.401.b.tt"
+        }
+        add_gold = 35
+        set_variable = SIA_lwh_hulls_choice_expanded_timber_procurement
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.402
+            months = { 4 8 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.401.c
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.401.c.tt"
+        }
+        high_risk_option = yes
+
+        add_gold = 70
+        set_variable = SIA_lwh_hulls_choice_green_local_timber
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.402
+            months = { 4 8 }
+        }
+    }
+}
+
+# Build Blue-Water Hulls: Rigging, Fittings, and Stores
+SIA_founding_long_way_home.402 = {
+    hide_portraits = yes
+    type = country_event
+    category = situation_event
+
+    title = SIA_founding_long_way_home.402.title
+    desc = SIA_founding_long_way_home.402.desc
+    outcome = neutral
+
+
+    illustration_tags = {
+        10 = regular
+        10 = exterior
+    }
+
+    immediate = {
+        event_illustration_estate_effect = {
+            foreground = estate_type:burghers_estate
+            background = estate_type:burghers_estate
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.402.a
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.402.a.tt"
+        }
+        high_reward_option = yes
+
+        set_variable = SIA_lwh_hulls_choice_full_outfitting
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.403
+            months = { 4 8 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.402.b
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.402.b.tt"
+        }
+        add_gold = 35
+        set_variable = SIA_lwh_hulls_choice_local_rigging
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.403
+            months = { 4 8 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.402.c
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.402.c.tt"
+        }
+        high_risk_option = yes
+
+        add_gold = 60
+        set_variable = SIA_lwh_hulls_choice_stripped_older_craft
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.403
+            months = { 4 8 }
+        }
+    }
+}
+
+# Build Blue-Water Hulls: The Blue-Water Hulls Launched
+SIA_founding_long_way_home.403 = {
+    hide_portraits = yes
+    type = country_event
+    category = situation_event
+
+    title = SIA_founding_long_way_home.403.title
+    desc = SIA_founding_long_way_home.403.desc
+    outcome = positive
+
+
+    illustration_tags = {
+        10 = happy
+        10 = exterior
+    }
+
+    immediate = {
+        event_illustration_estate_effect = {
+            foreground = estate_type:burghers_estate
+            background = estate_type:burghers_estate
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.403.a
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.403.a.tt"
+        }
+        if = {
+            limit = {
+                has_variable = SIA_lwh_hulls_choice_armed_ocean_ships
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_armed_ocean_ships
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+
+            set_variable = SIA_lwh_hull_type_armed_ocean_ships
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_hulls_choice_stout_ocean_traders
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_stout_ocean_traders
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+
+            set_variable = SIA_lwh_hull_type_stout_ocean_traders
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_hulls_choice_fast_scout_vessels
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_fast_scout_vessels
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+
+            set_variable = SIA_lwh_hull_type_fast_scout_vessels
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_hulls_choice_refitted_coasters
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_refitted_coasters
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+
+            set_variable = SIA_lwh_hull_type_refitted_coasters
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_hulls_choice_seasoned_timber
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_seasoned_ocean_frames
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+
+            set_variable = SIA_lwh_hull_timber_seasoned
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_hulls_choice_expanded_timber_procurement
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_expanded_timber_procurement
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+
+            set_variable = SIA_lwh_hull_timber_expanded_procurement
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_hulls_choice_green_local_timber
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_green_timber_hulls
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+
+            set_variable = SIA_lwh_hull_timber_green_local
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_hulls_choice_full_outfitting
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_full_ocean_outfitting
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+
+            set_variable = SIA_lwh_hull_outfitting_full
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_hulls_choice_local_rigging
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_local_rigging_and_sailcloth
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+
+            set_variable = SIA_lwh_hull_outfitting_local_rigging
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_hulls_choice_stripped_older_craft
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_stripped_fittings
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+
+            set_variable = SIA_lwh_hull_outfitting_stripped_fittings
+        }
+
+        if = {
+            limit = {
+                NOT = { has_variable = SIA_lwh_hulls_choice_refitted_coasters }
+                has_variable = SIA_lwh_hulls_choice_seasoned_timber
+                has_variable = SIA_lwh_hulls_choice_full_outfitting
+            }
+
+            set_variable = SIA_lwh_blue_water_hulls_high_quality
+        }
+
+        if = {
+            limit = {
+                OR = {
+                    has_variable = SIA_lwh_hulls_choice_refitted_coasters
+                    has_variable = SIA_lwh_hulls_choice_green_local_timber
+                    has_variable = SIA_lwh_hulls_choice_stripped_older_craft
+                }
+            }
+
+            set_variable = SIA_lwh_blue_water_hulls_risky_quality
+        }
+
+        if = {
+            limit = {
+                NOT = { has_variable = SIA_lwh_blue_water_hulls_high_quality }
+                NOT = { has_variable = SIA_lwh_blue_water_hulls_risky_quality }
+            }
+
+            set_variable = SIA_lwh_blue_water_hulls_standard_quality
+        }
+
+        set_variable = SIA_lwh_blue_water_hulls_built
+
+        remove_variable = SIA_lwh_event_chain_active
+
+        remove_variable = SIA_lwh_hulls_choice_armed_ocean_ships
+        remove_variable = SIA_lwh_hulls_choice_stout_ocean_traders
+        remove_variable = SIA_lwh_hulls_choice_fast_scout_vessels
+        remove_variable = SIA_lwh_hulls_choice_refitted_coasters
+
+        remove_variable = SIA_lwh_hulls_choice_seasoned_timber
+        remove_variable = SIA_lwh_hulls_choice_expanded_timber_procurement
+        remove_variable = SIA_lwh_hulls_choice_green_local_timber
+
+        remove_variable = SIA_lwh_hulls_choice_full_outfitting
+        remove_variable = SIA_lwh_hulls_choice_local_rigging
+        remove_variable = SIA_lwh_hulls_choice_stripped_older_craft
+    }
+}
+
+# Probe the North Atlantic: Into the Cold Waters
+SIA_founding_long_way_home.500 = {
+    hide_portraits = yes
+    type = country_event
+    category = situation_event
+
+    title = SIA_founding_long_way_home.500.title
+    desc = SIA_founding_long_way_home.500.desc
+    outcome = neutral
+
+
+    illustration_tags = {
+        10 = regular
+        10 = exterior
+    }
+
+    immediate = {
+        event_illustration_estate_effect = {
+            foreground = estate_type:burghers_estate
+            background = estate_type:burghers_estate
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.500.a
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.500.a.tt"
+        }
+        high_reward_option = yes
+
+        set_variable = SIA_lwh_atlantic_full_northern_probe
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.501
+            months = { 3 6 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.500.b
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.500.b.tt"
+        }
+        add_gold = 50
+        set_variable = SIA_lwh_atlantic_follow_fisheries
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.501
+            months = { 3 6 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.500.c
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.500.c.tt"
+        }
+        add_gold = 35
+        set_variable = SIA_lwh_atlantic_search_foreign_sails
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.501
+            months = { 3 6 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.500.d
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.500.d.tt"
+        }
+        add_gold = 90
+        set_variable = SIA_lwh_atlantic_cautious_proving_voyage
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.501
+            months = { 3 6 }
+        }
+    }
+}
+
+# Probe the North Atlantic: The Route North
+SIA_founding_long_way_home.501 = {
+    hide_portraits = yes
+    type = country_event
+    category = situation_event
+
+    title = SIA_founding_long_way_home.501.title
+    desc = SIA_founding_long_way_home.501.desc
+    outcome = neutral
+
+
+    illustration_tags = {
+        10 = regular
+        10 = exterior
+    }
+
+    immediate = {
+        event_illustration_estate_effect = {
+            foreground = estate_type:burghers_estate
+            background = estate_type:burghers_estate
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.501.a
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.501.a.tt"
+        }
+        high_reward_option = yes
+
+        set_variable = SIA_lwh_atlantic_route_northern_stepping_stones
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.502
+            months = { 4 8 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.501.b
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.501.b.tt"
+        }
+        add_gold = 10
+        set_variable = SIA_lwh_atlantic_route_grand_banks
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.502
+            months = { 4 8 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.501.c
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.501.c.tt"
+        }
+        add_gold = 25
+        set_variable = SIA_lwh_atlantic_route_storm_track_search
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.502
+            months = { 4 8 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.501.d
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.501.d.tt"
+        }
+        add_gold = 60
+        set_variable = SIA_lwh_atlantic_route_outer_circuit
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.502
+            months = { 4 8 }
+        }
+    }
+}
+
+# Probe the North Atlantic: Fog, Ice, and Distance
+SIA_founding_long_way_home.502 = {
+    hide_portraits = yes
+    type = country_event
+    category = situation_event
+
+    title = SIA_founding_long_way_home.502.title
+    desc = SIA_founding_long_way_home.502.desc
+    outcome = neutral
+
+
+    illustration_tags = {
+        10 = regular
+        10 = exterior
+    }
+
+    immediate = {
+        event_illustration_estate_effect = {
+            foreground = estate_type:burghers_estate
+            background = estate_type:burghers_estate
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.502.a
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.502.a.tt"
+        }
+        high_risk_option = yes
+        high_reward_option = yes
+
+        set_variable = SIA_lwh_atlantic_pressed_on
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.503
+            months = { 4 8 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.502.b
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.502.b.tt"
+        }
+        add_gold = 40
+        set_variable = SIA_lwh_atlantic_turned_back_with_soundings
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.503
+            months = { 4 8 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.502.c
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.502.c.tt"
+        }
+        high_reward_option = yes
+
+        set_variable = SIA_lwh_atlantic_wintered_far_anchorage
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.503
+            months = { 4 8 }
+        }
+    }
+}
+
+# Probe the North Atlantic: Soundings of the North Atlantic
+SIA_founding_long_way_home.503 = {
+    hide_portraits = yes
+    type = country_event
+    category = situation_event
+
+    title = SIA_founding_long_way_home.503.title
+    desc = SIA_founding_long_way_home.503.desc
+    outcome = positive
+
+
+    illustration_tags = {
+        10 = happy
+        10 = exterior
+    }
+
+    immediate = {
+        event_illustration_estate_effect = {
+            foreground = estate_type:burghers_estate
+            background = estate_type:burghers_estate
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.503.a
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.503.a.tt"
+        }
+        if = {
+            limit = {
+                has_variable = SIA_lwh_atlantic_full_northern_probe
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_full_northern_probe
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_atlantic_follow_fisheries
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_grand_banks_fisheries
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_atlantic_search_foreign_sails
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_foreign_sail_search
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_atlantic_cautious_proving_voyage
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_cautious_far_water_trial
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_atlantic_route_northern_stepping_stones
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_northern_stepping_stone_soundings
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_atlantic_route_grand_banks
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_grand_banks_route
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_atlantic_route_storm_track_search
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_storm_track_search
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_atlantic_route_outer_circuit
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_measured_outer_circuit
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_atlantic_pressed_on
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_pressed_through_north_atlantic_weather
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_atlantic_turned_back_with_soundings
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_returned_with_useful_soundings
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_atlantic_wintered_far_anchorage
+            }
+
+            add_country_modifier = {
+                modifier = sia_lwh_wintered_at_far_anchorage
+                years = -1
+                mode = replace
+                recalculate_immediately = yes
+            }
+        }
+
+        # Baseline North Atlantic discoveries: all probe routes
+        discover_area = area:canadian_atlantic_coast_area
+        discover_area = area:acadia_area
+        discover_area = area:newfoundland_area
+
+        # Further northern discoveries: ambitious northern routes
+        if = {
+            limit = {
+                OR = {
+                    has_variable = SIA_lwh_atlantic_full_northern_probe
+                    has_variable = SIA_lwh_atlantic_route_northern_stepping_stones
+                    has_variable = SIA_lwh_atlantic_wintered_far_anchorage
+                    has_variable = SIA_lwh_atlantic_pressed_on
+                }
+            }
+
+            discover_area = area:labrador_area
+            discover_area = area:labrador_sea_area
+        }
+
+        # Western Greenland waters: only serious northern probing
+        if = {
+            limit = {
+                OR = {
+                    has_variable = SIA_lwh_atlantic_route_northern_stepping_stones
+                    has_variable = SIA_lwh_atlantic_wintered_far_anchorage
+
+                    AND = {
+                        has_variable = SIA_lwh_atlantic_full_northern_probe
+                        has_variable = SIA_lwh_atlantic_pressed_on
+                    }
+                }
+            }
+
+            discover_area = area:western_greenland_sea_zones_area
+            set_variable = SIA_lwh_atlantic_reached_greenland_waters
+        }
+
+        # Actual Greenland landfall/contact: strongest northern outcomes only
+        if = {
+            limit = {
+                OR = {
+                    AND = {
+                        has_variable = SIA_lwh_atlantic_route_northern_stepping_stones
+                        has_variable = SIA_lwh_atlantic_wintered_far_anchorage
+                    }
+
+                    AND = {
+                        has_variable = SIA_lwh_atlantic_full_northern_probe
+                        has_variable = SIA_lwh_atlantic_pressed_on
+                    }
+                }
+            }
+
+            discover_area = area:greenland_area
+            set_variable = SIA_lwh_atlantic_found_northern_landfall
+        }
+
+        if = {
+            limit = {
+                OR = {
+                    has_variable = SIA_lwh_atlantic_follow_fisheries
+                    has_variable = SIA_lwh_atlantic_route_grand_banks
+                }
+            }
+
+            set_variable = SIA_lwh_atlantic_found_rich_banks
+        }
+
+        if = {
+            limit = {
+                OR = {
+                    has_variable = SIA_lwh_atlantic_search_foreign_sails
+                    has_variable = SIA_lwh_atlantic_route_storm_track_search
+                }
+            }
+
+            set_variable = SIA_lwh_atlantic_found_foreign_signs
+        }
+
+        if = {
+            limit = {
+                OR = {
+                    has_variable = SIA_lwh_atlantic_wintered_far_anchorage
+
+                    AND = {
+                        has_variable = SIA_lwh_atlantic_full_northern_probe
+                        has_variable = SIA_lwh_atlantic_pressed_on
+                    }
+
+                    AND = {
+                        has_variable = SIA_lwh_atlantic_route_northern_stepping_stones
+                        NOT = { has_variable = SIA_lwh_atlantic_turned_back_with_soundings }
+                    }
+                }
+            }
+
+            set_variable = SIA_lwh_atlantic_route_proven
+        }
+
+        if = {
+            limit = {
+                OR = {
+                    has_variable = SIA_lwh_atlantic_cautious_proving_voyage
+                    has_variable = SIA_lwh_atlantic_route_outer_circuit
+                    has_variable = SIA_lwh_atlantic_turned_back_with_soundings
+                }
+                NOT = { has_variable = SIA_lwh_atlantic_route_proven }
+            }
+
+            set_variable = SIA_lwh_atlantic_route_partial
+        }
+
+        if = {
+            limit = {
+                OR = {
+                    AND = {
+                        has_variable = SIA_lwh_blue_water_hulls_risky_quality
+                        has_variable = SIA_lwh_atlantic_pressed_on
+                    }
+
+                    AND = {
+                        has_variable = SIA_lwh_blue_water_hulls_risky_quality
+                        has_variable = SIA_lwh_atlantic_route_storm_track_search
+                    }
+                }
+            }
+
+            set_variable = SIA_lwh_atlantic_route_risky
+            set_variable = SIA_lwh_atlantic_battered_hulls
+        }
+
+        add_country_modifier = {
+            modifier = sia_lwh_open_sea_exploration_allowed
+            years = -1
+            mode = replace
+            recalculate_immediately = yes
+        }
+
+        set_variable = SIA_lwh_north_atlantic_probed
+
+        remove_variable = SIA_lwh_event_chain_active
+
+        remove_variable = SIA_lwh_atlantic_full_northern_probe
+        remove_variable = SIA_lwh_atlantic_follow_fisheries
+        remove_variable = SIA_lwh_atlantic_search_foreign_sails
+        remove_variable = SIA_lwh_atlantic_cautious_proving_voyage
+
+        remove_variable = SIA_lwh_atlantic_route_northern_stepping_stones
+        remove_variable = SIA_lwh_atlantic_route_grand_banks
+        remove_variable = SIA_lwh_atlantic_route_storm_track_search
+        remove_variable = SIA_lwh_atlantic_route_outer_circuit
+
+        remove_variable = SIA_lwh_atlantic_pressed_on
+        remove_variable = SIA_lwh_atlantic_turned_back_with_soundings
+        remove_variable = SIA_lwh_atlantic_wintered_far_anchorage
+    }
+}
+
+# Make the Final Leap: Letters for the Old World
+SIA_founding_long_way_home.600 = {
+    hide_portraits = yes
+    type = country_event
+    category = situation_event
+
+    title = SIA_founding_long_way_home.600.title
+    desc = SIA_founding_long_way_home.600.desc
+    outcome = neutral
+
+
+    illustration_tags = {
+        10 = regular
+        10 = exterior
+    }
+
+    immediate = {
+        event_illustration_estate_effect = {
+            foreground = estate_type:burghers_estate
+            background = estate_type:burghers_estate
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.600.a
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.600.a.tt"
+        }
+        high_reward_option = yes
+
+        set_variable = SIA_lwh_final_full_embassy_voyage
+
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.601
+            months = { 2 4 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.600.b
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.600.b.tt"
+        }
+        add_gold = 75
+        set_variable = SIA_lwh_final_trade_laden_voyage
+
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.601
+            months = { 2 4 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.600.c
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.600.c.tt"
+        }
+        add_gold = 125
+        set_variable = SIA_lwh_final_navigators_voyage
+
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.601
+            months = { 2 4 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.600.d
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.600.d.tt"
+        }
+        high_risk_option = yes
+
+        add_gold = 225
+        set_variable = SIA_lwh_final_single_courier_ship
+
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.601
+            months = { 2 4 }
+        }
+    }
+}
+
+SIA_founding_long_way_home.601 = {
+    hide_portraits = yes
+    type = country_event
+    category = situation_event
+
+    title = SIA_founding_long_way_home.601.title
+    desc = SIA_founding_long_way_home.601.desc
+    outcome = neutral
+
+
+    illustration_tags = {
+        10 = regular
+        10 = exterior
+    }
+
+    immediate = {
+        event_illustration_estate_effect = {
+            foreground = estate_type:burghers_estate
+            background = estate_type:burghers_estate
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.601.a
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.601.a.tt"
+        }
+        high_reward_option = yes
+
+        set_variable = SIA_lwh_final_route_prepared_northern_crossing
+
+        # Northern sea-lane discoveries
+        discover_area = area:atlantic_irminger_area
+        discover_area = area:eastern_greenland_sea_area
+        discover_area = area:icelandic_coast_area
+
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.602
+            months = { 6 12 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.601.b
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.601.b.tt"
+        }
+        high_reward_option = yes
+
+        set_variable = SIA_lwh_final_route_direct_atlantic
+
+        # Direct Atlantic crossing discoveries
+        discover_area = area:atlantic_gulf_stream_area
+        discover_area = area:atlantic_labrador_area
+        discover_area = area:atlantic_north_atlantic_current_area
+        discover_area = area:atlantic_irminger_area
+
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.602
+            months = { 6 12 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.601.c
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.601.c.tt"
+        }
+        add_gold = 75
+        set_variable = SIA_lwh_final_route_follow_foreign_signs
+
+        # Foreign-sign northern sea-lane discoveries
+        discover_area = area:atlantic_irminger_area
+        discover_area = area:eastern_greenland_sea_area
+        discover_area = area:icelandic_coast_area
+
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.602
+            months = { 6 12 }
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.601.d
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.601.d.tt"
+        }
+        high_risk_option = yes
+
+        add_gold = 125
+        set_variable = SIA_lwh_final_route_cautious_crossing
+
+        # Cautious northern sea-lane discoveries
+        discover_area = area:atlantic_irminger_area
+        discover_area = area:eastern_greenland_sea_area
+        discover_area = area:icelandic_coast_area
+
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.602
+            months = { 6 12 }
+        }
+    }
+}
+
+SIA_founding_long_way_home.602 = {
+    hide_portraits = yes
+    type = country_event
+    category = situation_event
+
+    title = SIA_founding_long_way_home.602.title
+    desc = SIA_founding_long_way_home.602.desc
+    outcome = neutral
+
+
+    illustration_tags = {
+        10 = regular
+        10 = exterior
+    }
+
+    immediate = {
+        event_illustration_estate_effect = {
+            foreground = estate_type:burghers_estate
+            background = estate_type:burghers_estate
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.602.a
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.602.a.tt"
+        }
+        if = {
+            limit = {
+                has_variable = SIA_lwh_final_full_embassy_voyage
+                OR = {
+                    has_variable = SIA_lwh_final_route_prepared_northern_crossing
+                    has_variable = SIA_lwh_final_route_direct_atlantic
+                }
+                NOT = { has_variable = SIA_lwh_blue_water_hulls_risky_quality }
+                NOT = { has_variable = SIA_lwh_atlantic_battered_hulls }
+            }
+
+            set_variable = SIA_lwh_final_triumphant_reconnection
+            set_variable = SIA_lwh_final_european_port_reached
+        }
+        else_if = {
+            limit = {
+                OR = {
+                    has_variable = SIA_lwh_final_full_embassy_voyage
+
+                    AND = {
+                        has_variable = SIA_lwh_final_trade_laden_voyage
+                        OR = {
+                            has_variable = SIA_lwh_final_route_prepared_northern_crossing
+                            has_variable = SIA_lwh_final_route_direct_atlantic
+                        }
+                    }
+                }
+                NOT = { has_variable = SIA_lwh_atlantic_battered_hulls }
+            }
+
+            set_variable = SIA_lwh_final_formal_reconnection
+            set_variable = SIA_lwh_final_formal_contact_restored
+        }
+        else_if = {
+            limit = {
+                OR = {
+                    has_variable = SIA_lwh_final_trade_laden_voyage
+                    has_variable = SIA_lwh_final_navigators_voyage
+                    has_variable = SIA_lwh_final_route_follow_foreign_signs
+                }
+            }
+
+            set_variable = SIA_lwh_final_practical_reconnection
+            set_variable = SIA_lwh_final_practical_contact_restored
+        }
+        else_if = {
+            limit = {
+                OR = {
+                    has_variable = SIA_lwh_final_single_courier_ship
+                    has_variable = SIA_lwh_final_route_cautious_crossing
+                }
+                OR = {
+                    has_variable = SIA_lwh_blue_water_hulls_risky_quality
+                    has_variable = SIA_lwh_atlantic_battered_hulls
+                }
+            }
+
+            set_variable = SIA_lwh_final_battered_reconnection
+            set_variable = SIA_lwh_final_battered_but_successful
+        }
+        else = {
+            set_variable = SIA_lwh_final_limited_reconnection
+            set_variable = SIA_lwh_final_limited_contact_restored
+        }
+
+        trigger_event_non_silently = {
+            id = SIA_founding_long_way_home.603
+            months = { 1 2 }
+        }
+    }
+}
+
+SIA_founding_long_way_home.603 = {
+    hide_portraits = yes
+    type = country_event
+    category = situation_event
+
+    title = SIA_founding_long_way_home.603.title
+    desc = SIA_founding_long_way_home.603.desc
+    outcome = positive
+
+
+    illustration_tags = {
+        10 = happy
+        10 = exterior
+    }
+
+    immediate = {
+        event_illustration_estate_effect = {
+            foreground = estate_type:burghers_estate
+            background = estate_type:burghers_estate
+        }
+    }
+
+    option = {
+        name = SIA_founding_long_way_home.603.a
+        custom_tooltip = {
+            text = "SIA_founding_long_way_home.603.a.tt"
+        }
+        if = {
+            limit = {
+                has_variable = SIA_lwh_final_triumphant_reconnection
+            }
+
+
+
+            set_variable = SIA_lwh_contact_old_world_recognition
+            set_variable = SIA_lwh_contact_atlantic_trade
+            set_variable = SIA_lwh_contact_proven_route
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_final_formal_reconnection
+            }
+
+
+
+            set_variable = SIA_lwh_contact_old_world_recognition
+            set_variable = SIA_lwh_contact_atlantic_trade
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_final_practical_reconnection
+            }
+
+
+
+            set_variable = SIA_lwh_contact_atlantic_trade
+            set_variable = SIA_lwh_contact_proven_route
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_final_limited_reconnection
+            }
+
+
+
+            set_variable = SIA_lwh_contact_cautious_reconnection
+        }
+
+        if = {
+            limit = {
+                has_variable = SIA_lwh_final_battered_reconnection
+            }
+
+
+
+            set_variable = SIA_lwh_contact_cautious_reconnection
+            set_variable = SIA_lwh_contact_battered_return
+        }
+        # Reestablished European information network: explicit areas from expl_western_europe
+        discover_area = area:northern_isles_sea_area
+        discover_area = area:iceland_area
+        discover_area = area:morocco_area
+        discover_area = area:sus_area
+        discover_area = area:algiers_area
+        discover_area = area:atlas_high_plateau
+        discover_area = area:tunis_area
+        discover_area = area:tripolitania_area
+        discover_area = area:alboran_sea_area
+        discover_area = area:central_mediterranean_sea_area
+        discover_area = area:sinai_area
+        discover_area = area:lower_egypt_area
+        discover_area = area:cyrenaica_area
+        discover_area = area:libyan_sea_area
+        discover_area = area:azerbaijan_area
+        discover_area = area:kordestan_area
+
+        # Reestablished European information network: all areas in north_german_region
+        discover_area = area:brabant_area
+        discover_area = area:flanders_area
+        discover_area = area:friesland_area
+        discover_area = area:holland_area
+        discover_area = area:wallonia_area
+        discover_area = area:holstein_area
+        discover_area = area:brandenburg_area
+        discover_area = area:rhineland_area
+        discover_area = area:hesse_area
+        discover_area = area:westphalia_area
+        discover_area = area:lower_saxony_area
+        discover_area = area:upper_saxony_area
+        discover_area = area:mecklenburg_area
+        discover_area = area:pomerania_area
+
+        # Reestablished European information network: all areas in south_german_region
+        discover_area = area:austria_area
+        discover_area = area:upper_austria_area
+        discover_area = area:salzburg_area
+        discover_area = area:styria_area
+        discover_area = area:carinthia_area
+        discover_area = area:tirol_area
+        discover_area = area:central_switzerland_area
+        discover_area = area:eastern_switzerland_area
+        discover_area = area:western_switzerland_area
+        discover_area = area:upper_rhine_area
+        discover_area = area:swabia_area
+        discover_area = area:franconia_area
+        discover_area = area:bavaria_area
+        discover_area = area:bohemia_area
+        discover_area = area:moravia_area
+        discover_area = area:alsace_area
+
+        # Reestablished European information network: all areas in great_britain_region
+        discover_area = area:home_counties_area
+        discover_area = area:midlands_area
+        discover_area = area:northumbria_area
+        discover_area = area:east_anglia_area
+        discover_area = area:west_country_area
+        discover_area = area:scottish_highlands_area
+        discover_area = area:hebrides_area
+        discover_area = area:scottish_lowlands_area
+        discover_area = area:wales_area
+        discover_area = area:north_sea_area
+        discover_area = area:english_channel_area
+        discover_area = area:hebridean_sea_area
+
+        # Reestablished European information network: all areas in ireland_region
+        discover_area = area:leinster_area
+        discover_area = area:ulster_area
+        discover_area = area:connaught_area
+        discover_area = area:munster_area
+        discover_area = area:irish_sea_area
+        discover_area = area:celtic_sea_area
+
+        # Reestablished European information network: all areas in france_region
+        discover_area = area:anjou_area
+        discover_area = area:auvergne_area
+        discover_area = area:brittany_area
+        discover_area = area:burgundy_area
+        discover_area = area:champagne_area
+        discover_area = area:franche_comte_area
+        discover_area = area:gascony_area
+        discover_area = area:guyenne_area
+        discover_area = area:ile_de_france_area
+        discover_area = area:languedoc_area
+        discover_area = area:limousin_province
+        discover_area = area:lorraine_area
+        discover_area = area:lyonnais_area
+        discover_area = area:normandy_area
+        discover_area = area:orleanais_area
+        discover_area = area:picardy_area
+        discover_area = area:poitou_area
+        discover_area = area:provence_area
+        discover_area = area:savoy_area
+        discover_area = area:bay_of_biscay_area
+
+        # Reestablished European information network: all areas in iberia_region
+        discover_area = area:galicia_area
+        discover_area = area:leon_area
+        discover_area = area:castile_area
+        discover_area = area:extremadura_area
+        discover_area = area:navarre_area
+        discover_area = area:aragon_area
+        discover_area = area:catalonia_area
+        discover_area = area:valencia_area
+        discover_area = area:balearics_area
+        discover_area = area:north_portugal_area
+        discover_area = area:south_portugal_area
+        discover_area = area:toledo_area
+        discover_area = area:andalusia_area
+        discover_area = area:granada_area
+        discover_area = area:murcia_area
+        discover_area = area:iberian_west_coast_area
+        discover_area = area:western_mediterranean_sea_area
+
+        # Reestablished European information network: all areas in italy_region
+        discover_area = area:abruzzo_area
+        discover_area = area:apulia_area
+        discover_area = area:basilicata_area
+        discover_area = area:campania_area
+        discover_area = area:emilia_area
+        discover_area = area:lazio_area
+        discover_area = area:liguria_area
+        discover_area = area:lombardy_area
+        discover_area = area:marche_area
+        discover_area = area:piemonte_area
+        discover_area = area:sardinia_area
+        discover_area = area:sicily_area
+        discover_area = area:tuscany_area
+        discover_area = area:veneto_area
+        discover_area = area:tyrrhenian_sea
+
+        # Reestablished European information network: all areas in carpathia_region
+        discover_area = area:moldavia_area
+        discover_area = area:north_alfold_area
+        discover_area = area:slovakia_area
+        discover_area = area:south_alfold_area
+        discover_area = area:transdanubia_area
+        discover_area = area:transylvania_area
+        discover_area = area:wallachia_area
+
+        # Reestablished European information network: all areas in baltic_region
+        discover_area = area:baltic_area
+        discover_area = area:central_poland_area
+        discover_area = area:greater_poland_area
+        discover_area = area:lesser_poland_area
+        discover_area = area:lithuania_area
+        discover_area = area:mazovia_area
+        discover_area = area:prussia_area
+        discover_area = area:samogitia_area
+        discover_area = area:silesia_area
+        discover_area = area:eastern_baltic_sea
+
+        # Reestablished European information network: all areas in caucasus_region
+        discover_area = area:armenian_highlands_area
+        discover_area = area:armenia_area
+        discover_area = area:georgia_area
+        discover_area = area:northern_caucasus_area
+        discover_area = area:shirvan_area
+
+        # Reestablished European information network: all areas in steppes_region
+        discover_area = area:crimea_area
+        discover_area = area:matrega_area
+        discover_area = area:yedisan_area
+        discover_area = area:zaporizhzhia_area
+        discover_area = area:kursk_area
+        discover_area = area:sloboda_ukraine_area
+        discover_area = area:pryazovia_area
+        discover_area = area:azov_area
+        discover_area = area:lower_don_area
+        discover_area = area:astrakhan_area
+        discover_area = area:majar_area
+        discover_area = area:lower_yik_area
+
+        # Reestablished European information network: all areas in russian_region
+        discover_area = area:moscow_area
+        discover_area = area:oka_area
+        discover_area = area:smolensk_area
+        discover_area = area:ryazan_area
+        discover_area = area:tambov_area
+        discover_area = area:samara_area
+        discover_area = area:nizhny_novgorod_area
+        discover_area = area:suzdal_area
+        discover_area = area:vladimir_area
+        discover_area = area:tver_area
+        discover_area = area:yaroslavl_area
+        discover_area = area:beloozero_area
+        discover_area = area:totma_area
+        discover_area = area:east_novgorod_area
+        discover_area = area:west_novgorod_area
+        discover_area = area:pomorye_area
+        discover_area = area:arkhangelsk_area
+
+        # Reestablished European information network: all areas in ruthenia_region
+        discover_area = area:black_ruthenia_area
+        discover_area = area:left_bank_ukraine_area
+        discover_area = area:podolia_area
+        discover_area = area:polesia_area
+        discover_area = area:red_ruthenia_area
+        discover_area = area:severia_area
+        discover_area = area:volhynia_area
+        discover_area = area:right_bank_ukraine_area
+        discover_area = area:white_ruthenia_area
+
+        # Reestablished European information network: all areas in balkan_region
+        discover_area = area:slovenia_area
+        discover_area = area:slavonia_area
+        discover_area = area:croatia_area
+        discover_area = area:bosnia_area
+        discover_area = area:serbia_area
+        discover_area = area:bulgaria_area
+        discover_area = area:macedonia_area
+        discover_area = area:thrace_area
+        discover_area = area:albania_area
+        discover_area = area:northern_greece_area
+        discover_area = area:morea_area
+        discover_area = area:aegean_archipelago_area
+        discover_area = area:adriatic_sea_area
+        discover_area = area:ionian_sea_area
+        discover_area = area:aegean_sea_area
+
+        # Reestablished European information network: all areas in anatolia_region
+        discover_area = area:cappadocia_area
+        discover_area = area:central_anatolia_area
+        discover_area = area:cilicia_area
+        discover_area = area:marmara_area
+        discover_area = area:pontus_area
+        discover_area = area:west_anatolia_area
+        discover_area = area:black_sea_area
+
+        # Reestablished European information network: all areas in crescent_region
+        discover_area = area:iraq_arabi_area
+        discover_area = area:jazira_area
+        discover_area = area:levant_area
+        discover_area = area:levantine_sea_area
+
+        # Reestablished European information network: all areas in scandinavian_region
+        discover_area = area:svealand_area
+        discover_area = area:gotaland_area
+        discover_area = area:denmark_area
+        discover_area = area:skaneland_area
+        discover_area = area:norrland_area
+        discover_area = area:finland_area
+        discover_area = area:syd_norge_area
+        discover_area = area:nord_norge_area
+        discover_area = area:karelia_area
+        discover_area = area:kola_area
+        discover_area = area:scandinavian_sea_zones_area
+        discover_area = area:inner_baltic_sea_area
+        discover_area = area:south_baltic_sea_area
+        discover_area = area:western_baltic_sea
+        discover_area = area:russian_coastline
+
+        SIA_lwh_apply_foundation_combined_modifiers = yes
+
+        set_variable = SIA_lwh_european_contact_restored
+
+        remove_variable = SIA_lwh_event_chain_active
+
+        remove_variable = SIA_lwh_final_full_embassy_voyage
+        remove_variable = SIA_lwh_final_trade_laden_voyage
+        remove_variable = SIA_lwh_final_navigators_voyage
+        remove_variable = SIA_lwh_final_single_courier_ship
+
+        remove_variable = SIA_lwh_final_route_prepared_northern_crossing
+        remove_variable = SIA_lwh_final_route_direct_atlantic
+        remove_variable = SIA_lwh_final_route_follow_foreign_signs
+        remove_variable = SIA_lwh_final_route_cautious_crossing
+
+        remove_variable = SIA_lwh_final_triumphant_reconnection
+        remove_variable = SIA_lwh_final_formal_reconnection
+        remove_variable = SIA_lwh_final_practical_reconnection
+        remove_variable = SIA_lwh_final_limited_reconnection
+        remove_variable = SIA_lwh_final_battered_reconnection
+    }
+}

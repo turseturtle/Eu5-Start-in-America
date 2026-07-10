@@ -1,0 +1,19 @@
+﻿
+
+SIA_great_pestilence_resistant_settlement = {
+	game_data = {
+		category = location
+	}
+
+	local_great_pestilence_impact_modifier = -1
+}
+
+SIA_shipwrecked_assimilation_conversion = {
+	game_data = {
+		category = country
+	}
+
+	global_pop_assimilation_speed = 0.02
+	global_pop_conversion_speed = 0.02
+}
+

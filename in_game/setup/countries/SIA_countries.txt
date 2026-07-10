@@ -1,0 +1,7 @@
+﻿SWS = {
+    color = rgb { 60 90 180 }
+    color2 = rgb { 255 255 255 }
+
+    culture_definition = scottish_culture
+    religion_definition = catholic
+}

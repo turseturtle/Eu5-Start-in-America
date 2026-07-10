@@ -1,0 +1,304 @@
+﻿#############################################
+# SIA USA URBAN RIGHTS — PRUNED
+# One anchor urban right per non-major reform.
+#############################################
+
+SIA_town_school_lot = {
+	location_modifier = {
+		local_monthly_literacy = 0.002
+		local_max_literacy = 0.05
+		local_peasants_max_literacy = 0.05
+		local_laborers_max_literacy = 0.05
+		local_burghers_max_literacy = 0.03
+		local_pop_promotion_speed_modifier = 0.08
+		local_institution_growth_modifier = 0.06
+	}
+
+	allow = {
+		scope:actor = {
+			has_reform = government_reform:SIA_common_school_laws
+		}
+
+		scope:target = {
+			NOT = {
+				has_town_rights = town_rights_type:studium_privileges
+			}
+		}
+	}
+
+	color = hsv { 0.12 0.45 0.90 }
+}
+
+SIA_mill_town_charter = {
+	location_modifier = {
+		local_production_efficiency = 0.15
+		local_raw_material_output = 0.05
+		local_market_access = 0.08
+		local_pop_promotion_speed_modifier = 0.08
+		local_monthly_prosperity = 0.001
+		local_migration_attraction = -0.05
+	}
+
+	allow = {
+		scope:actor = {
+			has_reform = government_reform:SIA_mechanic_arts_societies
+		}
+
+		scope:target = {
+			NOR = {
+				has_town_rights = town_rights_type:free_town_charter
+				has_town_rights = town_rights_type:market_charter
+			}
+		}
+	}
+
+	color = hsv { 0.08 0.25 0.65 }
+}
+
+SIA_county_seat = {
+	location_modifier = {
+		local_monthly_control = 0.002
+		local_monthly_prosperity = 0.002
+		local_pop_promotion_speed_modifier = 0.10
+		local_institution_growth_modifier = 0.08
+		local_crown_estate_power = 0.25
+	}
+
+	allow = {
+		scope:actor = {
+			has_reform = government_reform:SIA_county_court_network
+		}
+
+		scope:target = {
+			NOR = {
+				has_town_rights = town_rights_type:free_town_charter
+				has_town_rights = town_rights_type:fortress_town
+			}
+		}
+	}
+
+	color = hsv { 0.08 0.30 0.75 }
+}
+
+SIA_provincial_loan_office = {
+	location_modifier = {
+		local_merchant_capacity_modifier = 0.20
+		local_trades_per_burgher = 0.15
+		local_monthly_prosperity = 0.002
+		local_institution_growth_modifier = 0.05
+		local_burghers_estate_power = 0.25
+		local_crown_estate_power = -0.10
+	}
+
+	allow = {
+		scope:actor = {
+			has_reform = government_reform:SIA_public_credit_offices
+		}
+
+		scope:target = {
+			NOR = {
+				has_town_rights = town_rights_type:free_town_charter
+				has_town_rights = town_rights_type:market_charter
+			}
+		}
+	}
+
+	color = hsv { 0.14 0.45 0.80 }
+}
+
+SIA_internal_improvement_hub = {
+	location_modifier = {
+		local_market_access = 0.18
+		local_migration_speed = 0.15
+		local_monthly_prosperity = 0.002
+		local_trades_per_burgher = 0.12
+		local_institution_growth_modifier = 0.05
+		local_migration_attraction = -0.05
+	}
+
+	allow = {
+		scope:actor = {
+			has_reform = government_reform:SIA_turnpike_and_canal_commissioners
+		}
+
+		scope:target = {
+			NOR = {
+				has_town_rights = town_rights_type:market_charter
+				has_town_rights = town_rights_type:free_town_charter
+				has_town_rights = town_rights_type:staple_port
+			}
+		}
+	}
+
+	color = hsv { 0.09 0.30 0.70 }
+}
+
+SIA_inspection_warehouse = {
+	location_modifier = {
+		local_market_access = 0.10
+		local_production_efficiency = 0.10
+		local_trades_per_burgher = 0.15
+		local_monthly_prosperity = 0.001
+		local_burghers_estate_power = 0.15
+	}
+
+	allow = {
+		scope:actor = {
+			has_reform = government_reform:SIA_inspection_and_staple_acts
+		}
+
+		scope:target = {
+			NOR = {
+				has_town_rights = town_rights_type:market_charter
+				has_town_rights = town_rights_type:staple_port
+			}
+		}
+	}
+
+	color = hsv { 0.55 0.35 0.75 }
+}
+
+SIA_county_magazine_right = {
+	location_modifier = {
+		local_manpower_modifier = 0.20
+		local_garrison_size = 0.15
+		local_soldiers_desired_pop = 0.20
+		local_defensive = 0.08
+		local_monthly_control = 0.001
+	}
+
+	allow = {
+		scope:actor = {
+			has_reform = government_reform:SIA_county_militia_system
+		}
+
+		scope:target = {
+			NOT = {
+				has_town_rights = town_rights_type:fortress_town
+			}
+		}
+	}
+
+	color = hsv { 0.02 0.45 0.60 }
+}
+
+SIA_registry_town = {
+	location_modifier = {
+		local_migration_attraction = 0.15
+		local_monthly_prosperity = 0.002
+		local_pop_promotion_speed_modifier = 0.10
+		local_monthly_control = 0.001
+		local_crown_estate_power = 0.15
+	}
+
+	allow = {
+		scope:actor = {
+			has_reform = government_reform:SIA_federal_land_survey
+		}
+
+		scope:target = {
+			NOT = {
+				has_town_rights = town_rights_type:free_town_charter
+			}
+		}
+	}
+
+	color = hsv { 0.10 0.25 0.85 }
+}
+
+SIA_post_road_station = {
+	location_modifier = {
+		local_market_access = 0.10
+		local_migration_speed = 0.18
+		local_institution_growth_modifier = 0.08
+		local_monthly_prosperity = 0.001
+		local_monthly_control = 0.001
+	}
+
+	allow = {
+		scope:actor = {
+			has_reform = government_reform:SIA_packet_post_office
+		}
+
+		scope:target = {
+			NOT = {
+				has_town_rights = town_rights_type:market_charter
+			}
+		}
+	}
+
+	color = hsv { 0.04 0.35 0.85 }
+}
+
+SIA_naval_stores_depot = {
+	location_modifier = {
+		local_raw_material_output = 0.10
+		local_production_efficiency = 0.08
+		local_market_access = 0.08
+		local_maritime_presence = 0.08
+		local_trades_per_burgher = 0.08
+	}
+
+	allow = {
+		scope:actor = {
+			has_reform = government_reform:SIA_naval_stores_bounties
+		}
+
+		scope:target = {
+			NOR = {
+				has_town_rights = town_rights_type:market_charter
+				has_town_rights = town_rights_type:staple_port
+			}
+		}
+	}
+
+	color = hsv { 0.32 0.35 0.65 }
+}
+
+SIA_print_house_license = {
+	location_modifier = {
+		local_monthly_literacy = 0.001
+		local_max_literacy = 0.04
+		local_burghers_max_literacy = 0.04
+		local_institution_growth_modifier = 0.15
+		local_pop_promotion_speed_modifier = 0.06
+	}
+
+	allow = {
+		scope:actor = {
+			has_reform = government_reform:SIA_republican_print_culture
+		}
+
+		scope:target = {
+			NOT = {
+				has_town_rights = town_rights_type:studium_privileges
+			}
+		}
+	}
+
+	color = hsv { 0.00 0.00 0.65 }
+}
+
+SIA_poor_relief_parish = {
+	location_modifier = {
+		local_monthly_control = 0.001
+		local_migration_attraction = 0.10
+		local_food_capacity_modifier = 0.10
+		local_monthly_prosperity = 0.001
+		local_production_efficiency = -0.02
+	}
+
+	allow = {
+		scope:actor = {
+			has_reform = government_reform:SIA_township_poor_relief
+		}
+
+		scope:target = {
+			NOT = {
+				has_town_rights = town_rights_type:studium_privileges
+			}
+		}
+	}
+
+	color = hsv { 0.18 0.25 0.75 }
+}

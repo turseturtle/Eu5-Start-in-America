@@ -1,0 +1,277 @@
+﻿sia_apply_regional_rgo_modifiers = {
+
+	# ------------------------------------------------------------
+	# GRAND BANKS FISHERY
+	# ------------------------------------------------------------
+
+	area:newfoundland_area = {
+		every_location_in_area = {
+			limit = {
+				is_land = yes
+				raw_material = goods:fish
+			}
+
+			add_location_modifier = {
+				modifier = sia_grand_banks_fishery
+				years = -1
+				mode = replace
+				recalculate_immediately = yes
+			}
+		}
+	}
+
+
+	# ------------------------------------------------------------
+	# CHESAPEAKE TOBACCO LANDS
+	# ------------------------------------------------------------
+
+	province_definition:nanticoke_province = {
+		every_location_in_province_definition = {
+			limit = {
+				is_land = yes
+				raw_material = goods:tobacco
+			}
+
+			add_location_modifier = {
+				modifier = sia_chesapeake_tobacco_lands
+				years = -1
+				mode = replace
+				recalculate_immediately = yes
+			}
+		}
+	}
+
+	province_definition:patapsco_province = {
+		every_location_in_province_definition = {
+			limit = {
+				is_land = yes
+				raw_material = goods:tobacco
+			}
+
+			add_location_modifier = {
+				modifier = sia_chesapeake_tobacco_lands
+				years = -1
+				mode = replace
+				recalculate_immediately = yes
+			}
+		}
+	}
+
+	province_definition:potomac_province = {
+		every_location_in_province_definition = {
+			limit = {
+				is_land = yes
+				raw_material = goods:tobacco
+			}
+
+			add_location_modifier = {
+				modifier = sia_chesapeake_tobacco_lands
+				years = -1
+				mode = replace
+				recalculate_immediately = yes
+			}
+		}
+	}
+
+	province_definition:tsenacommacah_province = {
+		every_location_in_province_definition = {
+			limit = {
+				is_land = yes
+				raw_material = goods:tobacco
+			}
+
+			add_location_modifier = {
+				modifier = sia_chesapeake_tobacco_lands
+				years = -1
+				mode = replace
+				recalculate_immediately = yes
+			}
+		}
+	}
+
+	province_definition:chesapeake_province = {
+		every_location_in_province_definition = {
+			limit = {
+				is_land = yes
+				raw_material = goods:tobacco
+			}
+
+			add_location_modifier = {
+				modifier = sia_chesapeake_tobacco_lands
+				years = -1
+				mode = replace
+				recalculate_immediately = yes
+			}
+		}
+	}
+
+	province_definition:powhatan_province = {
+		every_location_in_province_definition = {
+			limit = {
+				is_land = yes
+				raw_material = goods:tobacco
+			}
+
+			add_location_modifier = {
+				modifier = sia_chesapeake_tobacco_lands
+				years = -1
+				mode = replace
+				recalculate_immediately = yes
+			}
+		}
+	}
+
+	province_definition:doeg_province = {
+		every_location_in_province_definition = {
+			limit = {
+				is_land = yes
+				raw_material = goods:tobacco
+			}
+
+			add_location_modifier = {
+				modifier = sia_chesapeake_tobacco_lands
+				years = -1
+				mode = replace
+				recalculate_immediately = yes
+			}
+		}
+	}
+
+
+	# ------------------------------------------------------------
+	# HUDSON BAY FUR COUNTRY
+	# ------------------------------------------------------------
+
+	area:jamesie_area = {
+		every_location_in_area = {
+			limit = {
+				is_land = yes
+				raw_material = goods:fur
+			}
+
+			add_location_modifier = {
+				modifier = sia_hudson_bay_fur_country
+				years = -1
+				mode = replace
+				recalculate_immediately = yes
+			}
+		}
+	}
+
+	area:james_bay_lowlands_area = {
+		every_location_in_area = {
+			limit = {
+				is_land = yes
+				raw_material = goods:fur
+			}
+
+			add_location_modifier = {
+				modifier = sia_hudson_bay_fur_country
+				years = -1
+				mode = replace
+				recalculate_immediately = yes
+			}
+		}
+	}
+
+	area:keewatin_area = {
+		every_location_in_area = {
+			limit = {
+				is_land = yes
+				raw_material = goods:fur
+			}
+
+			add_location_modifier = {
+				modifier = sia_hudson_bay_fur_country
+				years = -1
+				mode = replace
+				recalculate_immediately = yes
+			}
+		}
+	}
+
+	area:keewatin_n_area = {
+		every_location_in_area = {
+			limit = {
+				is_land = yes
+				raw_material = goods:fur
+			}
+
+			add_location_modifier = {
+				modifier = sia_hudson_bay_fur_country
+				years = -1
+				mode = replace
+				recalculate_immediately = yes
+			}
+		}
+	}
+
+
+	# ------------------------------------------------------------
+	# PENNSYLVANIA COAL FIELDS
+	# ------------------------------------------------------------
+
+	province_definition:lehigh_province = {
+		every_location_in_province_definition = {
+			limit = {
+				is_land = yes
+				raw_material = goods:coal
+			}
+
+			add_location_modifier = {
+				modifier = sia_pennsylvania_coal_fields
+				years = -1
+				mode = replace
+				recalculate_immediately = yes
+			}
+		}
+	}
+
+	province_definition:wyoming_province = {
+		every_location_in_province_definition = {
+			limit = {
+				is_land = yes
+				raw_material = goods:coal
+			}
+
+			add_location_modifier = {
+				modifier = sia_pennsylvania_coal_fields
+				years = -1
+				mode = replace
+				recalculate_immediately = yes
+			}
+		}
+	}
+
+	province_definition:shamokin_province = {
+		every_location_in_province_definition = {
+			limit = {
+				is_land = yes
+				raw_material = goods:coal
+			}
+
+			add_location_modifier = {
+				modifier = sia_pennsylvania_coal_fields
+				years = -1
+				mode = replace
+				recalculate_immediately = yes
+			}
+		}
+	}
+
+	province_definition:allegheny_province = {
+		every_location_in_province_definition = {
+			limit = {
+				is_land = yes
+				raw_material = goods:coal
+			}
+
+			add_location_modifier = {
+				modifier = sia_pennsylvania_coal_fields
+				years = -1
+				mode = replace
+				recalculate_immediately = yes
+			}
+		}
+	}
+}

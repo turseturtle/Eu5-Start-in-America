@@ -1,0 +1,11 @@
+﻿{
+	"name":	"Start In America",
+	"id":	"Start In America",
+	"version":	"0.1",
+	"supported_game_version":	"1.3.10",
+	"short_description":	"Allows you to start in America as shipwrecked survivors.",
+	"tags":	["Alternative history"],
+	"relationships":	[],
+	"game_custom_data":	{
+}
+}

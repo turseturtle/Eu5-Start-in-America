@@ -1,0 +1,612 @@
+﻿sia_lwh_full_naval_stores_district = {
+    game_data = {
+        category = location
+    }
+
+    local_ship_build_speed = 0.15
+    local_sailors_modifier = 0.10
+    local_naval_supplies_output_modifier = 0.10
+    local_tar_output_modifier = 0.10
+    local_port_build_buildings_cost = -0.05
+}
+
+sia_lwh_chartered_naval_guilds = {
+    game_data = {
+        category = location
+    }
+
+    local_naval_supplies_output_modifier = 0.15
+    local_tar_output_modifier = 0.10
+    local_trade_center_power = 0.05
+}
+
+sia_lwh_public_stores_private_kilns = {
+    game_data = {
+        category = location
+    }
+
+    local_ship_build_speed = 0.08
+    local_sailors_modifier = 0.05
+    local_naval_supplies_output_modifier = 0.10
+    local_tar_output_modifier = 0.10
+}
+
+sia_lwh_repair_yards_and_tar_pits = {
+    game_data = {
+        category = location
+    }
+
+    local_ship_build_speed = 0.05
+    local_tar_output_modifier = 0.10
+}
+
+sia_lwh_licensed_fisheries_and_shore_stores = {
+    game_data = {
+        category = location
+    }
+
+    local_fish_output_modifier = 0.10
+    local_food_capacity_modifier = 0.08
+    local_sailors_modifier = 0.08
+    local_market_access = 0.03
+    local_ship_build_speed = 0.03
+}
+
+sia_lwh_chartered_watermen_and_fishing_masters = {
+    game_data = {
+        category = location
+    }
+
+    local_fish_output_modifier = 0.12
+    local_trade_center_power = 0.05
+    local_sailors_modifier = 0.05
+    local_market_access = 0.03
+}
+
+sia_lwh_ferries_launches_and_bay_craft = {
+    game_data = {
+        category = location
+    }
+
+    local_sailors_modifier = 0.12
+    local_maritime_presence = 0.05
+    local_ship_build_speed = 0.05
+    local_market_access = 0.03
+}
+
+sia_lwh_common_fishing_rights = {
+    game_data = {
+        category = location
+    }
+
+    local_fish_output_modifier = 0.08
+    local_food_capacity_modifier = 0.05
+    local_sailors_modifier = 0.04
+    local_unrest = -0.01
+}
+
+sia_lwh_state_licensed_pilots = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.06
+    trade_range_modifier = 0.06
+    global_sailors_modifier = 0.06
+    colonial_range_modifier = 0.06
+}
+
+sia_lwh_chartered_pilot_guild = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.04
+    trade_range_modifier = 0.04
+    global_merchant_capacity_modifier = 0.05
+    global_trade_center_power = 0.03
+    colonial_range_modifier = 0.04
+}
+
+sia_lwh_naval_pilot_corps = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.06
+    trade_range_modifier = 0.06
+    global_sailors_modifier = 0.08
+    ship_build_speed = 0.03
+    colonial_range_modifier = 0.06
+}
+
+sia_lwh_free_fisher_pilots = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.03
+    trade_range_modifier = 0.03
+    global_fish_output_modifier = 0.05
+    global_sailors_modifier = 0.03
+    colonial_range_modifier = 0.03
+}
+
+sia_lwh_full_coastal_survey = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.08
+    trade_range_modifier = 0.08
+    global_sailors_modifier = 0.04
+    colonial_range_modifier = 0.08
+}
+
+sia_lwh_northward_soundings = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.07
+    trade_range_modifier = 0.07
+    global_sailors_modifier = 0.03
+
+    colonial_range_modifier = 0.07
+}
+
+sia_lwh_hudson_and_inland_soundings = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.04
+    trade_range_modifier = 0.04
+    global_monthly_food_modifier = 0.03
+    global_trade_center_power = 0.03
+    colonial_range_modifier = 0.04
+}
+
+sia_lwh_essential_soundings_only = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.02
+    trade_range_modifier = 0.02
+    colonial_range_modifier = 0.02
+}
+
+sia_lwh_permanent_sea_stations = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.08
+    trade_range_modifier = 0.08
+    global_food_capacity_modifier = 0.05
+    global_sailors_modifier = 0.04
+    colonial_range_modifier = 0.08
+}
+
+sia_lwh_repair_anchorages_and_supply_caches = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.06
+    trade_range_modifier = 0.06
+    ship_build_speed = 0.04
+    global_sailors_modifier = 0.03
+    colonial_range_modifier = 0.06
+}
+
+sia_lwh_seasonal_fishing_stations = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.04
+    trade_range_modifier = 0.04
+    global_fish_output_modifier = 0.06
+    global_sailors_modifier = 0.03
+    colonial_range_modifier = 0.04
+}
+
+sia_lwh_signal_fires_and_emergency_caches = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.03
+    trade_range_modifier = 0.03
+    global_sailors_modifier = 0.02
+    colonial_range_modifier = 0.03
+}
+
+sia_lwh_armed_ocean_ships = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.65
+    trade_range_modifier = 0.55
+    global_sailors_modifier = 0.08
+    ship_build_speed = 0.04
+    colonial_range_modifier = 0.65
+}
+
+sia_lwh_stout_ocean_traders = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.50
+    trade_range_modifier = 0.70
+    global_merchant_capacity_modifier = 0.05
+    global_merchant_power = 0.04
+    global_monthly_food_modifier = 0.05
+    colonial_range_modifier = 0.5
+}
+
+sia_lwh_fast_scout_vessels = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.75
+    trade_range_modifier = 0.50
+    global_sailors_modifier = 0.04
+    colonial_range_modifier = 0.75
+}
+
+sia_lwh_refitted_coasters = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.25
+    trade_range_modifier = 0.25
+    global_sailors_modifier = 0.02
+    colonial_range_modifier = 0.25
+}
+
+sia_lwh_seasoned_ocean_frames = {
+    game_data = {
+        category = country
+    }
+
+    ship_build_speed = 0.03
+    global_sailors_modifier = 0.03
+}
+
+sia_lwh_expanded_timber_procurement = {
+    game_data = {
+        category = country
+    }
+
+    ship_build_speed = 0.05
+    global_lumber_output_modifier = 0.03
+}
+
+sia_lwh_green_timber_hulls = {
+    game_data = {
+        category = country
+    }
+
+    ship_build_speed = 0.02
+}
+
+sia_lwh_full_ocean_outfitting = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.30
+    trade_range_modifier = 0.30
+    global_sailors_modifier = 0.03
+}
+
+sia_lwh_local_rigging_and_sailcloth = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.20
+    trade_range_modifier = 0.20
+    ship_build_speed = 0.03
+}
+
+sia_lwh_stripped_fittings = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.10
+    trade_range_modifier = 0.10
+}
+
+sia_lwh_full_northern_probe = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.25
+    trade_range_modifier = 0.20
+    colonial_range_modifier = 0.25
+    global_sailors_modifier = 0.04
+}
+
+sia_lwh_grand_banks_fisheries = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.15
+    trade_range_modifier = 0.18
+    colonial_range_modifier = 0.15
+    global_fish_output_modifier = 0.08
+    global_monthly_food_modifier = 0.04
+}
+
+sia_lwh_foreign_sail_search = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.20
+    trade_range_modifier = 0.22
+    colonial_range_modifier = 0.20
+    global_merchant_capacity_modifier = 0.03
+    global_merchant_power = 0.02
+}
+
+sia_lwh_cautious_far_water_trial = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.08
+    trade_range_modifier = 0.08
+    colonial_range_modifier = 0.08
+    global_sailors_modifier = 0.02
+}
+
+sia_lwh_northern_stepping_stone_soundings = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.20
+    trade_range_modifier = 0.15
+    colonial_range_modifier = 0.20
+}
+
+sia_lwh_grand_banks_route = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.12
+    trade_range_modifier = 0.15
+    colonial_range_modifier = 0.12
+    global_fish_output_modifier = 0.04
+}
+
+sia_lwh_storm_track_search = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.15
+    trade_range_modifier = 0.15
+    colonial_range_modifier = 0.15
+}
+
+sia_lwh_measured_outer_circuit = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.06
+    trade_range_modifier = 0.06
+    colonial_range_modifier = 0.06
+}
+
+sia_lwh_pressed_through_north_atlantic_weather = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.12
+    trade_range_modifier = 0.08
+    colonial_range_modifier = 0.12
+    global_sailors_modifier = 0.02
+}
+
+sia_lwh_returned_with_useful_soundings = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.04
+    trade_range_modifier = 0.04
+    colonial_range_modifier = 0.04
+}
+
+sia_lwh_wintered_at_far_anchorage = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.15
+    trade_range_modifier = 0.10
+    colonial_range_modifier = 0.15
+    global_food_capacity_modifier = 0.04
+    global_sailors_modifier = 0.02
+}
+
+sia_lwh_open_sea_exploration_allowed = {
+    game_data = {
+        category = country
+    }
+
+    allow_open_sea_exploration = yes
+}
+
+sia_lwh_triumphant_reconnection = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.35
+    trade_range_modifier = 0.35
+    colonial_range_modifier = 0.35
+    global_merchant_capacity_modifier = 0.08
+    global_merchant_power = 0.08
+    global_sailors_modifier = 0.05
+}
+
+sia_lwh_formal_reconnection = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.25
+    trade_range_modifier = 0.25
+    colonial_range_modifier = 0.25
+    global_merchant_capacity_modifier = 0.05
+    global_merchant_power = 0.05
+    global_sailors_modifier = 0.03
+}
+
+sia_lwh_practical_reconnection = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.16
+    trade_range_modifier = 0.16
+    colonial_range_modifier = 0.16
+    global_merchant_capacity_modifier = 0.03
+    global_merchant_power = 0.03
+    global_sailors_modifier = 0.02
+}
+
+sia_lwh_limited_reconnection = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.08
+    trade_range_modifier = 0.08
+    colonial_range_modifier = 0.08
+    global_merchant_capacity_modifier = 0.01
+    global_sailors_modifier = 0.01
+}
+
+sia_lwh_battered_reconnection = {
+    game_data = {
+        category = country
+    }
+
+    naval_range_modifier = 0.04
+    trade_range_modifier = 0.04
+    colonial_range_modifier = 0.04
+}
+
+# Combined final situation modifiers for performance/readability
+sia_lwh_foundation_waterfront_network = {
+    game_data = {
+        category = location
+    }
+
+    local_fish_output_modifier = 0.12
+    local_food_capacity_modifier = 0.08
+    local_maritime_presence = 0.05
+    local_market_access = 0.04
+    local_naval_supplies_output_modifier = 0.15
+    local_port_build_buildings_cost = -0.05
+    local_sailors_modifier = 0.12
+    local_ship_build_speed = 0.18
+    local_tar_output_modifier = 0.12
+    local_trade_center_power = 0.04
+    local_unrest = -0.01
+}
+
+sia_lwh_foundation_triumphant_reconnection = {
+    game_data = {
+        category = country
+    }
+
+    allow_open_sea_exploration = yes
+    colonial_range_modifier = 1.7
+    global_fish_output_modifier = 0.06
+    global_merchant_capacity_modifier = 0.12
+    global_merchant_power = 0.1
+    global_monthly_food_modifier = 0.06
+    global_sailors_modifier = 0.18
+    naval_range_modifier = 1.7
+    ship_build_speed = 0.07
+    trade_range_modifier = 1.6
+}
+
+sia_lwh_foundation_formal_reconnection = {
+    game_data = {
+        category = country
+    }
+
+    allow_open_sea_exploration = yes
+    colonial_range_modifier = 1.45
+    global_merchant_capacity_modifier = 0.08
+    global_merchant_power = 0.07
+    global_monthly_food_modifier = 0.05
+    global_sailors_modifier = 0.14
+    naval_range_modifier = 1.45
+    ship_build_speed = 0.05
+    trade_range_modifier = 1.4
+}
+
+sia_lwh_foundation_practical_reconnection = {
+    game_data = {
+        category = country
+    }
+
+    allow_open_sea_exploration = yes
+    colonial_range_modifier = 1.2
+    global_fish_output_modifier = 0.04
+    global_merchant_capacity_modifier = 0.05
+    global_merchant_power = 0.04
+    global_monthly_food_modifier = 0.04
+    global_sailors_modifier = 0.1
+    naval_range_modifier = 1.2
+    ship_build_speed = 0.04
+    trade_range_modifier = 1.15
+}
+
+sia_lwh_foundation_limited_reconnection = {
+    game_data = {
+        category = country
+    }
+
+    allow_open_sea_exploration = yes
+    colonial_range_modifier = 0.9
+    global_merchant_capacity_modifier = 0.02
+    global_sailors_modifier = 0.07
+    naval_range_modifier = 0.9
+    ship_build_speed = 0.03
+    trade_range_modifier = 0.8
+}
+
+sia_lwh_foundation_battered_reconnection = {
+    game_data = {
+        category = country
+    }
+
+    allow_open_sea_exploration = yes
+    colonial_range_modifier = 0.65
+    global_sailors_modifier = 0.05
+    naval_range_modifier = 0.65
+    ship_build_speed = 0.02
+    trade_range_modifier = 0.6
+}

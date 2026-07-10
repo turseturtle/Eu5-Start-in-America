@@ -1,0 +1,448 @@
+﻿sia_makeshift_manhattan_district_office = {
+	audio_tier = 1
+	is_foreign = no
+	is_special = yes
+	max_levels = 1
+	forbidden_for_estates = yes
+	can_destroy = { always = no }
+	pop_type = burghers
+	employment_size = generic_peasant_building_employment
+	category = infrastructure_category
+	allow_wrong_startup = yes
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = infrastructure_build_time
+
+	country_potential = { always = no }
+	location_potential = { is_land = yes }
+	allow = { always = no }
+
+	modifier = {
+		local_monthly_prosperity = -0.0005
+	}
+
+	unique_production_methods = {
+		sia_makeshift_manhattan_district_office_maintenance = {
+			tools = 0.01
+			category = building_maintenance
+		}
+	}
+
+	construction_demand = village_construction
+}
+
+sia_surveyed_manhattan_district_office = {
+	audio_tier = 1
+	is_foreign = no
+	is_special = yes
+	max_levels = 1
+	forbidden_for_estates = yes
+	can_destroy = { always = no }
+	pop_type = burghers
+	employment_size = generic_peasant_building_employment
+	category = infrastructure_category
+	allow_wrong_startup = yes
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = infrastructure_build_time
+
+	country_potential = { always = no }
+	location_potential = { is_land = yes }
+	allow = { always = no }
+
+	modifier = {
+		local_monthly_development = 0.0005
+		local_monthly_prosperity = 0.0005
+		local_supply_limit_modifier = 0.01
+	}
+
+	unique_production_methods = {
+		sia_surveyed_manhattan_district_office_maintenance = {
+			tools = 0.02
+			category = building_maintenance
+		}
+	}
+
+	construction_demand = village_construction
+}
+
+
+
+sia_improvised_woodlots = {
+	audio_tier = 1
+	is_foreign = no
+	is_special = yes
+	max_levels = 1
+	forbidden_for_estates = yes
+	can_destroy = { always = no }
+	pop_type = laborers
+	employment_size = 2.0
+	category = rgo_building_category
+	allow_wrong_startup = yes
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = rural_build_time
+
+	country_potential = { always = no }
+	location_potential = { is_land = yes }
+	allow = { always = no }
+
+	unique_production_methods = {
+		sia_improvised_woodcutting_maintenance = {
+			produced = lumber
+			output = 0.12
+			category = building_maintenance
+		}
+	}
+
+	construction_demand = basic_construction_needs
+}
+
+sia_improvised_clay_and_bog_iron_diggings = {
+	audio_tier = 1
+	is_foreign = no
+	is_special = yes
+	max_levels = 1
+	forbidden_for_estates = yes
+	can_destroy = { always = no }
+	pop_type = laborers
+	employment_size = 2.0
+	category = rgo_building_category
+	allow_wrong_startup = yes
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = rural_build_time
+
+	country_potential = { always = no }
+	location_potential = { is_land = yes }
+	allow = { always = no }
+
+		unique_production_methods = {
+		sia_improvised_clay_digging_maintenance = {
+			produced = clay
+			output = 0.12
+			category = building_maintenance
+		}
+	}
+
+	unique_production_methods = {
+		sia_improvised_bog_iron_gathering_maintenance = {
+			produced = iron
+			output = 0.05
+			category = building_maintenance
+		}
+	}
+
+	unique_production_methods = {
+		sia_improvised_masons_maintenance = {
+			produced = masonry
+			output = 0.09
+			category = guild_input
+		}
+	}
+
+	construction_demand = basic_construction_needs
+}
+
+sia_improvised_shore_camps = {
+	audio_tier = 1
+	is_foreign = no
+	is_special = yes
+	max_levels = 1
+	forbidden_for_estates = yes
+	can_destroy = { always = no }
+	pop_type = laborers
+	employment_size = 2.0
+	category = rgo_building_category
+	allow_wrong_startup = yes
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = rural_build_time
+
+	country_potential = { always = no }
+	location_potential = { is_coastal = yes }
+	allow = { always = no }
+
+	unique_production_methods = {
+		sia_improvised_fishing_camps_maintenance = {
+			produced = fish
+			output = 0.18
+			category = building_maintenance
+		}
+	}
+
+	unique_production_methods = {
+		sia_improvised_salt_boiling_maintenance = {
+			produced = salt
+			output = 0.05
+			category = building_maintenance
+		}
+	}
+
+	construction_demand = farm_constructions
+}
+
+sia_improvised_landing_wharf = {
+	audio_tier = 1
+	is_foreign = no
+	is_special = yes
+	max_levels = 1
+	forbidden_for_estates = yes
+	can_destroy = { always = no }
+	pop_type = laborers
+	employment_size = 2.0
+	category = infrastructure_category
+	allow_wrong_startup = yes
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = infrastructure_build_time
+
+	country_potential = { always = no }
+	location_potential = { is_coastal = yes }
+	allow = { always = no }
+
+	modifier = {
+		local_market_access = -0.01
+		local_supply_limit_modifier = 0.02
+	}
+
+	unique_production_methods = {
+		sia_improvised_landing_wharf_maintenance = {
+			lumber = 0.03
+			tools = 0.01
+			category = building_maintenance
+		}
+	}
+
+	construction_demand = village_construction
+}
+
+
+
+sia_emergency_government_house = {
+	audio_tier = 1
+	is_foreign = no
+	is_special = yes
+	max_levels = 1
+	forbidden_for_estates = yes
+	can_destroy = { always = no }
+	pop_type = burghers
+	employment_size = generic_peasant_building_employment
+	category = infrastructure_category
+	allow_wrong_startup = yes
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = infrastructure_build_time
+
+	country_potential = { always = no }
+	location_potential = { is_land = yes }
+	allow = { always = no }
+
+	modifier = {
+		local_monthly_prosperity = 0.00025
+		local_supply_limit_modifier = 0.01
+	}
+
+	unique_production_methods = {
+		sia_emergency_government_house_maintenance = {
+			tools = 0.01
+			category = building_maintenance
+		}
+	}
+
+	construction_demand = village_construction
+}
+
+sia_manhattan_government_house = {
+	audio_tier = 2
+	is_foreign = no
+	is_special = yes
+	max_levels = 1
+	forbidden_for_estates = yes
+	can_destroy = { always = no }
+	pop_type = burghers
+	employment_size = generic_peasant_building_employment
+	category = infrastructure_category
+	allow_wrong_startup = yes
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = infrastructure_build_time
+
+	country_potential = { always = no }
+	location_potential = { is_land = yes }
+	allow = { always = no }
+
+	modifier = {
+		local_monthly_prosperity = 0.001
+		local_monthly_development = 0.001
+		local_supply_limit_modifier = 0.03
+		local_distance_from_capital_speed_propagation = 0.05
+	}
+
+	unique_production_methods = {
+		sia_manhattan_government_house_maintenance = {
+			lumber = 0.03
+			tools = 0.03
+			masonry = 0.03
+			category = building_maintenance
+		}
+	}
+
+		construction_demand = town_building_construction
+}
+
+sia_improvised_island_farmsteads = {
+	audio_tier = 1
+	is_foreign = no
+	is_special = yes
+	max_levels = 1
+	forbidden_for_estates = yes
+	can_destroy = { always = no }
+	pop_type = peasants
+	employment_size = 2.0
+	category = rgo_building_category
+	allow_wrong_startup = yes
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = rural_build_time
+
+	country_potential = { always = no }
+	location_potential = { is_land = yes }
+	allow = { always = no }
+
+	unique_production_methods = {
+		sia_improvised_maize_gardens_maintenance = {
+			produced = maize
+			output = 0.12
+			category = building_maintenance
+		}
+	}
+
+	unique_production_methods = {
+		sia_improvised_legume_gardens_maintenance = {
+			produced = legumes
+			output = 0.10
+			category = building_maintenance
+		}
+	}
+
+	unique_production_methods = {
+		sia_improvised_fiber_plots_maintenance = {
+			produced = fiber_crops
+			output = 0.08
+			category = building_maintenance
+		}
+	}
+
+	construction_demand = farm_constructions
+}
+
+sia_scattered_workshops = {
+	audio_tier = 1
+	is_foreign = no
+	is_special = yes
+	max_levels = 1
+	forbidden_for_estates = yes
+	can_destroy = { always = no }
+	pop_type = burghers
+	employment_size = 2.0
+	category = basic_industry_category
+	allow_wrong_startup = yes
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = guild_build_time
+
+	country_potential = { always = no }
+	location_potential = { is_land = yes }
+	allow = { always = no }
+
+	unique_production_methods = {
+		sia_scattered_tool_repair_maintenance = {
+			produced = tools
+			output = 0.8
+			category = guild_input
+		}
+	}
+
+	unique_production_methods = {
+		sia_scattered_pottery_kilns_maintenance = {
+			produced = pottery
+			output = 0.04
+			category = guild_input
+		}
+	}
+
+	unique_production_methods = {
+		sia_scattered_tanners_maintenance = {
+			produced = leather
+			output = 0.04
+			category = guild_input
+		}
+	}
+
+	unique_production_methods = {
+		sia_scattered_apothecaries_maintenance = {
+			produced = medicaments
+			output = 0.03
+			category = guild_input
+		}
+	}
+
+	unique_production_methods = {
+		sia_scattered_looms_maintenance = {
+			produced = cloth
+			output = 0.04
+			category = guild_input
+		}
+	}
+
+	unique_production_methods = {
+		sia_scattered_brewers_maintenance = {
+			produced = beer
+			output = 0.04
+			category = guild_input
+		}
+	}
+
+	construction_demand = guild_construction
+}

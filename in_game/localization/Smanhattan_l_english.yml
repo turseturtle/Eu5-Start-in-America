@@ -1,0 +1,104 @@
+﻿l_english:
+ SIA_founding_manhattan_situation: "Founding: Manhattan"
+ SIA_founding_manhattan_situation_desc: "Manhattan has endured the first desperate years after landfall, but it remains an improvised population center rather than a viable capital. Its food supply, wharves, workshops, streets, market, and civic administration must be regularized before it can support normal growth."
+ SIA_founding_manhattan_main_actions: "Develop Manhattan"
+ SIA_founding_manhattan_situation_map_tooltip: "Manhattan is established, but not yet viable."
+ SIA_founding_manhattan_situation_legend: "Founding: Manhattan"
+
+  SIA_manhattan_survey_district: "Survey Town, Fields, and Commons"
+ SIA_manhattan_survey_district_desc: "Survey Manhattan's town lots, fields, commons, woodlots, shore rights, clay pits, and working lands into a district that can be developed coherently."
+
+ SIA_manhattan_lay_out_island_farms: "Lay Out Island Farms and Gardens"
+ SIA_manhattan_lay_out_island_farms_desc: "Turn Manhattan's household gardens, old survival plots, small fields, and pasture scraps into a more reliable island agriculture system."
+
+ SIA_manhattan_manage_woodlots: "Manage the Woodlots"
+ SIA_manhattan_manage_woodlots_desc: "Organize Manhattan's woodlots for building timber, firewood, fencing, boat repair, and controlled cutting before the island's trees are wasted."
+
+ SIA_manhattan_open_clay_and_bog_iron_works: "Open Clay Pits and Bog Iron Works"
+ SIA_manhattan_open_clay_and_bog_iron_works_desc: "Regularize the island's clay pits, marsh diggings, kilns, and bog iron works so Manhattan can produce more of its own building materials."
+
+ SIA_manhattan_develop_shore_economy: "Develop the Shore Economy"
+ SIA_manhattan_develop_shore_economy_desc: "Organize fishing camps, shellfish beds, drying racks, salt-boiling places, and small shore works into a dependable coastal economy."
+
+ SIA_manhattan_build_permanent_wharf: "Build the Permanent Wharf"
+ SIA_manhattan_build_permanent_wharf_desc: "Replace Manhattan's improvised landing place with proper wharves, storehouses, dockside handling, and repair sheds."
+
+ SIA_manhattan_organize_workshops: "Organize Workshops and Guilds"
+ SIA_manhattan_organize_workshops_desc: "Bring scattered carpenters, smiths, masons, sawyers, coopers, and repairmen into a more reliable town craft economy."
+
+
+ SIA_manhattan_charter_district: "Charter Manhattan District"
+ SIA_manhattan_charter_district_desc: "Recognize Manhattan as a viable capital district: town, harbor, farms, workshops, shore economy, and island hinterland governed under one charter."
+
+ SIA_founding_manhattan_develop_manhattan: "Develop Manhattan"
+
+ SIA_founding_frontier_situation: "Founding: The Frontier"
+ SIA_founding_frontier_situation_desc: "Manhattan has survived for years by leaning on the country beyond its walls: hunters, trappers, timber crews, fishers, scouts, ferrymen, and scattered camps. These uses of the hinterland must now be organized into a real frontier economy, then transformed into settlements beyond Manhattan. Long Island, the Connecticut shore, the Raritan country, and the Hudson corridor can no longer remain merely places we visit. They must become part of the country."
+ SIA_founding_frontier_situation_map_tooltip: "The frontier begins as Manhattan's working hinterland and ends as the outer counties of a larger country."
+ SIA_founding_frontier_situation_legend: "Founding Frontier"
+ SIA_founding_frontier_expand_beyond_manhattan: "Expand Beyond Manhattan"
+
+ SIA_frontier_take_stock_of_hinterland: "Take Stock of the Hinterland"
+ SIA_frontier_take_stock_of_hinterland_desc: "Hunters, trappers, timber crews, fishers, scouts, and watchmen already range beyond Manhattan, but their work remains informal and poorly recorded. We must understand how the surrounding country is actually being used before we can organize it."
+
+ SIA_frontier_organize_frontier_production: "Organize Frontier Production"
+ SIA_frontier_organize_frontier_production_desc: "The camps and trails beyond Manhattan must become an organized economic system. This will add or upgrade buildings in Manhattan representing licensed hunting grounds, fur factors, timber claims, naval stores, frontier watch posts, and provision networks."
+
+ SIA_frontier_settle_long_island: "Settle Long Island"
+ SIA_frontier_settle_long_island_desc: "Long Island is the closest and safest extension of Manhattan's reach. Farms, fishing hamlets, pasture, and coastal stores can turn the island into our first true rural support base."
+
+ SIA_frontier_settle_connecticut_shore: "Settle the Connecticut Shore"
+ SIA_frontier_settle_connecticut_shore_desc: "Across the Sound lie sheltered shores, fisheries, and future towns. Settling the Connecticut shore will extend our country northeast and give Manhattan a stronger grip over coastal traffic."
+
+ SIA_frontier_settle_raritan_country: "Settle the Raritan Country"
+ SIA_frontier_settle_raritan_country_desc: "Across the harbor, the Raritan country offers farms, timber, roads, and mainland depth. Settling it will make us more than an island power."
+
+ SIA_frontier_settle_up_hudson: "Settle Up the Hudson"
+ SIA_frontier_settle_up_hudson_desc: "The Hudson is the artery into the interior. River posts, fur stores, timber landings, and inland farms will give the country strategic depth and access to the lands beyond the coast."
+
+
+
+  STATIC_MODIFIER_NAME_SIA_outer_counties_manhattan_county_seat: "Manhattan County Seat"
+ STATIC_MODIFIER_DESC_SIA_outer_counties_manhattan_county_seat: "Manhattan serves as the administrative seat through which the outer counties send records, appeals, officers, and obligations."
+
+ STATIC_MODIFIER_NAME_SIA_outer_counties_township_courts: "Township Courts"
+ STATIC_MODIFIER_DESC_SIA_outer_counties_township_courts: "This county is governed through township courts, local meetings, village obligations, and recognized community authority."
+
+ STATIC_MODIFIER_NAME_SIA_outer_counties_sheriff_courts: "Sheriff Courts"
+ STATIC_MODIFIER_DESC_SIA_outer_counties_sheriff_courts: "This county is governed through sheriffs, magistrates, clerks, warrants, court days, and direct administrative order."
+
+ STATIC_MODIFIER_NAME_SIA_outer_counties_land_offices: "County Land Offices"
+ STATIC_MODIFIER_DESC_SIA_outer_counties_land_offices: "This county is governed through land offices, patent rolls, surveyed claims, recorded boundaries, and clearer settlement rights."
+
+ STATIC_MODIFIER_NAME_SIA_outer_counties_road_commissioners: "Road and Ferry Commissioners"
+ STATIC_MODIFIER_DESC_SIA_outer_counties_road_commissioners: "This county is governed through road commissioners, ferry obligations, market-route supervision, and regular maintenance duties."
+
+ STATIC_MODIFIER_NAME_SIA_outer_counties_mixed_charter: "Mixed County Charter"
+ STATIC_MODIFIER_DESC_SIA_outer_counties_mixed_charter: "This county has been chartered through a mixed framework of courts, sheriffs, land records, road duties, ferries, and local obligations."
+
+  SIA_founding_long_way_home_situation: "Founding: A Long Way From Home"
+ SIA_founding_long_way_home_situation_desc: "Manhattan has survived in America, but survival is not reconnection. The harbor must become a maritime base, the local waters must be brought into use, the coast must be charted, ocean-going hulls must be built, the North Atlantic must be tested, and only then can the final leap back to Europe be attempted."
+ SIA_founding_long_way_home_situation_map_tooltip: "Manhattan's road back to Europe runs through waterfront works, local waters, coastal service, blue-water hulls, and the North Atlantic."
+ SIA_founding_long_way_home_situation_legend: "Founding: A Long Way From Home"
+
+ SIA_founding_long_way_home_main_actions: "Reopen the Atlantic"
+ SIA_founding_long_way_home_reopen_the_atlantic: "Reopen the Atlantic"
+ SIA_founding_long_way_home_restore_contact: "Restore Contact with Europe"
+
+ SIA_lwh_rebuild_the_waterfront: "Rebuild the Waterfront"
+ SIA_lwh_rebuild_the_waterfront_desc: "Appropriate funds for a serious maritime waterfront: naval stores, tar works, rope and sail materials, repair yards, and the dockside organization needed to support later voyages. The full cost is paid up front, but cheaper event choices may refund part of the expense."
+
+ SIA_lwh_exploit_the_local_waters: "Exploit the Local Waters"
+ SIA_lwh_exploit_the_local_waters_desc: "Bring Manhattan's bay, rivers, fisheries, ferries, shellfish beds, shore stores, and small craft into organized use. Local waters must become a source of food, sailors, provisions, and maritime experience before the colony can operate farther from shore."
+
+ SIA_lwh_charter_the_coasting_service: "Charter the Coasting Service"
+ SIA_lwh_charter_the_coasting_service_desc: "Create a formal coasting service of pilots, soundings, route books, coastal stations, repair anchorages, signal fires, and supply caches. This will extend Manhattan's reach along the American coast and prepare the way for true ocean voyages."
+
+ SIA_lwh_build_blue_water_hulls: "Build Blue-Water Hulls"
+ SIA_lwh_build_blue_water_hulls_desc: "Commit timber, sailcloth, iron fittings, naval stores, shipwrights, and crews to ocean-going hulls. These ships will not yet restore contact with Europe, but they will give Manhattan vessels capable of surviving far-water voyages."
+
+ SIA_lwh_probe_the_north_atlantic: "Probe the North Atlantic"
+ SIA_lwh_probe_the_north_atlantic_desc: "Send the blue-water hulls into the cold northern waters to test ships, crews, routes, fisheries, fog, ice, and distance. The expedition will return with soundings, route knowledge, and the confidence needed for the final crossing."
+
+ SIA_lwh_make_the_final_leap: "Make the Final Leap"
+ SIA_lwh_make_the_final_leap_desc: "Launch the voyage that will restore contact with Europe. The mission may sail as a full embassy, a trade-laden voyage, a navigator's proof, or a smaller courier expedition, but success will reopen the Atlantic and end the colony's isolation."

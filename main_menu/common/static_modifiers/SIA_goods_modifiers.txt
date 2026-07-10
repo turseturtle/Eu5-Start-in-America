@@ -1,0 +1,35 @@
+﻿sia_grand_banks_fishery = {
+	game_data = {
+		category = location
+	}
+
+	# +200% fish output
+	local_fish_output_modifier = 3.00
+}
+
+sia_chesapeake_tobacco_lands = {
+	game_data = {
+		category = location
+	}
+
+	# +100% tobacco output
+	local_tobacco_output_modifier = 1.00
+}
+
+sia_hudson_bay_fur_country = {
+	game_data = {
+		category = location
+	}
+
+	# +150% fur output
+	local_fur_output_modifier = 1.50
+}
+
+sia_pennsylvania_coal_fields = {
+	game_data = {
+		category = location
+	}
+
+	# +200% coal output
+	local_coal_output_modifier = 2.00
+}

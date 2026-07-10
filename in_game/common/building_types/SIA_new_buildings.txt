@@ -1,0 +1,1019 @@
+﻿sia_beehouse = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = rural_building_cap
+	startup_ramp_target = rural_startup_ramp_target
+	pop_type = laborers
+	employment_size = rural_peasant_produce_employment
+	category = village_category
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	location_potential = {
+		OR = {
+			vegetation = farmland
+			vegetation = grasslands
+			vegetation = woods
+		}
+	}
+
+	allow = {
+		OR = {
+			vegetation = farmland
+			vegetation = grasslands
+			vegetation = woods
+		}
+	}
+
+	unique_production_methods = {
+		beehouse_maintenance = {
+			produced = beeswax
+			output = 0.30
+			lumber = 0.10
+			tools = 0.03
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+	}
+
+	build_time = rural_build_time
+	construction_demand = farm_constructions
+}
+
+sia_alum_shale_quarry = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = rural_building_cap
+	startup_ramp_target = rural_startup_ramp_target
+	pop_type = laborers
+	employment_size = rural_peasant_produce_employment
+	category = rgo_building_category
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	location_potential = {
+		OR = {
+			topography = hills
+			topography = plateau
+			topography = wetlands
+		}
+
+		OR = {
+			vegetation = sparse
+			vegetation = grasslands
+			vegetation = woods
+			vegetation = forest
+		}
+
+		OR = {
+			has_river = yes
+			is_coastal = yes
+			is_adjacent_to_lake = yes
+		}
+
+		
+	}
+
+	allow = {
+		OR = {
+			topography = hills
+			topography = plateau
+			topography = wetlands
+		}
+
+		OR = {
+			vegetation = sparse
+			vegetation = grasslands
+			vegetation = woods
+			vegetation = forest
+		}
+
+		OR = {
+			has_river = yes
+			is_coastal = yes
+			is_adjacent_to_lake = yes
+		}
+
+		
+	}
+
+	unique_production_methods = {
+		sia_alum_shale_quarry_maintenance = {
+			produced = alum
+			output = 0.35
+			coal = 0.15
+			tools = 0.10
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+
+	}
+
+	unique_production_methods = {
+		sia_fire_clay_digging_maintenance = {
+			produced = clay
+			output = 0.30
+			lumber = 0.04
+			tools = 0.03
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+	}
+
+	build_time = rural_build_time
+	construction_demand = basic_construction_needs
+}
+
+sia_amber_clay_pit = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = rural_building_cap
+	startup_ramp_target = rural_startup_ramp_target
+	pop_type = laborers
+	employment_size = rural_peasant_produce_employment
+	category = rgo_building_category
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	location_potential = {
+		OR = {
+			topography = flatland
+			topography = wetlands
+		}
+
+		OR = {
+			vegetation = grasslands
+			vegetation = farmland
+			vegetation = woods
+			vegetation = forest
+		}
+
+		OR = {
+			is_coastal = yes
+			has_river = yes
+			is_adjacent_to_lake = yes
+		}
+
+		
+	}
+
+	allow = {
+		OR = {
+			topography = flatland
+			topography = wetlands
+		}
+
+		OR = {
+			vegetation = grasslands
+			vegetation = farmland
+			vegetation = woods
+			vegetation = forest
+		}
+
+		OR = {
+			is_coastal = yes
+			has_river = yes
+			is_adjacent_to_lake = yes
+		}
+
+		
+	}
+
+	unique_production_methods = {
+		sia_amber_clay_pit_maintenance = {
+			produced = amber
+			output = 0.12
+			lumber = 0.10
+			tools = 0.07
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+
+		
+	}
+
+	unique_production_methods = {
+		sia_sedimentary_clay_digging_maintenance = {
+			produced = clay
+			output = 0.35
+			lumber = 0.04
+			tools = 0.03
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+	}
+
+	build_time = rural_build_time
+	construction_demand = basic_construction_needs
+}
+
+sia_mineral_streamworks = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = rural_building_cap
+	startup_ramp_target = rural_startup_ramp_target
+	pop_type = laborers
+	employment_size = rural_peasant_produce_employment
+	category = rgo_building_category
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	location_potential = {
+		has_river = yes
+
+		OR = {
+			topography = hills
+			topography = mountains
+			topography = plateau
+		}
+
+		OR = {
+			vegetation = sparse
+			vegetation = grasslands
+			vegetation = woods
+			vegetation = forest
+		}
+
+
+	}
+
+	allow = {
+		has_river = yes
+
+		OR = {
+			topography = hills
+			topography = mountains
+			topography = plateau
+		}
+
+		OR = {
+			vegetation = sparse
+			vegetation = grasslands
+			vegetation = woods
+			vegetation = forest
+		}
+
+
+	}
+
+	unique_production_methods = {
+		sia_cassiterite_streamworking_maintenance = {
+			produced = tin
+			output = 0.50
+			lumber = 0.20
+			tools = 0.15
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+
+		
+	}
+
+	unique_production_methods = {
+		sia_placer_gold_washing_maintenance = {
+			produced = goods_gold
+			output = 0.1
+			lumber = 0.03
+			tools = 0.03
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+	}
+
+	build_time = rural_build_time
+	construction_demand = basic_construction_needs
+}
+
+sia_bog_iron_works = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = rural_building_cap
+	startup_ramp_target = rural_startup_ramp_target
+	pop_type = laborers
+	employment_size = rural_peasant_produce_employment
+	category = rgo_building_category
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	location_potential = {
+		OR = {
+			topography = wetlands
+
+			AND = {
+				topography = flatland
+				OR = {
+					has_river = yes
+					is_coastal = yes
+					is_adjacent_to_lake = yes
+				}
+			}
+		}
+
+		OR = {
+			vegetation = grasslands
+			vegetation = farmland
+			vegetation = woods
+			vegetation = forest
+		}
+
+	}
+
+	allow = {
+		OR = {
+			topography = wetlands
+
+			AND = {
+				topography = flatland
+				OR = {
+					has_river = yes
+					is_coastal = yes
+					is_adjacent_to_lake = yes
+				}
+			}
+		}
+
+		OR = {
+			vegetation = grasslands
+			vegetation = farmland
+			vegetation = woods
+			vegetation = forest
+		}
+
+
+	}
+
+	unique_production_methods = {
+		sia_bog_iron_smelting_maintenance = {
+			produced = iron
+			output = 0.30
+			coal = 0.375
+			tools = 0.08
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+
+		
+	}
+
+	unique_production_methods = {
+		sia_bog_ochre_gathering_maintenance = {
+			produced = dyes
+			output = 0.18
+			lumber = 0.03
+			tools = 0.02
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+	}
+
+	build_time = rural_build_time
+	construction_demand = basic_construction_needs
+}
+
+sia_base_metal_mine = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = rural_building_cap
+	startup_ramp_target = rural_startup_ramp_target
+	pop_type = laborers
+	employment_size = rural_peasant_produce_employment
+	category = rgo_building_category
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	location_potential = {
+		OR = {
+			topography = hills
+			topography = mountains
+			topography = plateau
+		}
+
+		OR = {
+			vegetation = sparse
+			vegetation = grasslands
+			vegetation = woods
+			vegetation = forest
+			vegetation = farmland
+		}
+
+		
+	}
+
+	allow = {
+		OR = {
+			topography = hills
+			topography = mountains
+			topography = plateau
+		}
+
+		OR = {
+			vegetation = sparse
+			vegetation = grasslands
+			vegetation = woods
+			vegetation = forest
+			vegetation = farmland
+		}
+
+		
+	}
+	unique_production_methods = {
+		sia_argentiferous_ore_mining_maintenance = {
+			produced = silver
+			output = 0.15
+			lumber = 0.30
+			tools = 0.25
+			leather = 0.08
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+	}
+
+	unique_production_methods = {
+		sia_galena_mining_maintenance = {
+			produced = lead
+			output = 0.35
+			lumber = 0.05
+			tools = 0.01
+			leather = 0.01
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+
+		
+	}
+
+
+	unique_production_methods = {
+
+		sia_copper_vein_mining_maintenance = {
+			produced = copper
+			output = 0.35
+			lumber = 0.05
+			tools = 0.05
+			leather = 0.03
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+
+	}
+
+	build_time = rural_build_time
+	construction_demand = basic_construction_needs
+}
+
+sia_cinnabar_mine = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = rural_building_cap
+	startup_ramp_target = rural_startup_ramp_target
+	pop_type = laborers
+	employment_size = rural_peasant_produce_employment
+	category = rgo_building_category
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	location_potential = {
+		OR = {
+			topography = mountains
+			topography = plateau
+		}
+
+		OR = {
+			vegetation = sparse
+			vegetation = grasslands
+			vegetation = woods
+			vegetation = forest
+		}
+
+		
+	}
+
+	allow = {
+		OR = {
+			topography = mountains
+			topography = plateau
+		}
+
+		OR = {
+			vegetation = sparse
+			vegetation = grasslands
+			vegetation = woods
+			vegetation = forest
+		}
+
+
+	}
+
+	unique_production_methods = {
+		sia_cinnabar_retorting_maintenance = {
+			produced = mercury
+			output = 0.18
+			coal = 0.16
+			tools = 0.20
+			clay = 0.12
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+
+		
+	}
+
+	unique_production_methods = {
+		sia_sulfurous_ore_roasting_maintenance = {
+			produced = alum
+			output = 0.10
+			coal = 0.04
+			tools = 0.04
+			clay = 0.03
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+	}
+
+	build_time = rural_build_time
+	construction_demand = basic_construction_needs
+}
+
+sia_mixed_grain_fields = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = rural_building_cap
+	startup_ramp_target = rural_startup_ramp_target
+	pop_type = peasants
+	employment_size = rural_peasant_produce_employment
+	category = rgo_building_category
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	location_potential = {
+		OR = {
+			topography = flatland
+			topography = hills
+			topography = plateau
+		}
+
+		OR = {
+			vegetation = grasslands
+			vegetation = farmland
+			vegetation = woods
+			vegetation = forest
+		}
+
+		NOT = {
+			topography = mountains
+		}
+		NOT = {
+			topography = wetlands
+		}
+		NOT = {
+			vegetation = desert
+		}
+		NOT = {
+			vegetation = jungle
+		}
+
+	}
+
+	allow = {
+		OR = {
+			topography = flatland
+			topography = hills
+			topography = plateau
+		}
+
+		OR = {
+			vegetation = grasslands
+			vegetation = farmland
+			vegetation = woods
+			vegetation = forest
+		}
+
+		NOT = {
+			topography = mountains
+		}
+		NOT = {
+			topography = wetlands
+		}
+		NOT = {
+			vegetation = desert
+		}
+		NOT = {
+			vegetation = jungle
+		}
+
+	}
+
+	unique_production_methods = {
+		sia_sturdy_grain_cultivation_maintenance = {
+			produced = millet
+			output = 0.55
+			tools = 0.05
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+
+		sia_wheat_cultivation_maintenance = {
+			produced = wheat
+			output = 0.50
+			tools = 0.07
+			livestock = 0.06
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+	}
+
+	build_time = rural_build_time
+	construction_demand = farm_constructions
+}
+
+sia_pastoral_range = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = rural_building_cap
+	startup_ramp_target = rural_startup_ramp_target
+	pop_type = peasants
+	employment_size = rural_peasant_produce_employment
+	category = rgo_building_category
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	location_potential = {
+		OR = {
+			topography = flatland
+			topography = hills
+			topography = plateau
+		}
+
+		OR = {
+			vegetation = grasslands
+			vegetation = farmland
+			vegetation = sparse
+			vegetation = woods
+			vegetation = forest
+		}
+
+		NOT = {
+			topography = mountains
+		}
+		NOT = {
+			topography = wetlands
+		}
+		NOT = {
+			vegetation = desert
+		}
+		NOT = {
+			vegetation = jungle
+		}
+
+	}
+
+	allow = {
+		OR = {
+			topography = flatland
+			topography = hills
+			topography = plateau
+		}
+
+		OR = {
+			vegetation = grasslands
+			vegetation = farmland
+			vegetation = sparse
+			vegetation = woods
+			vegetation = forest
+		}
+
+		NOT = {
+			topography = mountains
+		}
+		NOT = {
+			topography = wetlands
+		}
+		NOT = {
+			vegetation = desert
+		}
+		NOT = {
+			vegetation = jungle
+		}
+
+	}
+
+	unique_production_methods = {
+		sia_livestock_herding_maintenance = {
+			produced = livestock
+			output = 0.50
+			millet = 0.10
+			tools = 0.04
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+
+		sia_sheep_grazing_maintenance = {
+			produced = wool
+			output = 0.45
+			millet = 0.08
+			tools = 0.05
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+	}
+
+	build_time = rural_build_time
+	construction_demand = farm_constructions
+}
+
+sia_river_canalization_works = {
+	audio_tier = 2
+	is_foreign = no
+	pop_type = laborers
+	max_levels = 1
+	forbidden_for_estates = yes
+
+	employment_size = generic_peasant_building_employment
+
+	category = infrastructure_category
+
+	expensive = yes
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = infrastructure_build_time
+
+	location_potential = {
+		has_river = yes
+		num_roads > 0
+		development >= 10
+
+		# Use this if has_building works in your current files.
+		# It makes the building explicitly stack on top of the vanilla bridge.
+		has_building = building_type:bridge_infrastructure
+	}
+
+	allow = { }
+
+	modifier = {
+		# Deliberately stacks another bridge/canal-style proximity bonus.
+		local_distance_from_capital_speed_propagation = 0.2
+
+		# Stronger river-freight identity.
+		local_supply_limit_modifier = 0.075
+
+		movement_cost = -0.1
+
+		# Minor development pull from canalized river commerce.
+		local_monthly_development = 0.001
+		local_monthly_prosperity = 0.001
+	}
+
+	unique_production_methods = {
+		sia_river_canalization_works_maintenance = {
+			masonry = 0.10
+			lumber = 0.15
+			tools = 0.15
+			paper = 0.05
+			category = building_maintenance
+		}
+	}
+
+		construction_demand = pound_lock_canal_infrastructure_construction
+}
+
+sia_three_sisters_fields = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = rural_building_cap
+	startup_ramp_target = rural_startup_ramp_target
+	pop_type = peasants
+	employment_size = rural_peasant_produce_employment
+	category = rgo_building_category
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	location_potential = {
+		sub_continent = sub_continent:north_america
+
+		OR = {
+			topography = flatland
+			topography = hills
+			topography = plateau
+		}
+
+		OR = {
+			vegetation = grasslands
+			vegetation = farmland
+			vegetation = woods
+			vegetation = forest
+		}
+
+		NOT = { topography = mountains }
+		NOT = { topography = wetlands }
+		NOT = { vegetation = desert }
+		NOT = { vegetation = jungle }
+	}
+
+	allow = {
+		sub_continent = sub_continent:north_america
+
+		OR = {
+			topography = flatland
+			topography = hills
+			topography = plateau
+		}
+
+		OR = {
+			vegetation = grasslands
+			vegetation = farmland
+			vegetation = woods
+			vegetation = forest
+		}
+
+		NOT = { topography = mountains }
+		NOT = { topography = wetlands }
+		NOT = { vegetation = desert }
+		NOT = { vegetation = jungle }
+	}
+
+	unique_production_methods = {
+		sia_maize_polyculture_maintenance = {
+			produced = maize
+			output = 0.60
+			tools = 0.05
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+
+		sia_legume_polyculture_maintenance = {
+			produced = legumes
+			output = 0.55
+			tools = 0.04
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+	}
+
+	build_time = rural_build_time
+	construction_demand = farm_constructions
+}
+
+sia_coastal_fisheries = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = rural_building_cap
+	startup_ramp_target = rural_startup_ramp_target
+	pop_type = laborers
+	employment_size = rural_peasant_produce_employment
+	category = rgo_building_category
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	location_potential = {
+		is_coastal = yes
+	}
+
+	allow = {
+		is_coastal = yes
+	}
+
+	unique_production_methods = {
+		sia_coastal_fishing_maintenance = {
+			produced = fish
+			output = 0.80
+			naval_supplies = 0.12
+			tools = 0.04
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+	}
+
+	build_time = rural_build_time
+	construction_demand = farm_constructions
+}
+
+sia_hunting_trapping_camp = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = rural_building_cap
+	startup_ramp_target = rural_startup_ramp_target
+	pop_type = laborers
+	employment_size = rural_peasant_produce_employment
+	category = rgo_building_category
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	location_potential = {
+		is_land = yes
+
+		OR = {
+			vegetation = woods
+			vegetation = forest
+			vegetation = sparse
+			vegetation = grasslands
+			topography = wetlands
+			topography = hills
+			topography = mountains
+			topography = plateau
+		}
+
+		NOT = {
+			vegetation = desert
+		}
+	}
+
+	allow = {
+		is_land = yes
+
+		OR = {
+			vegetation = woods
+			vegetation = forest
+			vegetation = sparse
+			vegetation = grasslands
+			topography = wetlands
+			topography = hills
+			topography = mountains
+			topography = plateau
+		}
+
+		NOT = {
+			vegetation = desert
+		}
+	}
+
+	unique_production_methods = {
+		sia_weapon_trapping_maintenance = {
+			produced = fur
+			output = 0.35
+			weaponry = 0.05
+			tools = 0.03
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+
+		sia_gun_trapping_maintenance = {
+			produced = fur
+			output = 0.50
+			firearms = 0.04
+			tools = 0.04
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+
+		sia_weapon_hunting_maintenance = {
+			produced = wild_game
+			output = 0.45
+			weaponry = 0.04
+			tools = 0.02
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+
+		sia_gun_hunting_maintenance = {
+			produced = wild_game
+			output = 0.65
+			firearms = 0.035
+			tools = 0.03
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+		}
+	}
+
+	build_time = rural_build_time
+	construction_demand = farm_constructions
+}

@@ -1,0 +1,428 @@
+﻿l_english:
+ sia_alum_shale_quarry: "Alum Shale Quarry"
+ sia_alum_shale_quarry_desc: "Workers quarry and roast alum-bearing shales, clays, and mineral earths before leaching them into useful mordants and industrial chemicals. Where the alum is poor, the same pits can still supply useful fire clay."
+ sia_alum_shale_quarry_maintenance: "Alum Shale Leaching"
+ sia_fire_clay_digging_maintenance: "Fire Clay Digging"
+ sia_alum_shale_quarry_slot_0: "Main Product"
+ sia_alum_shale_quarry_slot_1: "Byproduct"
+
+ sia_amber_clay_pit: "Amber Clay Pit"
+ sia_amber_clay_pit_desc: "Clay diggers and laborers work through coastal and riverine sediment beds in search of fossil resins. Even when amber is scarce, the exposed beds often yield useful clay for local industry."
+ sia_amber_clay_pit_maintenance: "Amber Clay Digging"
+ sia_sedimentary_clay_digging_maintenance: "Sedimentary Clay Digging"
+ sia_amber_clay_pit_slot_0: "Main Product"
+ sia_amber_clay_pit_slot_1: "Byproduct"
+
+ sia_mineral_streamworks: "Mineral Streamworks"
+ sia_mineral_streamworks_desc: "Upland streams are cut, diverted, and washed for heavy mineral gravels. Depending on the ground, the same works may search for tin-bearing cassiterite or for traces of placer gold."
+ sia_cassiterite_streamworking_maintenance: "Cassiterite Streamworking"
+ sia_placer_gold_washing_maintenance: "Placer Gold Washing"
+ sia_mineral_streamworks_slot_0: "Main Product"
+ sia_mineral_streamworks_slot_1: "Byproduct"
+
+ sia_bog_iron_works: "Bog Iron Works"
+ sia_bog_iron_works_desc: "Laborers cut iron-rich nodules from bogs, marshes, and wet lowlands, then roast and smelt the ore with charcoal. The same wetlands may also yield ochres useful as pigments and dyes."
+ sia_bog_iron_smelting_maintenance: "Bog Iron Smelting"
+ sia_bog_ochre_gathering_maintenance: "Bog Ochre Gathering"
+ sia_bog_iron_works_slot_0: "Main Product"
+ sia_bog_iron_works_slot_1: "Byproduct"
+
+ sia_base_metal_mine: "Base Metal Mine"
+ sia_base_metal_mine_desc: "Miners open shafts, trenches, and adits into upland metal-bearing ground. Such mines may follow galena for lead, copper-bearing veins, or richer silver-bearing ores where the rock permits."
+ sia_galena_mining_maintenance: "Galena Mining"
+ sia_copper_vein_mining_maintenance: "Copper Vein Mining"
+ sia_argentiferous_ore_mining_maintenance: "Argentiferous Ore Mining"
+ sia_base_metal_mine_slot_0: "Main Product"
+ sia_base_metal_mine_slot_1: "Byproduct"
+ sia_base_metal_mine_slot_2: "Byproduct"
+
+ sia_cinnabar_mine: "Cinnabar Mine"
+ sia_cinnabar_mine_desc: "Cinnabar-bearing rock is mined and retorted to draw out quicksilver. Some poorer sulfurous ores are better worked for chemical and mordant materials than for mercury itself."
+ sia_cinnabar_retorting_maintenance: "Cinnabar Retorting"
+ sia_sulfurous_ore_roasting_maintenance: "Sulfurous Ore Roasting"
+ sia_cinnabar_mine_slot_0: "Main Product"
+ sia_cinnabar_mine_slot_1: "Byproduct"
+
+ sia_beehouse: "Beehouse"
+ sia_beehouse_desc: "Skeps, hives, and sheltered bee-yards are maintained for the production of honey and wax. Though modest in scale, a well-kept beehouse supplies sweeteners, candles, polish, and other useful household goods."
+ beehouse_maintenance: "Beehouse Maintenance"
+
+ sia_mixed_grain_fields: "Mixed Grain Fields"
+ sia_mixed_grain_fields_desc: "Peasant households clear, fence, and maintain small fields suited to local grains. Depending on the soil and seed available, these fields may favor hardy mixed grains or more demanding wheat cultivation."
+ sia_sturdy_grain_cultivation_maintenance: "Sturdy Grain Cultivation"
+ sia_wheat_cultivation_maintenance: "Wheat Cultivation"
+
+ sia_pastoral_range: "Pastoral Range"
+ sia_pastoral_range_desc: "Rural households maintain open pasture, fenced meadows, and simple winter shelters for grazing animals. These ranges may be managed for general livestock or turned toward sheep-grazing and wool production."
+ sia_livestock_herding_maintenance: "Livestock Herding"
+ sia_sheep_grazing_maintenance: "Sheep Grazing"
+
+ sia_frontier_camp: "Frontier Camp"
+ sia_frontier_camp_desc: "A small organized camp on the edge of settled land, with rough shelters, marked paths, shared stores, and enough order to draw the first permanent households into the wilderness."
+
+ sia_cleared_homesteads: "Cleared Homesteads"
+ sia_cleared_homesteads_desc: "Scattered farmsteads and family lots carved out of forest, brush, and rough ground. These homesteads give new settlers a firmer foothold and turn temporary occupation into lasting settlement."
+
+ sia_organized_hamlet: "Organized Hamlet"
+ sia_organized_hamlet_desc: "A small but stable rural community with shared labor, common paths, local stores, and enough organization to support continued population growth and basic local development."
+
+ sia_township_commons: "Township Commons"
+ sia_township_commons_desc: "A mature rural settlement centered on common land, meeting space, local records, and shared works. The commons help transform scattered households into a coherent township."
+
+ sia_planned_settlement: "Planned Settlement"
+ sia_planned_settlement_desc: "A town-level settlement laid out with recorded lots, service yards, work crews, and basic civic order. It supports further growth while linking the town more firmly to its surrounding countryside."
+
+ sia_frontier_borough: "Frontier Borough"
+ sia_frontier_borough_desc: "A developed frontier town with established records, local officers, service trades, and a permanent civic structure. It anchors settlement growth and gives the surrounding region a stable urban center."
+
+ sia_frontier_camp_maintenance: "Frontier Camp Maintenance"
+ sia_frontier_camp_maintenance_desc: "Maintains the shelters, stores, paths, and basic supplies needed to keep a small frontier camp functioning."
+
+ sia_cleared_homesteads_maintenance: "Cleared Homestead Maintenance"
+ sia_cleared_homesteads_maintenance_desc: "Maintains cleared lots, rough buildings, shared tools, and household stores for newly established frontier homesteads."
+
+ sia_organized_hamlet_maintenance: "Organized Hamlet Maintenance"
+ sia_organized_hamlet_maintenance_desc: "Supports the shared works, basic records, common stores, and local labor arrangements of an organized rural hamlet."
+
+ sia_township_commons_maintenance: "Township Commons Maintenance"
+ sia_township_commons_maintenance_desc: "Maintains the common land, local records, meeting spaces, and shared improvements that hold a rural township together."
+
+ sia_planned_settlement_maintenance: "Planned Settlement Maintenance"
+ sia_planned_settlement_maintenance_desc: "Funds the records, service yards, tools, and basic civic arrangements needed to keep a planned settlement growing."
+
+ sia_frontier_borough_maintenance: "Frontier Borough Maintenance"
+ sia_frontier_borough_maintenance_desc: "Supports the records, officials, trades, storage, and public works of an established frontier borough."
+
+ sia_river_canalization_works: "River Canalization Works"
+ sia_river_canalization_works_desc: "Dredged channels, reinforced banks, towpaths, loading basins, locks, and maintained riverworks turn a bridged river crossing into a true freight corridor. These works are expensive, but greatly improve proximity, market access, and supply along the river."
+
+ sia_river_canalization_works_maintenance: "River Canalization Works Maintenance"
+ sia_river_canalization_works_maintenance_desc: "Maintains dredging crews, towpaths, locks, channel markers, embankments, and riverfront works needed to keep a canalized river navigable."
+
+ SIA_yankee_civic_industrial_commonwealth: "Yankee Civic-Industrial Commonwealth"
+ SIA_yankee_civic_industrial_commonwealth_desc: "Rooted in the town meeting, the common school, the meetinghouse, the militia roll, and the workshop, this commonwealth treats civic participation and practical learning as the foundation of republican society. Its people are expected to read, vote, drill, keep accounts, serve in town offices, and improve their communities. Such habits create a literate, reform-minded, mechanically skilled society well suited to maritime enterprise, local industry, and organized self-government."
+
+ SIA_hudson_delaware_commercial_pluralism: "Hudson-Delaware Commercial Pluralism"
+ SIA_hudson_delaware_commercial_pluralism_desc: "The ports and river towns of the Hudson, Delaware, and their hinterlands form a plural commercial republic of merchants, bankers, migrants, printers, lawyers, shipowners, and artisans. Contracts, credit, toleration, and trade matter more here than inherited station. This order excels at moving goods, attracting capital, negotiating abroad, and tying a young republic into the wider Atlantic economy."
+
+ SIA_chesapeake_gentry_republic: "Chesapeake Gentry Republic"
+ SIA_chesapeake_gentry_republic_desc: "The Chesapeake model places public life in the hands of planter-lawyers, county justices, militia colonels, and men of reputation. It is republican in form, but deferential in culture, expecting the local gentry to govern, command, arbitrate, and represent society. Its strengths are administration, prestige, county courts, export agriculture, and elite public service; its weakness is the power it grants to an aristocratic order."
+
+ SIA_lowcountry_staple_oligarchy: "Lowcountry Staple Oligarchy"
+ SIA_lowcountry_staple_oligarchy_desc: "The Lowcountry is ruled by a narrow but immensely wealthy planter-merchant elite whose fortunes rest on staple exports, coastal ports, Atlantic credit, and command of the tidewater landscape. Rice, indigo, naval stores, and plantation production feed a powerful export economy. This order can make the republic rich, but it does so by concentrating wealth and authority in the hands of an oligarchy."
+
+ SIA_backcountry_freeholder_democracy: "Backcountry Freeholder Democracy"
+ SIA_backcountry_freeholder_democracy_desc: "Beyond the tidewater and port towns lies a rougher republic of armed freeholders, upland farmers, hunters, local courts, militia musters, and jealous defenders of popular liberty. Suspicious of distant capitals, coastal merchants, and gentlemanly pretensions, the backcountry prizes land, arms, independence, and local self-rule. It is a hard society to govern, but a hard society to conquer."
+
+ SIA_western_land_ordinance_republic: "Western Land Ordinance Republic"
+ SIA_western_land_ordinance_republic_desc: "The western republic is built by survey line, land office, township, county court, public school grant, and territorial ordinance. It treats land not as feudal inheritance or speculative chaos, but as the raw material of new republican states. Surveyed townships, public lands, new counties, and territorial governments allow the republic to expand in an orderly, anti-feudal, and institution-building fashion."
+
+ SIA_common_school_laws: "Common School Laws"
+ SIA_common_school_laws_desc: "The republic commits towns and counties to the maintenance of local schools, basic literacy, civic instruction, and public supervision of education. This does not create universities, but it does create the habits of reading, accounting, petitioning, voting, and office-holding upon which a durable republic depends."
+
+ SIA_mechanic_arts_societies: "Mechanic Arts Societies"
+ SIA_mechanic_arts_societies_desc: "Associations of artisans, millwrights, surveyors, printers, founders, carpenters, and practical inventors receive public favor. Their workshops and societies spread useful knowledge, improve tools, encourage local manufacturing, and weaken the hold of idle rent-seekers over the economy."
+
+ SIA_county_court_network: "County Court Network"
+ SIA_county_court_network_desc: "Courts, clerks, sheriffs, registers, justices, and survey records bind scattered settlements into a workable legal order. The county becomes the basic unit of republican administration, capable of recording land, hearing disputes, collecting obligations, and representing public authority beyond the capital."
+
+ SIA_public_credit_offices: "Public Credit Offices"
+ SIA_public_credit_offices_desc: "Loan offices, land banks, public notes, mortgages, and tax-backed credit allow a young republic to mobilize capital before private wealth is abundant. Such institutions empower merchants and creditors, but they also make roads, mills, ports, and public buildings possible."
+
+ SIA_turnpike_and_canal_commissioners: "Turnpike and Canal Commissioners"
+ SIA_turnpike_and_canal_commissioners_desc: "The republic charters commissioners and companies to improve roads, bridges, canals, ferries, and inland routes. Better communications bind markets together, reduce isolation, and turn promising settlements into functioning towns."
+
+ SIA_inspection_and_staple_acts: "Inspection and Staple Acts"
+ SIA_inspection_and_staple_acts_desc: "Flour, tobacco, timber, naval stores, salted fish, hides, and other exports are inspected, graded, packed, and certified before sale. Standardization gives merchants confidence, raises the reputation of American goods, and ties local producers more tightly to Atlantic markets."
+
+ SIA_county_militia_system: "County Militia System"
+ SIA_county_militia_system_desc: "Militia rolls, county magazines, elected officers, drill days, and alarm riders make defense a duty of free society rather than a privilege of the aristocracy. The system is decentralized and often disorderly, but it gives the republic a broad base of armed citizens."
+
+ SIA_federal_land_survey: "Federal Land Survey"
+ SIA_federal_land_survey_desc: "Public land is measured, recorded, sold, settled, and organized through survey offices and land records. The surveyor's chain and the register's book become instruments of republican expansion, replacing feudal claims and speculative confusion with townships, counties, and clear titles."
+
+ SIA_packet_post_office: "Packet Post Office"
+ SIA_packet_post_office_desc: "Post riders, packet boats, coastal packets, dispatch roads, and regular mail contracts knit the republic together. News, orders, prices, letters, newspapers, and public notices move faster, giving distant towns a shared political and commercial life."
+
+ SIA_naval_stores_bounties: "Naval Stores Bounties"
+ SIA_naval_stores_bounties_desc: "Tar, pitch, turpentine, timber, hemp, rope, masts, spars, and related naval supplies receive public encouragement. Such bounties strengthen maritime commerce, support shipbuilding, and turn forested frontiers into strategic assets."
+
+ SIA_republican_print_culture: "Republican Print Culture"
+ SIA_republican_print_culture_desc: "Newspapers, pamphlets, broadsides, almanacs, sermons, petitions, and printed laws become central to public life. A republic that argues in print can spread ideas quickly, sustain civic identity, and challenge inherited authority."
+
+ SIA_township_poor_relief: "Township Poor Relief"
+ SIA_township_poor_relief_desc: "Local communities assume responsibility for poor relief, widows, orphans, the infirm, and the temporarily destitute. The system is moralistic and local, but it reinforces the idea that republican society is built from responsible towns rather than distant charity or noble patronage."
+
+ sia_common_school: "Common School"
+ sia_common_school_desc: "A locally supported school for basic literacy, arithmetic, religious or civic instruction, and the habits of republican public life. Common schools are modest institutions, but their spread creates a more literate and mobile population."
+ sia_common_school_maintenance: "Common School Maintenance"
+
+ sia_mechanic_arts_hall: "Mechanic Arts Hall"
+ sia_mechanic_arts_hall_desc: "A public hall, workshop, and meeting place for artisans, millwrights, surveyors, builders, printers, smiths, and practical inventors. It spreads useful knowledge and gives the town a stronger base of skilled labor."
+ sia_mechanic_arts_hall_maintenance: "Mechanic Arts Maintenance"
+
+ sia_water_power_mill: "Water-Power Mill"
+ sia_water_power_mill_desc: "A locally improved mill site using water power to saw, grind, full, hammer, or otherwise process goods. It is not yet a factory, but it is an important step toward mechanized local production."
+ sia_water_power_mill_maintenance: "Mill Maintenance"
+
+ sia_county_courthouse: "County Courthouse"
+ sia_county_courthouse_desc: "The courthouse anchors local government, legal records, sheriffs, justices, and public authority. It makes scattered settlements easier to govern and gives the county a visible center."
+ sia_county_courthouse_maintenance: "Court Records"
+
+ sia_land_registry_office: "Land Registry Office"
+ sia_land_registry_office_desc: "A registry for deeds, surveys, inheritance, transfers, mortgages, and disputed claims. Clear title makes settlement safer, land markets deeper, and local administration more reliable."
+ sia_land_registry_office_maintenance: "Registry Records"
+
+ sia_land_bank: "Land Bank"
+ sia_land_bank_desc: "A local credit institution backed by land, mortgages, and public confidence. It can turn land claims and property into capital for farms, mills, roads, and commerce."
+ sia_land_bank_maintenance: "Land Bank Administration"
+
+ sia_public_credit_office: "Public Credit Office"
+ sia_public_credit_office_desc: "A public office for notes, loans, tax-backed credit, and development finance. It gives merchants and local governments a way to mobilize capital before private wealth is abundant."
+ sia_public_credit_office_maintenance: "Credit Office Administration"
+
+ sia_turnpike_company: "Turnpike Company"
+ sia_turnpike_company_desc: "A chartered road company responsible for toll roads, bridges, causeways, and improved overland routes. Its roads bind towns to markets, though tolls can make settlement less attractive to the poorest migrants."
+ sia_turnpike_company_maintenance: "Turnpike Maintenance"
+
+ sia_improved_canal: "Improved Canal"
+ sia_improved_canal_desc: "An improved inland navigation route with canal cuts, locks, towpaths, or river works. It greatly improves market access and turns inland settlements into commercial corridors."
+ sia_improved_canal_maintenance: "Canal Maintenance"
+
+ sia_export_inspection_house: "Export Inspection House"
+ sia_export_inspection_house_desc: "An inspection office that grades, weighs, stamps, and certifies exported goods. Standardized quality improves the reputation of local produce and manufactured goods in wider markets."
+ sia_export_inspection_house_maintenance: "Inspection Administration"
+
+ sia_staple_warehouse: "Staple Warehouse"
+ sia_staple_warehouse_desc: "A regulated warehouse for storing, grading, packing, and forwarding staple goods. It strengthens the town's role as a collection point for the surrounding countryside."
+ sia_staple_warehouse_maintenance: "Warehouse Maintenance"
+
+ sia_county_magazine: "County Magazine"
+ sia_county_magazine_desc: "A county storehouse for arms, powder, tools, and militia supplies. It improves local defense and supports the citizen-soldier ideal of a republican militia."
+ sia_county_magazine_maintenance: "Magazine Maintenance"
+
+ sia_militia_drill_field: "Militia Drill Field"
+ sia_militia_drill_field_desc: "A muster ground for drill days, militia rolls, inspections, and local defense training. It strengthens the armed freeholder tradition."
+ sia_militia_drill_field_maintenance: "Militia Field Maintenance"
+
+ sia_surveyor_general_office: "Surveyor General's Office"
+ sia_surveyor_general_office_desc: "A public office for surveys, maps, boundaries, township lines, road plans, and land grants. It turns settlement from a scramble of claims into a legible republican landscape."
+ sia_surveyor_general_office_maintenance: "Survey Office Records"
+
+ sia_land_office: "Land Office"
+ sia_land_office_desc: "A land office that records public sales, settlement claims, deeds, and town lots. It encourages orderly settlement and helps new communities develop into stable towns."
+ sia_land_office_maintenance: "Land Office Records"
+
+ sia_post_office: "Post Office"
+ sia_post_office_desc: "A post office handling letters, newspapers, public notices, dispatches, and commercial information. It ties distant settlements into one political and commercial public sphere."
+ sia_post_office_maintenance: "Postal Maintenance"
+
+ sia_packet_station: "Packet Station"
+ sia_packet_station_desc: "A port facility for packet boats, regular coastal traffic, mail, passengers, news, and high-value cargo. It improves the speed at which people and information move through the coast."
+ sia_packet_station_maintenance: "Packet Station Maintenance"
+
+ sia_naval_stores_yard: "Naval Stores Yard"
+ sia_naval_stores_yard_desc: "A yard for collecting, preparing, and forwarding tar, pitch, turpentine, timber, masts, spars, and other naval supplies. It turns forested settlements into maritime assets."
+ sia_naval_stores_yard_maintenance: "Naval Stores Maintenance"
+
+ sia_ropewalk: "Ropewalk"
+ sia_ropewalk_desc: "A long workshop for twisting rope and cordage for ships, docks, mills, and industry. Ropewalks are simple but vital parts of maritime and industrial supply."
+ sia_ropewalk_maintenance: "Ropewalk Maintenance"
+
+ sia_printing_house: "Printing House"
+ sia_printing_house_desc: "A printing house producing books, pamphlets, broadsides, sermons, notices, laws, and commercial forms. Print spreads literacy, institutions, and public argument."
+ sia_printing_house_maintenance: "Printing House Maintenance"
+
+ sia_newspaper_office: "Newspaper Office"
+ sia_newspaper_office_desc: "A newspaper office that gathers, prints, and circulates political, commercial, and local news. A town with a newspaper is tied into a wider republican public."
+ sia_newspaper_office_maintenance: "Newspaper Office Maintenance"
+
+ sia_town_poorhouse: "Town Poorhouse"
+ sia_town_poorhouse_desc: "A local institution for poor relief, shelter, food, and supervision of the destitute. It is paternalistic, but it gives the town a stronger civic safety net."
+ sia_town_poorhouse_maintenance: "Poorhouse Maintenance"
+
+ sia_workhouse: "Workhouse"
+ sia_workhouse_desc: "A stricter poor-relief institution where aid, discipline, and labor are combined. It improves order and modest production, but it makes the town less attractive to migrants."
+ sia_workhouse_maintenance: "Workhouse Maintenance"
+
+ SIA_town_school_lot: "Town School Lot"
+ SIA_town_school_lot_desc: "The town reserves land and revenue for a local school. This is not a university privilege, but a civic investment in basic literacy and social mobility."
+
+ SIA_print_house_license: "Print House License"
+ SIA_print_house_license_desc: "The town licenses a printer and protects the circulation of useful books, pamphlets, laws, almanacs, broadsides, and notices."
+
+ SIA_mechanic_arts_charter: "Mechanic Arts Charter"
+ SIA_mechanic_arts_charter_desc: "The town grants privileges to skilled artisans, practical inventors, millwrights, builders, and mechanics, encouraging technical knowledge and useful production."
+
+ SIA_mill_town_charter: "Mill Town Charter"
+ SIA_mill_town_charter_desc: "The town is organized around water power, workshops, mills, and local processing. Its economy becomes more productive, but less purely attractive to ordinary migrants."
+
+ SIA_county_seat: "County Seat"
+ SIA_county_seat_desc: "The town is recognized as a county seat, concentrating courts, offices, records, public notices, and administrative business."
+
+ SIA_registry_town: "Registry Town"
+ SIA_registry_town_desc: "The town specializes in recording deeds, claims, lots, surveys, and transfers, making it a center of orderly settlement and land markets."
+
+ SIA_provincial_loan_office: "Provincial Loan Office"
+ SIA_provincial_loan_office_desc: "The town hosts a public loan office, tying local development to credit, mortgages, merchants, and tax-backed finance."
+
+ SIA_turnpike_trust: "Turnpike Trust"
+ SIA_turnpike_trust_desc: "The town maintains or profits from toll roads, bridges, and improved overland routes, improving throughput at the cost of some migrant appeal."
+
+ SIA_canal_basin: "Canal Basin"
+ SIA_canal_basin_desc: "The town hosts a canal basin, lock, or inland navigation hub, giving it strong market access and a role as a commercial collection point."
+
+ SIA_post_road_station: "Post Road Station"
+ SIA_post_road_station_desc: "The town lies on a recognized post road, improving the movement of mail, news, officials, migrants, and commercial information."
+
+ SIA_inspection_warehouse: "Inspection Warehouse"
+ SIA_inspection_warehouse_desc: "The town inspects, grades, stores, and forwards staple goods, improving the reliability and marketability of local exports."
+
+ SIA_county_magazine_right: "County Magazine"
+ SIA_county_magazine_right_desc: "The town is responsible for militia stores, arms, powder, and musters, making it an important local defense center."
+
+ SIA_packet_landing: "Packet Landing"
+ SIA_packet_landing_desc: "The town receives regular packet traffic, carrying mail, passengers, news, officials, and high-value cargo along coastal or river routes."
+
+ SIA_poor_relief_parish: "Poor Relief Parish"
+ SIA_poor_relief_parish_desc: "The town assumes formal responsibility for poor relief, food aid, widows, orphans, and the infirm, strengthening local order and civic obligation."
+
+ SIA_internal_improvement_hub: "Internal Improvement Hub"
+ SIA_internal_improvement_hub_desc: "The town is privileged as a center of roads, bridges, canals, ferries, post roads, and inland routes. It becomes better connected to markets and migrants, though tolls, works, and traffic make it less purely attractive as a place of settlement."
+
+ SIA_naval_stores_depot: "Naval Stores Depot"
+ SIA_naval_stores_depot_desc: "The town gathers, grades, stores, and forwards tar, pitch, turpentine, timber, masts, spars, rope, and other maritime supplies. Forest and frontier production are tied more closely to shipbuilding and coastal trade."
+
+ SIA_common_school_laws_unlocks_tt: "Unlocks Building: #high Common School#!\nUnlocks Urban Right: #high Town School Lot#!"
+ SIA_mechanic_arts_societies_unlocks_tt: "Unlocks Building: #high Water-Power Mill#!\nUnlocks Urban Right: #high Mill Town Charter#!"
+ SIA_county_court_network_unlocks_tt: "Unlocks Building: #high County Courthouse#!\nUnlocks Urban Right: #high County Seat#!"
+ SIA_public_credit_offices_unlocks_tt: "Unlocks Building: #high Public Credit Office#!\nUnlocks Urban Right: #high Provincial Loan Office#!"
+ SIA_turnpike_and_canal_commissioners_unlocks_tt: "Unlocks Building: #high Improved Canal#!\nUnlocks Urban Right: #high Internal Improvement Hub#!"
+ SIA_inspection_and_staple_acts_unlocks_tt: "Unlocks Building: #high Export Inspection House#!\nUnlocks Urban Right: #high Inspection Warehouse#!"
+ SIA_county_militia_system_unlocks_tt: "Unlocks Building: #high County Magazine#!\nUnlocks Urban Right: #high County Magazine#!"
+ SIA_federal_land_survey_unlocks_tt: "Unlocks Building: #high Land Office#!\nUnlocks Urban Right: #high Registry Town#!"
+ SIA_packet_post_office_unlocks_tt: "Unlocks Building: #high Post Office#!\nUnlocks Urban Right: #high Post Road Station#!"
+ SIA_naval_stores_bounties_unlocks_tt: "Unlocks Building: #high Naval Stores Yard#!\nUnlocks Urban Right: #high Naval Stores Depot#!"
+ SIA_republican_print_culture_unlocks_tt: "Unlocks Building: #high Printing House#!\nUnlocks Urban Right: #high Print House License#!"
+ SIA_township_poor_relief_unlocks_tt: "Unlocks Building: #high Town Poorhouse#!\nUnlocks Urban Right: #high Poor Relief Parish#!"
+
+ fiber_crops_farm_hand_tended_maintenance: "Hand-Tended Fiber Crops"
+ fiber_crops_farm_hand_tended_maintenance_desc: "Fiber crops are cultivated, harvested, retted, and prepared with minimal animal support. This avoids the need for livestock, but limits the scale and efficiency of production."
+
+ sia_three_sisters_fields: "Three Sisters Fields"
+ sia_three_sisters_fields_desc: "Mixed fields of maize and legumes adapted to the soils and growing seasons of North America. These plots produce reliable staple crops without requiring the same field systems as Old World grain agriculture."
+
+ sia_maize_polyculture_maintenance: "Maize Polyculture"
+ sia_maize_polyculture_maintenance_desc: "Cultivates maize in mixed fields supported by hand tools, local knowledge, and companion planting."
+
+ sia_legume_polyculture_maintenance: "Legume Polyculture"
+ sia_legume_polyculture_maintenance_desc: "Cultivates beans and other legumes in mixed fields, favoring soil renewal and steady subsistence yields over maximum grain output."
+
+ sia_coastal_fisheries: "Coastal Fisheries"
+ sia_coastal_fisheries_desc: "Small boats, nets, curing sheds, landing places, and local fishing crews exploit nearby coastal waters. These fisheries require naval supplies to maintain boats and gear, but can provide a steady catch."
+
+ sia_coastal_fishing_maintenance: "Coastal Fishing"
+ sia_coastal_fishing_maintenance_desc: "Maintains boats, rigging, nets, hooks, tools, and shore crews for regular coastal fishing."
+
+
+
+ sia_improvised_island_farmsteads_maintenance: "Improvised Farmstead Maintenance"
+ sia_improvised_woodlots_maintenance: "Improvised Woodlot Maintenance"
+ sia_improvised_clay_and_bog_iron_diggings_maintenance: "Improvised Diggings Maintenance"
+ sia_improvised_shore_camps_maintenance: "Improvised Shore Camp Maintenance"
+ sia_scattered_workshops_maintenance: "Scattered Workshop Maintenance"
+
+
+
+ SIA_shipwrecked_survivors_government: "Shipwrecked Survivors' Government"
+ SIA_shipwrecked_survivors_government_desc: "This government is not yet a settled constitution, but an emergency order born from wreckage, hunger, and isolation. Authority rests with the officers, clerks, household heads, militia captains, and practical men and women who kept the survivors alive. It can ration stores, assign labor, guard the settlement, and settle urgent disputes, but it cannot serve forever as the foundation of a permanent polity."
+
+ SIA_manhattan_governor_council: "Manhattan Governor and Council"
+ SIA_manhattan_governor_council_desc: "The emergency council has been remade into a formal governor's council, with magistrates, clerks, officers, and sworn local officials acting under a common seal. Manhattan will be governed by recognized authority, clear records, and appointed offices, allowing the settlement to impose order beyond the first town."
+
+ SIA_manhattan_civic_compact: "Manhattan Civic Compact"
+ SIA_manhattan_civic_compact_desc: "The charter binds householders, masters, militia districts, and magistrates into a public compact. Authority is slower to command and more dependent on local consent, but the people of Manhattan can see themselves in its government, making the settlement harder to divide or uproot."
+
+ SIA_manhattan_merchant_magistracy: "Manhattan Merchant Magistracy"
+ SIA_manhattan_merchant_magistracy_desc: "The charter gives Manhattan's market a seal, its wharf a court, and its merchants a public duty. Contracts, tolls, weights, stores, cargoes, and disputes now flow through magistrates who understand that survival depends on orderly exchange as much as command."
+
+  sia_makeshift_manhattan_district_office: "Makeshift Manhattan District Office"
+ sia_makeshift_manhattan_district_office_desc: "A rough office of boards, salvaged furniture, and hurried records where Manhattan's surviving households, stores, claims, and public duties are first brought under written order."
+
+ sia_surveyed_manhattan_district_office: "Surveyed Manhattan District Office"
+ sia_surveyed_manhattan_district_office_desc: "A permanent district office maintaining surveyed lots, commons, claims, militia rolls, stores, and the records needed to govern Manhattan beyond the emergency years."
+
+ sia_improvised_woodlots: "Improvised Woodlots"
+ sia_improvised_woodlots_desc: "Unsystematic cutting grounds where settlers gather fuel, timber, bark, poles, and rough lumber from the island's remaining woods."
+
+ sia_improvised_clay_and_bog_iron_diggings: "Improvised Clay and Bog Iron Diggings"
+ sia_improvised_clay_and_bog_iron_diggings_desc: "Small pits, creek-bank workings, and smoky work sites where clay, bog ore, and rough masonry are gathered before proper yards and works can be organized."
+
+ sia_improvised_shore_camps: "Improvised Shore Camps"
+ sia_improvised_shore_camps_desc: "Fishing camps, drying racks, salt pans, and shore-side huts that turn the surrounding waters into a fragile but vital source of food and supplies."
+
+ sia_improvised_landing_wharf: "Improvised Landing Wharf"
+ sia_improvised_landing_wharf_desc: "A crude landing of piles, planks, rafts, and cleared shore where boats can unload cargo without being dragged over mud and stone."
+
+ sia_emergency_government_house: "Emergency Government House"
+ sia_emergency_government_house_desc: "A temporary public house where officers, clerks, militia captains, household heads, and magistrates meet to ration supplies, issue orders, and settle urgent disputes."
+
+ sia_manhattan_government_house: "Manhattan Government House"
+ sia_manhattan_government_house_desc: "A recognized seat of public authority for Manhattan, housing records, hearings, orders, offices, and the seal of the growing district."
+
+ sia_improvised_island_farmsteads: "Improvised Island Farmsteads"
+ sia_improvised_island_farmsteads_desc: "Scattered gardens, clearings, paddocks, and household plots that keep the settlement alive while proper island fields are laid out."
+
+ sia_scattered_workshops: "Scattered Workshops"
+ sia_scattered_workshops_desc: "A loose web of sheds, hearths, benches, looms, kilns, and repair rooms where Manhattan's craftsmen keep tools, clothing, vessels, leather, drink, and medicines in circulation."
+
+ sia_makeshift_manhattan_district_office_maintenance: "Makeshift District Records"
+ sia_surveyed_manhattan_district_office_maintenance: "Surveyed District Records"
+ sia_improvised_woodcutting_maintenance: "Improvised Woodcutting"
+ sia_improvised_clay_digging_maintenance: "Improvised Clay Digging"
+ sia_improvised_bog_iron_gathering_maintenance: "Improvised Bog Iron Gathering"
+ sia_improvised_masons_maintenance: "Improvised Masonry Work"
+ sia_improvised_fishing_camps_maintenance: "Improvised Fishing Camps"
+ sia_improvised_salt_boiling_maintenance: "Improvised Salt Boiling"
+ sia_improvised_landing_wharf_maintenance: "Improvised Wharf Maintenance"
+ sia_emergency_government_house_maintenance: "Emergency Government Records"
+ sia_manhattan_government_house_maintenance: "Government House Maintenance"
+ sia_improvised_maize_gardens_maintenance: "Improvised Maize Gardens"
+ sia_improvised_legume_gardens_maintenance: "Improvised Legume Gardens"
+ sia_improvised_fiber_plots_maintenance: "Improvised Fiber Plots"
+ sia_scattered_tool_repair_maintenance: "Scattered Tool Repair"
+ sia_scattered_pottery_kilns_maintenance: "Scattered Pottery Kilns"
+ sia_scattered_tanners_maintenance: "Scattered Tanners"
+ sia_scattered_apothecaries_maintenance: "Scattered Apothecaries"
+ sia_scattered_looms_maintenance: "Scattered Looms"
+ sia_scattered_brewers_maintenance: "Scattered Brewers"
+
+ sia_improvised_clay_and_bog_iron_diggings_slot_0: "Clay Diggings"
+ sia_improvised_clay_and_bog_iron_diggings_slot_1: "Bog Iron Gathering"
+ sia_improvised_clay_and_bog_iron_diggings_slot_2: "Masonry Work"
+ sia_improvised_shore_camps_slot_0: "Fishing Camps"
+ sia_improvised_shore_camps_slot_1: "Salt Boiling"
+ sia_improvised_island_farmsteads_slot_0: "Maize Gardens"
+ sia_improvised_island_farmsteads_slot_1: "Legume Gardens"
+ sia_improvised_island_farmsteads_slot_2: "Fiber Plots"
+ sia_scattered_workshops_slot_0: "Tool Repair"
+ sia_scattered_workshops_slot_1: "Pottery Kilns"
+ sia_scattered_workshops_slot_2: "Tanners"
+ sia_scattered_workshops_slot_3: "Apothecaries"
+ sia_scattered_workshops_slot_4: "Looms"
+ sia_scattered_workshops_slot_5: "Brewers"
+
+ sia_hunting_trapping_camp: "Hunting and Trapping Camp"
+ sia_hunting_trapping_camp_desc: "Remote camps, traplines, hunting parties, skinning sheds, and forest paths support the regular taking of game and furbearing animals. Depending on equipment and priorities, these camps can focus on either pelts or meat."
+
+ sia_weapon_trapping_maintenance: "Weapon Trapping"
+ sia_weapon_trapping_maintenance_desc: "Hunters and trappers use bows, spears, blades, traps, and other traditional weapons to take furbearing animals. This method is less productive than firearm-supported trapping, but requires no guns."
+
+ sia_gun_trapping_maintenance: "Gun Trapping"
+ sia_gun_trapping_maintenance_desc: "Firearms support longer hunting ranges, safer expeditions, and more effective trapping camps, increasing the harvest of valuable pelts."
+
+ sia_weapon_hunting_maintenance: "Weapon Hunting"
+ sia_weapon_hunting_maintenance_desc: "Hunting parties use traditional weapons and simple tools to supply wild game for local consumption and trade."
+
+ sia_gun_hunting_maintenance: "Gun Hunting"
+ sia_gun_hunting_maintenance_desc: "Firearms make hunting parties more effective and allow larger regular harvests of wild game, though the camp becomes dependent on a steady supply of guns and tools."

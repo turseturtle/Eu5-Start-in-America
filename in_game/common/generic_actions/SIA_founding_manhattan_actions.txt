@@ -1,0 +1,502 @@
+﻿SIA_manhattan_survey_district = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_manhattan_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_manhattan_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_manhattan_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            NOT = { has_variable = SIA_manhattan_district_surveyed }
+            NOT = { has_variable = SIA_manhattan_chartered }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            set_variable = SIA_manhattan_district_surveyed
+            trigger_event_non_silently = SIA_founding_manhattan.010
+            set_variable = SIA_manhattan_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}
+
+SIA_manhattan_lay_out_island_farms = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_manhattan_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_manhattan_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_manhattan_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            NOT = { has_variable = SIA_manhattan_island_farms_laid_out }
+            NOT = { has_variable = SIA_manhattan_chartered }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+
+        scope:actor = {
+            has_variable = SIA_manhattan_district_surveyed
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            set_variable = SIA_manhattan_island_farms_laid_out
+            trigger_event_non_silently = SIA_founding_manhattan.020
+            set_variable = SIA_manhattan_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}
+
+SIA_manhattan_manage_woodlots = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_manhattan_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_manhattan_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_manhattan_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            NOT = { has_variable = SIA_manhattan_woodlots_managed }
+            NOT = { has_variable = SIA_manhattan_chartered }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+
+        scope:actor = {
+            has_variable = SIA_manhattan_district_surveyed
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            set_variable = SIA_manhattan_woodlots_managed
+            trigger_event_non_silently = SIA_founding_manhattan.030
+            set_variable = SIA_manhattan_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}
+
+SIA_manhattan_open_clay_and_bog_iron_works = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_manhattan_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_manhattan_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_manhattan_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            NOT = { has_variable = SIA_manhattan_clay_and_bog_iron_opened }
+            NOT = { has_variable = SIA_manhattan_chartered }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+
+        scope:actor = {
+            has_variable = SIA_manhattan_district_surveyed
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            set_variable = SIA_manhattan_clay_and_bog_iron_opened
+            trigger_event_non_silently = SIA_founding_manhattan.040
+            set_variable = SIA_manhattan_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}
+
+SIA_manhattan_develop_shore_economy = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_manhattan_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_manhattan_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_manhattan_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            NOT = { has_variable = SIA_manhattan_shore_economy_developed }
+            NOT = { has_variable = SIA_manhattan_chartered }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+
+        scope:actor = {
+            has_variable = SIA_manhattan_district_surveyed
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            set_variable = SIA_manhattan_shore_economy_developed
+            trigger_event_non_silently = SIA_founding_manhattan.050
+            set_variable = SIA_manhattan_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}
+
+SIA_manhattan_build_permanent_wharf = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_manhattan_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_manhattan_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_manhattan_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            NOT = { has_variable = SIA_manhattan_permanent_wharf_built }
+            NOT = { has_variable = SIA_manhattan_chartered }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+
+        scope:actor = {
+            has_variable = SIA_manhattan_district_surveyed
+            has_variable = SIA_manhattan_shore_economy_developed
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            set_variable = SIA_manhattan_permanent_wharf_built
+            trigger_event_non_silently = SIA_founding_manhattan.060
+            set_variable = SIA_manhattan_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}
+
+SIA_manhattan_organize_workshops = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_manhattan_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_manhattan_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_manhattan_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            NOT = { has_variable = SIA_manhattan_workshops_organized }
+            NOT = { has_variable = SIA_manhattan_chartered }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+
+        scope:actor = {
+            has_variable = SIA_manhattan_district_surveyed
+            has_variable = SIA_manhattan_woodlots_managed
+            has_variable = SIA_manhattan_clay_and_bog_iron_opened
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            set_variable = SIA_manhattan_workshops_organized
+            trigger_event_non_silently = SIA_founding_manhattan.070
+            set_variable = SIA_manhattan_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}
+
+SIA_manhattan_establish_market_and_government = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_manhattan_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_manhattan_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_manhattan_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            NOT = { has_variable = SIA_manhattan_market_and_government_established }
+            NOT = { has_variable = SIA_manhattan_chartered }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+
+        scope:actor = {
+            has_variable = SIA_manhattan_district_surveyed
+            has_variable = SIA_manhattan_island_farms_laid_out
+            has_variable = SIA_manhattan_permanent_wharf_built
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            set_variable = SIA_manhattan_market_and_government_established
+            trigger_event_non_silently = SIA_founding_manhattan.080
+            set_variable = SIA_manhattan_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}
+
+SIA_manhattan_charter_district = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_manhattan_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_manhattan_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_manhattan_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            NOT = { has_variable = SIA_manhattan_chartered }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+
+        scope:actor = {
+            has_variable = SIA_manhattan_district_surveyed
+            has_variable = SIA_manhattan_island_farms_laid_out
+            has_variable = SIA_manhattan_woodlots_managed
+            has_variable = SIA_manhattan_clay_and_bog_iron_opened
+            has_variable = SIA_manhattan_shore_economy_developed
+            has_variable = SIA_manhattan_permanent_wharf_built
+            has_variable = SIA_manhattan_workshops_organized
+            has_variable = SIA_manhattan_market_and_government_established
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            set_variable = SIA_manhattan_chartered
+            trigger_event_non_silently = SIA_founding_manhattan.090
+            set_variable = SIA_manhattan_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}

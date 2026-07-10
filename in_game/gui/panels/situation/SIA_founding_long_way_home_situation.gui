@@ -1,0 +1,119 @@
+﻿template SIA_founding_long_way_home_actions_list {
+    vbox = {
+        layoutpolicy_horizontal = expanding
+        visible = "[Not(IsDataModelEmpty(SituationView.GetActionGroups))]"
+
+        dynamicgridbox = {
+            datamodel = "[SituationView.GetActionGroups]"
+            ignoreinvisible = yes
+
+            item = {
+                widget = {
+                    situation_card_actions = {
+                        set_parent_size_to_minimum = yes
+
+                        blockoverride "card_header_icon" {
+                            visible = no
+                        }
+
+                        blockoverride "card_header_text" {
+                            text = "SIA_founding_long_way_home_rebuild_atlantic_reach"
+                        }
+
+                        tooltipmeta = {
+                            texture = "[SituationView.GetActiveSituation.GetIcon]"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+situation_panel = {
+
+    blockoverride "panel_content" {
+        vbox = {
+            using = layoutpolicy_expanding
+            using = bg_main_inner_notabs_alt
+            using = window_main_tabs_margin_alt
+            visible = "[Not(SituationView.GetActiveSituation.HasEnded)]"
+            spacing = 5
+
+            widget = {
+                layoutpolicy_horizontal = expanding
+                size = { -1 220 }
+
+                block "header_center_modifiers" {}
+
+                background = {
+                    using = color_dark_blue_texture
+                    spriteType = stretched
+                }
+
+                using = bg_age_event_frame
+
+                block "situation_panel_image" {
+                    using = scene_fade_vertical_up
+                }
+            }
+
+            scrollarea = {
+                using = layoutpolicy_expanding
+                scrollbarpolicy_horizontal = always_off
+
+                scrollbar_vertical = {
+                    using = Scrollbar_Vertical
+                }
+
+                scrollwidget = {
+                    vbox = {
+                        layoutpolicy_horizontal = expanding
+                        spacing = 10
+                        margin = { 10 10 }
+
+                        widget = {
+                            layoutpolicy_horizontal = expanding
+                            using = bg_secondary_inner_alt
+
+                            vbox = {
+                                layoutpolicy_horizontal = expanding
+                                margin = { 10 10 }
+                                spacing = 6
+
+                                text_single = {
+                                    layoutpolicy_horizontal = expanding
+                                    text = "SIA_founding_long_way_home_rebuild_atlantic_reach"
+                                    default_format = "#subtle_name"
+                                }
+
+                                text_multi = {
+                                    layoutpolicy_horizontal = expanding
+                                    text = "SIA_founding_long_way_home_situation_desc"
+                                }
+                            }
+                        }
+
+                        vbox = {
+                            layoutpolicy_horizontal = expanding
+                            using = SIA_founding_long_way_home_actions_list
+                        }
+
+                        expand = {}
+                    }
+                }
+            }
+        }
+
+        vbox = {
+            using = layoutpolicy_expanding
+            using = bg_main_inner_notabs_alt
+            using = window_main_tabs_margin_alt
+            visible = "[SituationView.GetActiveSituation.HasEnded]"
+
+            text_single = {
+                text = "SITUATION_LATERAL_VIEW_SITUATION_ENDED"
+            }
+        }
+    }
+}

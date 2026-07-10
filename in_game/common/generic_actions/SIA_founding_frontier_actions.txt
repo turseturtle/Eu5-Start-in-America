@@ -1,0 +1,427 @@
+﻿SIA_frontier_take_stock_of_hinterland = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_frontier_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_frontier_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_frontier_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            NOT = { has_variable = SIA_frontier_hinterland_assessed }
+            NOT = { has_variable = SIA_frontier_outer_counties_chartered }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            set_variable = SIA_frontier_hinterland_assessed
+            trigger_event_non_silently = SIA_founding_frontier.010
+            set_variable = SIA_frontier_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}
+
+SIA_frontier_organize_frontier_production = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_frontier_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_frontier_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_frontier_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            has_variable = SIA_frontier_hinterland_assessed
+            NOT = { has_variable = SIA_frontier_production_organized }
+            NOT = { has_variable = SIA_frontier_outer_counties_chartered }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            set_variable = SIA_frontier_production_organized
+            trigger_event_non_silently = SIA_founding_frontier.100
+            set_variable = SIA_frontier_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}
+
+SIA_frontier_settle_long_island = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_frontier_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_frontier_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_frontier_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            has_variable = SIA_frontier_production_organized
+            NOT = { has_variable = SIA_frontier_long_island_settled }
+            NOT = { has_variable = SIA_frontier_outer_counties_chartered }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            set_variable = SIA_frontier_long_island_settled
+            trigger_event_non_silently = SIA_founding_frontier.200
+            set_variable = SIA_frontier_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}
+
+SIA_frontier_settle_connecticut_shore = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_frontier_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_frontier_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_frontier_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            has_variable = SIA_frontier_production_organized
+            NOT = { has_variable = SIA_frontier_connecticut_settled }
+            NOT = { has_variable = SIA_frontier_outer_counties_chartered }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            set_variable = SIA_frontier_connecticut_settled
+            trigger_event_non_silently = SIA_founding_frontier.300
+            set_variable = SIA_frontier_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}
+
+SIA_frontier_settle_raritan_country = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_frontier_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_frontier_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_frontier_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            has_variable = SIA_frontier_production_organized
+            NOT = { has_variable = SIA_frontier_raritan_settled }
+            NOT = { has_variable = SIA_frontier_outer_counties_chartered }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            set_variable = SIA_frontier_raritan_settled
+            trigger_event_non_silently = SIA_founding_frontier.400
+            set_variable = SIA_frontier_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}
+
+SIA_frontier_settle_up_hudson = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_frontier_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_frontier_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_frontier_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            has_variable = SIA_frontier_production_organized
+            NOT = { has_variable = SIA_frontier_hudson_settled }
+            NOT = { has_variable = SIA_frontier_outer_counties_chartered }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            set_variable = SIA_frontier_hudson_settled
+            trigger_event_non_silently = SIA_founding_frontier.500
+            set_variable = SIA_frontier_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}
+
+SIA_frontier_link_outer_settlements = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_frontier_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_frontier_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_frontier_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            NOT = { has_variable = SIA_frontier_outer_settlements_linked }
+            NOT = { has_variable = SIA_frontier_outer_counties_chartered }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+
+            OR = {
+                AND = {
+                    has_variable = SIA_frontier_long_island_settled
+                    has_variable = SIA_frontier_connecticut_settled
+                    has_variable = SIA_frontier_raritan_settled
+                    has_variable = SIA_frontier_hudson_settled
+                }
+                
+            }
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            set_variable = SIA_frontier_outer_settlements_linked
+            trigger_event_non_silently = SIA_founding_frontier.700
+            set_variable = SIA_frontier_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}
+
+SIA_frontier_charter_outer_counties = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_frontier_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_frontier_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_frontier_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            has_variable = SIA_frontier_outer_settlements_linked
+            has_variable = SIA_frontier_long_island_settled
+            has_variable = SIA_frontier_connecticut_settled
+            has_variable = SIA_frontier_raritan_settled
+            has_variable = SIA_frontier_hudson_settled
+            NOT = { has_variable = SIA_frontier_outer_counties_chartered }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            set_variable = SIA_frontier_outer_counties_chartered
+            trigger_event_non_silently = SIA_founding_frontier.800
+            set_variable = SIA_frontier_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}
+

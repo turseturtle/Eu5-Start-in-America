@@ -1,0 +1,495 @@
+﻿SIA_manhattan_provisioning_register = {
+    game_data = {
+        category = location
+    }
+
+    local_wild_game_output_modifier = 0.03
+    local_monthly_food_modifier = 0.01
+}
+
+SIA_manhattan_trapline_register = {
+    game_data = {
+        category = location
+    }
+
+    local_fur_output_modifier = 0.03
+    local_trade_center_power = 0.01
+}
+
+SIA_manhattan_timber_register = {
+    game_data = {
+        category = location
+    }
+
+    local_lumber_output_modifier = 0.03
+    local_tar_output_modifier = 0.02
+    local_construction_speed = 0.01
+}
+
+SIA_manhattan_watch_register = {
+    game_data = {
+        category = location
+    }
+
+    local_hostile_attrition = 0.01
+    local_garrison_growth = 0.02
+    local_monthly_control = 0.01
+}
+
+SIA_manhattan_general_hinterland_register = {
+    game_data = {
+        category = location
+    }
+
+    local_market_access = 0.01
+    local_monthly_prosperity = 0.01
+    local_monthly_control = 0.005
+    local_raw_material_output = 0.005
+}
+
+SIA_manhattan_frontier_provisioning_network = {
+    game_data = {
+        category = location
+    }
+
+    local_food_capacity_modifier = 0.02
+    local_monthly_food_modifier = 0.01
+}
+
+SIA_manhattan_frontier_timber_network = {
+    game_data = {
+        category = location
+    }
+
+    local_lumber_output_modifier = 0.02
+    local_construction_speed = 0.01
+}
+
+SIA_manhattan_frontier_hunting_trapping_network = {
+    game_data = {
+        category = location
+    }
+
+    local_fur_output_modifier = 0.02
+    local_hostile_attrition = 0.005
+}
+
+SIA_manhattan_frontier_watch_network = {
+    game_data = {
+        category = location
+    }
+
+    local_garrison_growth = 0.02
+    local_monthly_control = 0.005
+}
+
+SIA_manhattan_frontier_balanced_network = {
+    game_data = {
+        category = location
+    }
+
+    local_market_access = 0.005
+    local_monthly_prosperity = 0.005
+}
+
+SIA_frontier_colonization_blocked = {
+    game_data = {
+        category = country
+    }
+
+    # Still technically allowed, but practically unusable.
+    colonial_range = -9999
+    colonial_range_modifier = -0.95
+
+    # Any colony that somehow starts will barely receive people.
+    colonial_migration_size = -9999
+    colonial_migration_size_modifier = -0.95
+
+    # Making and maintaining colonial projects should be punishing.
+    create_colonial_charter_cost_modifier = 9.00
+    colonial_maintenance_cost = 9.00
+}
+
+SIA_long_island_farm_patents = {
+    game_data = {
+        category = location
+    }
+
+    local_food_capacity_modifier = 0.02
+    local_monthly_food_modifier = 0.01
+}
+
+SIA_long_island_shore_stations = {
+    game_data = {
+        category = location
+    }
+
+    local_monthly_food_modifier = 0.005
+    local_market_access = 0.01
+}
+
+SIA_long_island_common_lands = {
+    game_data = {
+        category = location
+    }
+
+    local_raw_material_output = 0.01
+    local_population_capacity_modifier = 0.01
+}
+
+SIA_long_island_market_ferries = {
+    game_data = {
+        category = location
+    }
+
+    local_market_access = 0.015
+    local_monthly_prosperity = 0.005
+}
+
+SIA_long_island_mixed_settlement = {
+    game_data = {
+        category = location
+    }
+
+    local_monthly_prosperity = 0.005
+    local_market_access = 0.005
+}
+
+SIA_quinnipiac_shore_towns = {
+    game_data = {
+        category = location
+    }
+
+    local_monthly_food_modifier = 0.005
+    local_market_access = 0.01
+}
+
+SIA_quinnipiac_sound_ferries = {
+    game_data = {
+        category = location
+    }
+
+    local_market_access = 0.015
+    local_monthly_prosperity = 0.005
+}
+
+SIA_quinnipiac_farm_commons = {
+    game_data = {
+        category = location
+    }
+
+    local_food_capacity_modifier = 0.015
+    local_monthly_food_modifier = 0.005
+}
+
+SIA_quinnipiac_inland_paths = {
+    game_data = {
+        category = location
+    }
+
+    local_raw_material_output = 0.01
+    local_supply_limit_modifier = 0.01
+}
+
+SIA_quinnipiac_mixed_compact = {
+    game_data = {
+        category = location
+    }
+
+    local_monthly_prosperity = 0.005
+    local_market_access = 0.005
+}
+
+SIA_raritan_river_farms = {
+    game_data = {
+        category = location
+    }
+
+    local_monthly_food_modifier = 0.01
+    local_population_capacity_modifier = 0.01
+}
+
+SIA_raritan_timber_claims = {
+    game_data = {
+        category = location
+    }
+
+    local_lumber_output_modifier = 0.015
+    local_construction_speed = 0.005
+}
+
+SIA_raritan_market_roads = {
+    game_data = {
+        category = location
+    }
+
+    local_market_access = 0.015
+    local_monthly_prosperity = 0.005
+}
+
+SIA_raritan_resource_charters = {
+    game_data = {
+        category = location
+    }
+
+    local_copper_output_modifier = 0.015
+    local_salt_output_modifier = 0.015
+    local_raw_material_output = 0.005
+}
+
+SIA_raritan_mixed_mainland_compact = {
+    game_data = {
+        category = location
+    }
+
+    local_market_access = 0.005
+    local_monthly_prosperity = 0.005
+    local_supply_limit_modifier = 0.005
+}
+
+
+SIA_hudson_lower_river_landings = {
+    game_data = {
+        category = location
+    }
+
+    local_market_access = 0.005
+    local_supply_limit_modifier = 0.005
+}
+
+SIA_hudson_lower_timber_claims = {
+    game_data = {
+        category = location
+    }
+
+    local_lumber_output_modifier = 0.005
+    local_construction_speed = 0.0025
+}
+
+SIA_hudson_lower_inland_paths = {
+    game_data = {
+        category = location
+    }
+
+    local_raw_material_output = 0.005
+    local_supply_limit_modifier = 0.005
+}
+
+SIA_hudson_lower_watch_posts = {
+    game_data = {
+        category = location
+    }
+
+    local_monthly_control = 0.005
+    local_garrison_growth = 0.005
+}
+
+SIA_hudson_lower_mixed_district = {
+    game_data = {
+        category = location
+    }
+
+    local_market_access = 0.0025
+    local_monthly_prosperity = 0.0025
+    local_monthly_control = 0.0025
+}
+
+SIA_hudson_river_landings = {
+    game_data = {
+        category = location
+    }
+
+    local_market_access = 0.01
+    local_supply_limit_modifier = 0.005
+}
+
+SIA_hudson_timber_corridor = {
+    game_data = {
+        category = location
+    }
+
+    local_lumber_output_modifier = 0.01
+    local_construction_speed = 0.005
+}
+
+SIA_hudson_inland_paths = {
+    game_data = {
+        category = location
+    }
+
+    local_raw_material_output = 0.0075
+    local_supply_limit_modifier = 0.0075
+}
+
+SIA_hudson_watch_posts = {
+    game_data = {
+        category = location
+    }
+
+    local_monthly_control = 0.0075
+    local_garrison_growth = 0.0075
+}
+
+SIA_hudson_mixed_river_chain = {
+    game_data = {
+        category = location
+    }
+
+    local_market_access = 0.005
+    local_monthly_prosperity = 0.005
+    local_monthly_control = 0.0025
+}
+
+SIA_outer_links_manhattan_hub = {
+    game_data = {
+        category = location
+    }
+
+    local_market_access = 0.015
+    local_monthly_prosperity = 0.005
+    local_distance_from_capital_speed_propagation = 0.025
+}
+
+SIA_outer_links_water_routes = {
+    game_data = {
+        category = location
+    }
+
+    local_market_access = 0.01
+    local_supply_limit_modifier = 0.005
+    local_distance_from_capital_speed_propagation = 0.015
+}
+
+SIA_outer_links_road_network = {
+    game_data = {
+        category = location
+    }
+
+    local_market_access = 0.01
+    local_monthly_prosperity = 0.005
+    local_distance_from_capital_speed_propagation = 0.02
+}
+
+SIA_outer_links_market_circuit = {
+    game_data = {
+        category = location
+    }
+
+    local_market_access = 0.005
+    local_monthly_prosperity = 0.01
+    local_distance_from_capital_speed_propagation = 0.015
+}
+
+SIA_outer_links_patrol_routes = {
+    game_data = {
+        category = location
+    }
+
+    local_monthly_control = 0.01
+    local_garrison_growth = 0.01
+    local_distance_from_capital_speed_propagation = 0.01
+}
+
+SIA_outer_links_mixed_network = {
+    game_data = {
+        category = location
+    }
+
+    local_market_access = 0.005
+    local_monthly_prosperity = 0.005
+    local_monthly_control = 0.005
+    local_distance_from_capital_speed_propagation = 0.0125
+}
+
+SIA_outer_counties_manhattan_county_seat = {
+    game_data = {
+        category = location
+    }
+
+    local_monthly_prosperity = 0.005
+    local_monthly_control = 0.0025
+    local_distance_from_capital_speed_propagation = 0.01
+}
+
+SIA_outer_counties_township_courts = {
+    game_data = {
+        category = location
+    }
+
+    local_monthly_prosperity = 0.005
+    local_monthly_control = 0.005
+    local_distance_from_capital_speed_propagation = 0.01
+}
+
+SIA_outer_counties_sheriff_courts = {
+    game_data = {
+        category = location
+    }
+
+    local_monthly_control = 0.0125
+    local_supply_limit_modifier = 0.005
+    local_distance_from_capital_speed_propagation = 0.01
+}
+
+SIA_outer_counties_land_offices = {
+    game_data = {
+        category = location
+    }
+
+    local_monthly_prosperity = 0.005
+    local_population_capacity_modifier = 0.005
+    local_raw_material_output = 0.005
+    local_distance_from_capital_speed_propagation = 0.0125
+}
+
+SIA_outer_counties_road_commissioners = {
+    game_data = {
+        category = location
+    }
+
+    local_market_access = 0.01
+    local_monthly_prosperity = 0.0025
+    local_distance_from_capital_speed_propagation = 0.02
+}
+
+SIA_outer_counties_mixed_charter = {
+    game_data = {
+        category = location
+    }
+
+    local_market_access = 0.005
+    local_monthly_control = 0.005
+    local_monthly_prosperity = 0.005
+    local_distance_from_capital_speed_propagation = 0.0125
+}
+
+# Combined final situation modifiers for performance/readability
+SIA_frontier_foundation_manhattan_hub = {
+    game_data = {
+        category = location
+    }
+
+    local_construction_speed = 0.005
+    local_distance_from_capital_speed_propagation = 0.05
+    local_food_capacity_modifier = 0.02
+    local_lumber_output_modifier = 0.01
+    local_market_access = 0.02
+    local_monthly_control = 0.01
+    local_monthly_prosperity = 0.015
+    local_raw_material_output = 0.01
+    local_supply_limit_modifier = 0.01
+}
+
+SIA_frontier_foundation_integrated_settlement = {
+    game_data = {
+        category = location
+    }
+
+    local_distance_from_capital_speed_propagation = 0.02
+    local_market_access = 0.015
+    local_monthly_control = 0.005
+    local_monthly_prosperity = 0.01
+    local_population_capacity_modifier = 0.005
+    local_raw_material_output = 0.005
+    local_supply_limit_modifier = 0.005
+}

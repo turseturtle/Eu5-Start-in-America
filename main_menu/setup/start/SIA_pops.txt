@@ -1,0 +1,35 @@
+locations = {
+    manhattan = {
+	    define_pop = {
+            culture = scottish
+            religion = catholic
+            type = peasants
+            size = 35
+        }
+
+        define_pop = {  type = tribesmen    size = 3.675    culture = munsee_culture    religion = midewiwin_religion }
+
+
+        feudalism = yes
+        legalism = yes
+
+        rank = town
+
+    }
+
+
+
+
+}
+
+building_manager = {
+    sia_makeshift_manhattan_district_office = { tag = SWS level = 1 location = manhattan }
+    sia_improvised_island_farmsteads = { tag = SWS level = 1 location = manhattan }
+    sia_improvised_woodlots = { tag = SWS level = 1 location = manhattan }
+    sia_improvised_clay_and_bog_iron_diggings = { tag = SWS level = 1 location = manhattan }
+    sia_improvised_shore_camps = { tag = SWS level = 1 location = manhattan }
+    sia_improvised_landing_wharf = { tag = SWS level = 1 location = manhattan }
+    sia_scattered_workshops = { tag = SWS level = 1 location = manhattan }
+    sia_emergency_government_house = { tag = SWS level = 1 location = manhattan }
+
+}

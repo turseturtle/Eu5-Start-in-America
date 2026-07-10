@@ -1,0 +1,23 @@
+﻿
+
+SWS_great_pestilence = {
+	default = SWS_great_pestilence_yes
+	SWS_great_pestilence_no = {
+		flag = flavour_rule
+	}
+	SWS_great_pestilence_yes = {
+		flag = flavour_rule
+	}
+
+}
+
+#SIA_buildings_all = {
+#	default = SIA_buildings_all_yes
+#	SIA_buildings_all_no = { #no everyone can have them
+#		flag = flavour_rule
+#	}
+#	SIA_buildings_all_yes = { #yes only all in north america
+#		flag = flavour_rule
+#	}
+#
+#}

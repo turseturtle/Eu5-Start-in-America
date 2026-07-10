@@ -1,0 +1,16 @@
+﻿on_game_start = {
+    on_actions = {
+        SIA_on_game_start
+    }
+}
+
+SIA_on_game_start = {
+    effect = {
+
+
+            sia_apply_regional_rgo_modifiers = yes
+            SIA_SWS_effect = yes
+            sia_apply_manhattan_modifiers = yes
+
+}
+

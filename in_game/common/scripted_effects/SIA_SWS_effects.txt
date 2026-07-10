@@ -1,0 +1,53 @@
+﻿SIA_SWS_effect = {
+
+	c:SWS = {
+		add_country_modifier = {
+			modifier = SIA_shipwrecked_assimilation_conversion
+			years = -1
+			mode = replace
+			recalculate_immediately = yes
+		}
+		add_country_modifier = {
+		        modifier = SIA_frontier_colonization_blocked
+		        years = -1
+		        mode = replace
+		        recalculate_immediately = yes
+		    }
+	}
+
+	location:manhattan = {
+		every_pop = {
+			limit = {
+					NOT = {
+						owner = c:SWS
+					}
+				}
+			destroy_pop = this
+		}
+
+		change_development = 20
+
+		add_location_modifier = {
+			modifier = SIA_great_pestilence_resistant_settlement
+			years = -1
+			mode = replace
+			recalculate_immediately = yes
+		}
+
+	}
+
+
+	if = {
+		limit = {
+			has_game_rule = SWS_great_pestilence_yes
+		}
+
+		location:manhattan = {
+			spawn_disease = {
+				disease = disease:great_pestilence
+				value = 1
+			}
+		}
+	}
+
+}

@@ -1,0 +1,2783 @@
+﻿namespace = SIA_founding_manhattan
+
+scripted_effect SIA_manhattan_clear_foundation_stage_modifiers = {
+    hidden_effect = {
+        location:manhattan = {
+            remove_location_modifier = sia_manhattan_makeshift_district
+            remove_location_modifier = sia_manhattan_surveyed_district
+            remove_location_modifier = sia_manhattan_chartered_district
+            remove_location_modifier = SIA_manhattan_survey_settler_compensation
+            remove_location_modifier = SIA_manhattan_reserved_commons
+            remove_location_modifier = sia_manhattan_ordered_island_farms
+            remove_location_modifier = sia_manhattan_managed_woodlots
+            remove_location_modifier = sia_manhattan_opened_clay_and_bog_iron_works
+            remove_location_modifier = sia_manhattan_developed_shore_economy
+            remove_location_modifier = sia_manhattan_permanent_wharf
+            remove_location_modifier = sia_manhattan_organized_workshops
+            remove_location_modifier = sia_manhattan_established_market_and_government
+            remove_location_modifier = sia_manhattan_chartered_seat_of_authority
+            remove_location_modifier = sia_manhattan_chartered_civic_district
+            remove_location_modifier = sia_manhattan_chartered_port_market
+            remove_location_modifier = sia_manhattan_foundation_authority_seat
+            remove_location_modifier = sia_manhattan_foundation_civic_district
+            remove_location_modifier = sia_manhattan_foundation_port_market
+        }
+    }
+}
+
+scripted_effect SIA_manhattan_apply_foundation_combined_modifier = {
+    SIA_manhattan_clear_foundation_stage_modifiers = yes
+
+    location:manhattan = {
+        if = {
+            limit = {
+                root = { has_variable = SIA_manhattan_charter_authority_seat }
+            }
+            add_location_modifier = { modifier = sia_manhattan_foundation_authority_seat years = -1 mode = replace recalculate_immediately = yes }
+        }
+        else_if = {
+            limit = {
+                root = { has_variable = SIA_manhattan_charter_port_market }
+            }
+            add_location_modifier = { modifier = sia_manhattan_foundation_port_market years = -1 mode = replace recalculate_immediately = yes }
+        }
+        else = {
+            add_location_modifier = { modifier = sia_manhattan_foundation_civic_district years = -1 mode = replace recalculate_immediately = yes }
+        }
+    }
+}
+
+
+# Survey Town, Fields, and Commons
+SIA_founding_manhattan.010 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.010.title
+	desc = SIA_founding_manhattan.010.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.010.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.010.a.tt"
+		}
+		set_variable = SIA_manhattan_survey_old_claims
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.011
+			months = { 1 2 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.010.b
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.010.b.tt"
+		}
+		set_variable = SIA_manhattan_survey_commons
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.011
+			months = { 1 2 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.010.c
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.010.c.tt"
+		}
+		set_variable = SIA_manhattan_survey_public_authority
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.011
+			months = { 1 2 }
+		}
+	}
+}
+
+# Disputes Along the Survey Lines
+SIA_founding_manhattan.011 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.011.title
+	desc = SIA_founding_manhattan.011.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.011.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.011.a.tt"
+		}
+		set_variable = SIA_manhattan_survey_compensated_claimants
+
+		add_gold = -10
+		add_stability = stability_weak_bonus
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.012
+			months = { 2 4 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.011.b
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.011.b.tt"
+		}
+		set_variable = SIA_manhattan_survey_enforced_lines
+
+		location:manhattan = {
+			change_control = control_mild_bonus
+		}
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.012
+			months = { 2 4 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.011.c
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.011.c.tt"
+		}
+		set_variable = SIA_manhattan_survey_council_arbitration
+
+		add_stability = stability_weak_bonus
+		add_government_power = government_power_weak_bonus
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.012
+			months = { 2 4 }
+		}
+	}
+}
+
+# The Manhattan Survey Completed
+SIA_founding_manhattan.012 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.012.title
+	desc = SIA_founding_manhattan.012.desc
+	outcome = positive
+
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.012.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.012.a.tt"
+		}
+		location:manhattan = {
+			if = {
+				limit = {
+					has_building_with_at_least_one_level = sia_makeshift_manhattan_district_office
+				}
+				change_building_level_in_location = {
+					building = building_type:sia_makeshift_manhattan_district_office
+					value = -1
+					owner = root
+				}
+			}
+
+			if = {
+				limit = {
+					NOT = { has_building_with_at_least_one_level = sia_surveyed_manhattan_district_office }
+				}
+				change_building_level_in_location = {
+					building = building_type:sia_surveyed_manhattan_district_office
+					value = 1
+					owner = root
+				}
+			}
+
+			if = {
+				limit = {
+					has_location_modifier = sia_manhattan_makeshift_district
+				}
+				remove_location_modifier = sia_manhattan_makeshift_district
+			}
+
+			add_location_modifier = {
+				modifier = sia_manhattan_surveyed_district
+				years = -1
+				mode = replace
+			}
+		}
+
+		if = {
+			limit = { has_variable = SIA_manhattan_survey_old_claims }
+			add_stability = stability_weak_bonus
+		}
+
+		if = {
+			limit = { has_variable = SIA_manhattan_survey_commons }
+			location:manhattan = {
+				change_development = development_weak_bonus
+			}
+		}
+
+		if = {
+			limit = { has_variable = SIA_manhattan_survey_public_authority }
+			add_government_power = government_power_weak_bonus
+		}
+
+		if = {
+			limit = { has_variable = SIA_manhattan_survey_enforced_lines }
+			location:manhattan = {
+				change_control = control_weak_bonus
+			}
+		}
+
+		if = {
+			limit = { has_variable = SIA_manhattan_survey_council_arbitration }
+			add_government_power = government_power_weak_bonus
+		}
+
+				# Clean up chain variables.
+		remove_variable = SIA_manhattan_survey_old_claims
+		remove_variable = SIA_manhattan_survey_commons
+		remove_variable = SIA_manhattan_survey_public_authority
+		remove_variable = SIA_manhattan_survey_compensated_claimants
+		remove_variable = SIA_manhattan_survey_enforced_lines
+		remove_variable = SIA_manhattan_survey_council_arbitration
+		remove_variable = SIA_manhattan_event_chain_active
+	}
+}
+
+
+
+# The Island Must Feed Itself
+SIA_founding_manhattan.020 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.020.title
+	desc = SIA_founding_manhattan.020.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.020.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.020.a.tt"
+		}
+		set_variable = SIA_manhattan_farms_household_gardens
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.021
+			months = { 1 2 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.020.b
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.020.b.tt"
+		}
+		set_variable = SIA_manhattan_farms_common_fields
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.021
+			months = { 1 2 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.020.c
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.020.c.tt"
+		}
+		set_variable = SIA_manhattan_farms_meadow_rights
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.021
+			months = { 1 2 }
+		}
+	}
+}
+
+# Fences, Commons, and Hungry Mouths
+SIA_founding_manhattan.021 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.021.title
+	desc = SIA_founding_manhattan.021.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.021.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.021.a.tt"
+		}
+		set_variable = SIA_manhattan_farms_food_security
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.022
+			months = { 4 8 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.021.b
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.021.b.tt"
+		}
+		set_variable = SIA_manhattan_farms_balanced_planting
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.022
+			months = { 4 8 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.021.c
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.021.c.tt"
+		}
+		set_variable = SIA_manhattan_farms_strict_field_rules
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.022
+			months = { 4 8 }
+		}
+	}
+}
+
+# Island Farms Laid Out
+SIA_founding_manhattan.022 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.022.title
+	desc = SIA_founding_manhattan.022.desc
+	outcome = positive
+
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.022.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.022.a.tt"
+		}
+		location:manhattan = {
+			# Replace the improvised farmstead wrapper.
+			if = {
+				limit = {
+					has_building_with_at_least_one_level = sia_improvised_island_farmsteads
+				}
+				change_building_level_in_location = {
+					building = building_type:sia_improvised_island_farmsteads
+					value = -1
+					owner = root
+				}
+			}
+
+			# Guaranteed rewards.
+			change_building_level_in_location = {
+				building = building_type:sia_three_sisters_fields
+				value = 2
+				owner = root
+			}
+
+			root = {
+				capital.market = {
+					add_goods_supply = {
+						goods = goods:maize
+						amount = 200
+					}
+				}
+			}
+
+			change_building_level_in_location = {
+				building = building_type:fiber_crops_farm
+				value = 1
+				owner = root
+			}
+
+			root = {
+				capital.market = {
+					add_goods_supply = {
+						goods = goods:fiber_crops
+						amount = 100
+					}
+				}
+			}
+
+			# Event 1 reward: land-use emphasis.
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_farms_household_gardens }
+				}
+				change_building_level_in_location = {
+					building = building_type:fruit_orchard
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:fruit
+							amount = 100
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_farms_common_fields }
+				}
+				change_building_level_in_location = {
+					building = building_type:sia_mixed_grain_fields
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:sturdy_grains
+							amount = 100
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_farms_meadow_rights }
+				}
+				change_building_level_in_location = {
+					building = building_type:sia_pastoral_range
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:livestock
+							amount = 100
+						}
+					}
+				}
+			}
+
+			# Event 2 reward: field-management emphasis.
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_farms_food_security }
+				}
+				change_building_level_in_location = {
+					building = building_type:sia_three_sisters_fields
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:maize
+							amount = 100
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_farms_balanced_planting }
+				}
+				change_building_level_in_location = {
+					building = building_type:fiber_crops_farm
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:fiber_crops
+							amount = 100
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_farms_strict_field_rules }
+				}
+				change_building_level_in_location = {
+					building = building_type:sia_pastoral_range
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:livestock
+							amount = 100
+						}
+					}
+				}
+			}
+
+			# Finisher modifier.
+			add_location_modifier = {
+				modifier = sia_manhattan_ordered_island_farms
+				years = -1
+				mode = replace
+			}
+		}
+
+		# Clean up chain variables.
+		remove_variable = SIA_manhattan_farms_household_gardens
+		remove_variable = SIA_manhattan_farms_common_fields
+		remove_variable = SIA_manhattan_farms_meadow_rights
+		remove_variable = SIA_manhattan_farms_food_security
+		remove_variable = SIA_manhattan_farms_balanced_planting
+		remove_variable = SIA_manhattan_farms_strict_field_rules
+		remove_variable = SIA_manhattan_event_chain_active
+	}
+}
+
+
+# The Woodlots Cannot Last
+SIA_founding_manhattan.030 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.030.title
+	desc = SIA_founding_manhattan.030.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.030.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.030.a.tt"
+		}
+		set_variable = SIA_manhattan_woodlots_building_timber
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.031
+			months = { 1 2 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.030.b
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.030.b.tt"
+		}
+		set_variable = SIA_manhattan_woodlots_coppice_rights
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.031
+			months = { 1 2 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.030.c
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.030.c.tt"
+		}
+		set_variable = SIA_manhattan_woodlots_naval_stores
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.031
+			months = { 1 2 }
+		}
+	}
+}
+
+# Sawyers, Charcoal Burners, and Common Rights
+SIA_founding_manhattan.031 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.031.title
+	desc = SIA_founding_manhattan.031.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.031.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.031.a.tt"
+		}
+		set_variable = SIA_manhattan_woodlots_private_cutters
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.032
+			months = { 3 5 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.031.b
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.031.b.tt"
+		}
+		set_variable = SIA_manhattan_woodlots_public_timber_yard
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.032
+			months = { 3 5 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.031.c
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.031.c.tt"
+		}
+		set_variable = SIA_manhattan_woodlots_charcoal_burners
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.032
+			months = { 3 5 }
+		}
+	}
+}
+
+# Woodlots Brought Under Rule
+SIA_founding_manhattan.032 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.032.title
+	desc = SIA_founding_manhattan.032.desc
+	outcome = positive
+
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.032.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.032.a.tt"
+		}
+		location:manhattan = {
+			# Replace the improvised woodlot wrapper.
+			if = {
+				limit = {
+					has_building_with_at_least_one_level = sia_improvised_woodlots
+				}
+				change_building_level_in_location = {
+					building = building_type:sia_improvised_woodlots
+					value = -1
+					owner = root
+				}
+			}
+
+			# Guaranteed rewards.
+			change_building_level_in_location = {
+				building = building_type:lumber_mill
+				value = 1
+				owner = root
+			}
+
+			root = {
+				capital.market = {
+					add_goods_supply = {
+						goods = goods:lumber
+						amount = 100
+					}
+				}
+			}
+
+			change_building_level_in_location = {
+				building = building_type:charcoal_maker
+				value = 1
+				owner = root
+			}
+
+			root = {
+				capital.market = {
+					add_goods_supply = {
+						goods = goods:coal
+						amount = 100
+					}
+				}
+			}
+
+			# Event 1 reward: primary woodlot purpose.
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_woodlots_building_timber }
+				}
+				change_building_level_in_location = {
+					building = building_type:lumber_mill
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:lumber
+							amount = 100
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_woodlots_coppice_rights }
+				}
+				change_building_level_in_location = {
+					building = building_type:charcoal_maker
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:coal
+							amount = 100
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_woodlots_naval_stores }
+				}
+				change_building_level_in_location = {
+					building = building_type:tar_kiln
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:tar
+							amount = 100
+						}
+					}
+				}
+			}
+
+			# Event 2 reward: labor and rights organization.
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_woodlots_private_cutters }
+				}
+				change_building_level_in_location = {
+					building = building_type:lumber_mill
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:lumber
+							amount = 100
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_woodlots_public_timber_yard }
+				}
+				change_building_level_in_location = {
+					building = building_type:market_warehouse
+					value = 1
+					owner = root
+				}
+			}
+
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_woodlots_charcoal_burners }
+				}
+				change_building_level_in_location = {
+					building = building_type:charcoal_maker
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:coal
+							amount = 100
+						}
+					}
+				}
+			}
+
+			# Finisher modifier.
+			add_location_modifier = {
+				modifier = sia_manhattan_managed_woodlots
+				years = -1
+				mode = replace
+			}
+		}
+
+		# Clean up chain variables.
+		remove_variable = SIA_manhattan_woodlots_building_timber
+		remove_variable = SIA_manhattan_woodlots_coppice_rights
+		remove_variable = SIA_manhattan_woodlots_naval_stores
+		remove_variable = SIA_manhattan_woodlots_private_cutters
+		remove_variable = SIA_manhattan_woodlots_public_timber_yard
+		remove_variable = SIA_manhattan_woodlots_charcoal_burners
+		remove_variable = SIA_manhattan_event_chain_active
+	}
+}
+
+
+# Clay, Marl, and Bog Ore
+SIA_founding_manhattan.040 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.040.title
+	desc = SIA_founding_manhattan.040.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.040.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.040.a.tt"
+		}
+		set_variable = SIA_manhattan_extraction_clay_pits
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.041
+			months = { 1 2 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.040.b
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.040.b.tt"
+		}
+		set_variable = SIA_manhattan_extraction_bog_ore
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.041
+			months = { 1 2 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.040.c
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.040.c.tt"
+		}
+		set_variable = SIA_manhattan_extraction_mason_yards
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.041
+			months = { 1 2 }
+		}
+	}
+}
+
+# Kilns, Pits, and Bloomery Smoke
+SIA_founding_manhattan.041 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.041.title
+	desc = SIA_founding_manhattan.041.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.041.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.041.a.tt"
+		}
+		set_variable = SIA_manhattan_extraction_household_diggings
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.042
+			months = { 3 6 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.041.b
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.041.b.tt"
+		}
+		set_variable = SIA_manhattan_extraction_public_kilns
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.042
+			months = { 3 6 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.041.c
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.041.c.tt"
+		}
+		set_variable = SIA_manhattan_extraction_bloomery_crews
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.042
+			months = { 3 6 }
+		}
+	}
+}
+
+# Clay Pits and Bog Iron Works Opened
+SIA_founding_manhattan.042 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.042.title
+	desc = SIA_founding_manhattan.042.desc
+	outcome = positive
+
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.042.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.042.a.tt"
+		}
+		location:manhattan = {
+			# Replace the improvised extraction wrapper.
+			if = {
+				limit = {
+					has_building_with_at_least_one_level = sia_improvised_clay_and_bog_iron_diggings
+				}
+				change_building_level_in_location = {
+					building = building_type:sia_improvised_clay_and_bog_iron_diggings
+					value = -1
+					owner = root
+				}
+			}
+
+			# Guaranteed rewards.
+			change_building_level_in_location = {
+				building = building_type:clay_pit
+				value = 1
+				owner = root
+			}
+
+			root = {
+				capital.market = {
+					add_goods_supply = {
+						goods = goods:clay
+						amount = 100
+					}
+				}
+			}
+
+			change_building_level_in_location = {
+				building = building_type:sia_bog_iron_works
+				value = 1
+				owner = root
+			}
+
+			root = {
+				capital.market = {
+					add_goods_supply = {
+						goods = goods:iron
+						amount = 100
+					}
+				}
+			}
+
+			change_building_level_in_location = {
+				building = building_type:mason
+				value = 1
+				owner = root
+			}
+
+			root = {
+				capital.market = {
+					add_goods_supply = {
+						goods = goods:masonry
+						amount = 100
+					}
+				}
+			}
+
+			# Event 1 reward: extraction emphasis.
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_extraction_clay_pits }
+				}
+				change_building_level_in_location = {
+					building = building_type:clay_pit
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:clay
+							amount = 100
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_extraction_bog_ore }
+				}
+				change_building_level_in_location = {
+					building = building_type:sia_bog_iron_works
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:iron
+							amount = 100
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_extraction_mason_yards }
+				}
+				change_building_level_in_location = {
+					building = building_type:mason
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:masonry
+							amount = 100
+						}
+					}
+				}
+			}
+
+			# Event 2 reward: organization method.
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_extraction_household_diggings }
+				}
+				change_building_level_in_location = {
+					building = building_type:clay_pit
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:clay
+							amount = 100
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_extraction_public_kilns }
+				}
+				change_building_level_in_location = {
+					building = building_type:mason
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:masonry
+							amount = 100
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_extraction_bloomery_crews }
+				}
+				change_building_level_in_location = {
+					building = building_type:sia_bog_iron_works
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:iron
+							amount = 100
+						}
+					}
+				}
+			}
+
+			# Finisher modifier.
+			add_location_modifier = {
+				modifier = sia_manhattan_opened_clay_and_bog_iron_works
+				years = -1
+				mode = replace
+			}
+		}
+
+		# End active chain lock.
+		remove_variable = SIA_manhattan_event_chain_active
+
+		# Clean up chain variables.
+		remove_variable = SIA_manhattan_extraction_clay_pits
+		remove_variable = SIA_manhattan_extraction_bog_ore
+		remove_variable = SIA_manhattan_extraction_mason_yards
+		remove_variable = SIA_manhattan_extraction_household_diggings
+		remove_variable = SIA_manhattan_extraction_public_kilns
+		remove_variable = SIA_manhattan_extraction_bloomery_crews
+	}
+}
+
+
+# The Shore Must Work
+SIA_founding_manhattan.050 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.050.title
+	desc = SIA_founding_manhattan.050.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.050.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.050.a.tt"
+		}
+		set_variable = SIA_manhattan_shore_fish
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.051
+			months = { 1 2 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.050.b
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.050.b.tt"
+		}
+		set_variable = SIA_manhattan_shore_salt
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.051
+			months = { 1 2 }
+		}
+	}
+}
+
+# Nets, Pans, and Shore Rights
+SIA_founding_manhattan.051 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.051.title
+	desc = SIA_founding_manhattan.051.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.051.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.051.a.tt"
+		}
+		set_variable = SIA_manhattan_shore_fishing_crews
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.052
+			months = { 3 5 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.051.b
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.051.b.tt"
+		}
+		set_variable = SIA_manhattan_shore_salt_works
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.052
+			months = { 3 5 }
+		}
+	}
+}
+
+# The Shore Economy Developed
+SIA_founding_manhattan.052 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.052.title
+	desc = SIA_founding_manhattan.052.desc
+	outcome = positive
+
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.052.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.052.a.tt"
+		}
+		location:manhattan = {
+			# Replace the improvised shore wrapper.
+			if = {
+				limit = {
+					has_building_with_at_least_one_level = sia_improvised_shore_camps
+				}
+				change_building_level_in_location = {
+					building = building_type:sia_improvised_shore_camps
+					value = -1
+					owner = root
+				}
+			}
+
+			# Guaranteed rewards.
+			change_building_level_in_location = {
+				building = building_type:sia_coastal_fisheries
+				value = 1
+				owner = root
+			}
+
+			root = {
+				capital.market = {
+					add_goods_supply = {
+						goods = goods:fish
+						amount = 100
+					}
+				}
+			}
+
+			change_building_level_in_location = {
+				building = building_type:salt_collector
+				value = 1
+				owner = root
+			}
+
+			root = {
+				capital.market = {
+					add_goods_supply = {
+						goods = goods:salt
+						amount = 100
+					}
+				}
+			}
+
+			# Event 1 reward: first shore emphasis.
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_shore_fish }
+				}
+				change_building_level_in_location = {
+					building = building_type:sia_coastal_fisheries
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:fish
+							amount = 100
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_shore_salt }
+				}
+				change_building_level_in_location = {
+					building = building_type:salt_collector
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:salt
+							amount = 100
+						}
+					}
+				}
+			}
+
+			# Event 2 reward: organization emphasis.
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_shore_fishing_crews }
+				}
+				change_building_level_in_location = {
+					building = building_type:sia_coastal_fisheries
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:fish
+							amount = 100
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_shore_salt_works }
+				}
+				change_building_level_in_location = {
+					building = building_type:salt_collector
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:salt
+							amount = 100
+						}
+					}
+				}
+			}
+
+			# Finisher modifier.
+			add_location_modifier = {
+				modifier = sia_manhattan_developed_shore_economy
+				years = -1
+				mode = replace
+			}
+		}
+
+		# End active chain lock.
+		remove_variable = SIA_manhattan_event_chain_active
+
+		# Clean up chain variables.
+		remove_variable = SIA_manhattan_shore_fish
+		remove_variable = SIA_manhattan_shore_salt
+		remove_variable = SIA_manhattan_shore_fishing_crews
+		remove_variable = SIA_manhattan_shore_salt_works
+	}
+}
+
+
+# From Landing Place to Wharf
+SIA_founding_manhattan.060 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.060.title
+	desc = SIA_founding_manhattan.060.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.060.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.060.a.tt"
+		}
+		set_variable = SIA_manhattan_wharf_trade_path
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.061
+			months = { 1 2 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.060.b
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.060.b.tt"
+		}
+		set_variable = SIA_manhattan_wharf_production_path
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.061
+			months = { 1 2 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.060.c
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.060.c.tt"
+		}
+		set_variable = SIA_manhattan_wharf_protected_harbor_path
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.061
+			months = { 1 2 }
+		}
+	}
+}
+
+# Harbor Works and Waterfront Commitments
+SIA_founding_manhattan.061 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.061.title
+	desc = SIA_founding_manhattan.061.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.061.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.061.a.tt"
+		}
+		set_variable = SIA_manhattan_wharf_trade_commitment
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.062
+			months = { 4 8 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.061.b
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.061.b.tt"
+		}
+		set_variable = SIA_manhattan_wharf_production_commitment
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.062
+			months = { 4 8 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.061.c
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.061.c.tt"
+		}
+		set_variable = SIA_manhattan_wharf_protected_harbor_commitment
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.062
+			months = { 4 8 }
+		}
+	}
+}
+
+# The Permanent Wharf Completed
+SIA_founding_manhattan.062 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.062.title
+	desc = SIA_founding_manhattan.062.desc
+	outcome = positive
+
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.062.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.062.a.tt"
+		}
+		location:manhattan = {
+			# Replace the improvised landing wrapper.
+			if = {
+				limit = {
+					has_building_with_at_least_one_level = sia_improvised_landing_wharf
+				}
+				change_building_level_in_location = {
+					building = building_type:sia_improvised_landing_wharf
+					value = -1
+					owner = root
+				}
+			}
+
+			# Guaranteed reward: the permanent wharf itself.
+			if = {
+				limit = {
+					NOT = { has_building_with_at_least_one_level = wharf }
+				}
+				change_building_level_in_location = {
+					building = building_type:wharf
+					value = 1
+					owner = root
+				}
+			}
+
+			# Trade path: marketplace and warehouse.
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_wharf_trade_commitment }
+				}
+				change_building_level_in_location = {
+					building = building_type:marketplace
+					value = 1
+					owner = root
+				}
+				change_building_level_in_location = {
+					building = building_type:market_warehouse
+					value = 1
+					owner = root
+				}
+			}
+
+			# Production path: tar and naval supplies.
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_wharf_production_commitment }
+				}
+				change_building_level_in_location = {
+					building = building_type:tar_kiln
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:tar
+							amount = 100
+						}
+					}
+				}
+				change_building_level_in_location = {
+					building = building_type:naval_supplies_guild
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:naval_supplies
+							amount = 100
+						}
+					}
+				}
+			}
+
+			# Protected harbor path: sheltered anchorage and harbor works.
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_wharf_protected_harbor_commitment }
+					NOT = { has_building_with_at_least_one_level = protected_harbor }
+				}
+				change_building_level_in_location = {
+					building = building_type:protected_harbor
+					value = 1
+					owner = root
+				}
+			}
+
+			# Finisher modifier.
+			add_location_modifier = {
+				modifier = sia_manhattan_permanent_wharf
+				years = -1
+				mode = replace
+			}
+		}
+
+		# End active chain lock.
+		remove_variable = SIA_manhattan_event_chain_active
+
+		# Clean up chain variables.
+		remove_variable = SIA_manhattan_wharf_trade_path
+		remove_variable = SIA_manhattan_wharf_production_path
+		remove_variable = SIA_manhattan_wharf_protected_harbor_path
+		remove_variable = SIA_manhattan_wharf_trade_commitment
+		remove_variable = SIA_manhattan_wharf_production_commitment
+		remove_variable = SIA_manhattan_wharf_protected_harbor_commitment
+	}
+}
+
+
+# The Scattered Crafts Must Gather
+SIA_founding_manhattan.070 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.070.title
+	desc = SIA_founding_manhattan.070.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.070.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.070.a.tt"
+		}
+		set_variable = SIA_manhattan_workshops_tools_and_arms_priority
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.071
+			months = { 1 2 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.070.b
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.070.b.tt"
+		}
+		set_variable = SIA_manhattan_workshops_household_goods_priority
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.071
+			months = { 1 2 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.070.c
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.070.c.tt"
+		}
+		set_variable = SIA_manhattan_workshops_textiles_and_medicines_priority
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.071
+			months = { 1 2 }
+		}
+	}
+}
+
+# Beyond Repair Work
+SIA_founding_manhattan.071 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.071.title
+	desc = SIA_founding_manhattan.071.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.071.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.071.a.tt"
+		}
+		set_variable = SIA_manhattan_workshops_carpenters_added
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.072
+			months = { 3 6 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.071.b
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.071.b.tt"
+		}
+		set_variable = SIA_manhattan_workshops_papermakers_added
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.072
+			months = { 3 6 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.071.c
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.071.c.tt"
+		}
+		set_variable = SIA_manhattan_workshops_dye_makers_added
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.072
+			months = { 3 6 }
+		}
+	}
+}
+
+# Workshops Organized
+SIA_founding_manhattan.072 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.072.title
+	desc = SIA_founding_manhattan.072.desc
+	outcome = positive
+
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.072.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.072.a.tt"
+		}
+		location:manhattan = {
+			# Replace the improvised workshop wrapper.
+			if = {
+				limit = {
+					has_building_with_at_least_one_level = sia_scattered_workshops
+				}
+				change_building_level_in_location = {
+					building = building_type:sia_scattered_workshops
+					value = -1
+					owner = root
+				}
+			}
+
+			# Guaranteed workshop baseline.
+			change_building_level_in_location = {
+				building = building_type:tools_guild
+				value = 1
+				owner = root
+			}
+
+			root = {
+				capital.market = {
+					add_goods_supply = {
+						goods = goods:tools
+						amount = 100
+					}
+				}
+			}
+
+			change_building_level_in_location = {
+				building = building_type:pottery_guild
+				value = 1
+				owner = root
+			}
+
+			root = {
+				capital.market = {
+					add_goods_supply = {
+						goods = goods:pottery
+						amount = 100
+					}
+				}
+			}
+
+			change_building_level_in_location = {
+				building = building_type:tannery
+				value = 1
+				owner = root
+			}
+
+			root = {
+				capital.market = {
+					add_goods_supply = {
+						goods = goods:leather
+						amount = 100
+					}
+				}
+			}
+
+			change_building_level_in_location = {
+				building = building_type:apothecary
+				value = 1
+				owner = root
+			}
+
+			root = {
+				capital.market = {
+					add_goods_supply = {
+						goods = goods:medicaments
+						amount = 100
+					}
+				}
+			}
+
+			change_building_level_in_location = {
+				building = building_type:brewery
+				value = 1
+				owner = root
+			}
+
+			root = {
+				capital.market = {
+					add_goods_supply = {
+						goods = goods:beer
+						amount = 100
+					}
+				}
+			}
+
+			change_building_level_in_location = {
+				building = building_type:cloth_guild
+				value = 1
+				owner = root
+			}
+
+			root = {
+				capital.market = {
+					add_goods_supply = {
+						goods = goods:cloth
+						amount = 100
+					}
+				}
+			}
+
+			change_building_level_in_location = {
+				building = building_type:weapon_guild
+				value = 1
+				owner = root
+			}
+
+			root = {
+				capital.market = {
+					add_goods_supply = {
+						goods = goods:weaponry
+						amount = 100
+					}
+				}
+			}
+
+			# Event 1 reward: prioritized guaranteed industries.
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_workshops_tools_and_arms_priority }
+				}
+				change_building_level_in_location = {
+					building = building_type:tools_guild
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:tools
+							amount = 100
+						}
+					}
+				}
+				change_building_level_in_location = {
+					building = building_type:weapon_guild
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:weaponry
+							amount = 100
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_workshops_household_goods_priority }
+				}
+				change_building_level_in_location = {
+					building = building_type:pottery_guild
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:pottery
+							amount = 100
+						}
+					}
+				}
+				change_building_level_in_location = {
+					building = building_type:tannery
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:leather
+							amount = 100
+						}
+					}
+				}
+				change_building_level_in_location = {
+					building = building_type:brewery
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:beer
+							amount = 100
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_workshops_textiles_and_medicines_priority }
+				}
+				change_building_level_in_location = {
+					building = building_type:cloth_guild
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:cloth
+							amount = 100
+						}
+					}
+				}
+				change_building_level_in_location = {
+					building = building_type:apothecary
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:medicaments
+							amount = 100
+						}
+					}
+				}
+			}
+
+			# Event 2 reward: new industry beyond the guaranteed workshop baseline.
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_workshops_carpenters_added }
+				}
+				change_building_level_in_location = {
+					building = building_type:furniture_guild
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:furniture
+							amount = 100
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_workshops_papermakers_added }
+				}
+				change_building_level_in_location = {
+					building = building_type:furniture_guild
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:furniture
+							amount = 100
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_workshops_dye_makers_added }
+				}
+				change_building_level_in_location = {
+					building = building_type:dyes_guild
+					value = 1
+					owner = root
+				}
+
+				root = {
+					capital.market = {
+						add_goods_supply = {
+							goods = goods:dyes
+							amount = 100
+						}
+					}
+				}
+			}
+
+			# Finisher modifier.
+			add_location_modifier = {
+				modifier = sia_manhattan_organized_workshops
+				years = -1
+				mode = replace
+			}
+		}
+
+		# End active chain lock.
+		remove_variable = SIA_manhattan_event_chain_active
+
+		# Clean up chain variables.
+		remove_variable = SIA_manhattan_workshops_tools_and_arms_priority
+		remove_variable = SIA_manhattan_workshops_household_goods_priority
+		remove_variable = SIA_manhattan_workshops_textiles_and_medicines_priority
+		remove_variable = SIA_manhattan_workshops_carpenters_added
+		remove_variable = SIA_manhattan_workshops_papermakers_added
+		remove_variable = SIA_manhattan_workshops_dye_makers_added
+	}
+}
+
+# The Market Must Be Made
+SIA_founding_manhattan.080 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.080.title
+	desc = SIA_founding_manhattan.080.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.080.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.080.a.tt"
+		}
+		set_variable = SIA_manhattan_market_wharf_exchange
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.081
+			months = { 1 2 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.080.b
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.080.b.tt"
+		}
+		set_variable = SIA_manhattan_market_public_square
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.081
+			months = { 1 2 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.080.c
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.080.c.tt"
+		}
+		set_variable = SIA_manhattan_market_regulated_measures
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.081
+			months = { 1 2 }
+		}
+	}
+}
+
+# Who Holds the Seal?
+SIA_founding_manhattan.081 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.081.title
+	desc = SIA_founding_manhattan.081.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.081.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.081.a.tt"
+		}
+		set_variable = SIA_manhattan_government_magistrates
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.082
+			months = { 4 8 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.081.b
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.081.b.tt"
+		}
+		set_variable = SIA_manhattan_government_town_council
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.082
+			months = { 4 8 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.081.c
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.081.c.tt"
+		}
+		set_variable = SIA_manhattan_government_records_and_court
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.082
+			months = { 4 8 }
+		}
+	}
+}
+
+# Market and Government Established
+SIA_founding_manhattan.082 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.082.title
+	desc = SIA_founding_manhattan.082.desc
+	outcome = positive
+
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.082.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.082.a.tt"
+		}
+		location:manhattan = {
+			# Replace the emergency government wrapper.
+			if = {
+				limit = {
+					has_building_with_at_least_one_level = sia_emergency_government_house
+				}
+				change_building_level_in_location = {
+					building = building_type:sia_emergency_government_house
+					value = -1
+					owner = root
+				}
+			}
+
+			if = {
+				limit = {
+					NOT = { has_building_with_at_least_one_level = sia_manhattan_government_house }
+				}
+				change_building_level_in_location = {
+					building = building_type:sia_manhattan_government_house
+					value = 1
+					owner = root
+				}
+			}
+
+			# Guaranteed rewards: a permanent market and civic-commercial storage.
+			change_building_level_in_location = {
+				building = building_type:marketplace
+				value = 1
+				owner = root
+			}
+
+			change_building_level_in_location = {
+				building = building_type:market_warehouse
+				value = 1
+				owner = root
+			}
+
+			# Event 1 reward: market-order emphasis.
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_market_wharf_exchange }
+				}
+				change_building_level_in_location = {
+					building = building_type:market_warehouse
+					value = 1
+					owner = root
+				}
+			}
+
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_market_public_square }
+				}
+				change_building_level_in_location = {
+					building = building_type:marketplace
+					value = 1
+					owner = root
+				}
+			}
+
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_market_regulated_measures }
+				}
+				change_control = control_weak_bonus
+			}
+
+			# Event 2 reward: government-order emphasis.
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_government_magistrates }
+				}
+				change_control = control_weak_bonus
+			}
+
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_government_town_council }
+				}
+				change_development = development_weak_bonus
+			}
+
+			if = {
+				limit = {
+					root = { has_variable = SIA_manhattan_government_records_and_court }
+				}
+				change_control = control_weak_bonus
+			}
+
+			# Finisher modifier.
+			add_location_modifier = {
+				modifier = sia_manhattan_established_market_and_government
+				years = -1
+				mode = replace
+			}
+		}
+
+		# Country-scope choice rewards.
+		if = {
+			limit = { has_variable = SIA_manhattan_market_regulated_measures }
+			add_government_power = government_power_weak_bonus
+		}
+
+		if = {
+			limit = { has_variable = SIA_manhattan_government_magistrates }
+			add_government_power = government_power_weak_bonus
+		}
+
+		if = {
+			limit = { has_variable = SIA_manhattan_government_town_council }
+			add_stability = stability_weak_bonus
+		}
+
+		if = {
+			limit = { has_variable = SIA_manhattan_government_records_and_court }
+			add_government_power = government_power_weak_bonus
+			add_stability = stability_weak_bonus
+		}
+
+		# Clean up chain variables.
+		remove_variable = SIA_manhattan_market_wharf_exchange
+		remove_variable = SIA_manhattan_market_public_square
+		remove_variable = SIA_manhattan_market_regulated_measures
+		remove_variable = SIA_manhattan_government_magistrates
+		remove_variable = SIA_manhattan_government_town_council
+		remove_variable = SIA_manhattan_government_records_and_court
+		remove_variable = SIA_manhattan_event_chain_active
+	}
+}
+
+# The Character of the Charter
+SIA_founding_manhattan.090 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.090.title
+	desc = SIA_founding_manhattan.090.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.090.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.090.a.tt"
+		}
+		set_variable = SIA_manhattan_charter_authority_seat
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.091
+			months = { 1 2 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.090.b
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.090.b.tt"
+		}
+		set_variable = SIA_manhattan_charter_civic_district
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.091
+			months = { 1 2 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.090.c
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.090.c.tt"
+		}
+		set_variable = SIA_manhattan_charter_port_market
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.091
+			months = { 1 2 }
+		}
+	}
+}
+
+# The Government of Manhattan
+SIA_founding_manhattan.091 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.091.title
+	desc = SIA_founding_manhattan.091.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.091.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.091.a.tt"
+		}
+		set_variable = SIA_manhattan_charter_governor_council
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.092
+			months = { 4 8 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.091.b
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.091.b.tt"
+		}
+		set_variable = SIA_manhattan_charter_civic_compact
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.092
+			months = { 4 8 }
+		}
+	}
+
+	option = {
+		name = SIA_founding_manhattan.091.c
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.091.c.tt"
+		}
+		set_variable = SIA_manhattan_charter_merchant_magistracy
+
+		trigger_event_non_silently = {
+			id = SIA_founding_manhattan.092
+			months = { 4 8 }
+		}
+	}
+}
+
+# The District Chartered
+SIA_founding_manhattan.092 = {
+	hide_portraits = yes
+	type = country_event
+
+	title = SIA_founding_manhattan.092.title
+	desc = SIA_founding_manhattan.092.desc
+	outcome = positive
+
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = SIA_founding_manhattan.092.a
+		custom_tooltip = {
+		    text = "SIA_founding_manhattan.092.a.tt"
+		}
+		hidden_effect = {
+			location:manhattan = {
+				# Safety cleanup in case this was test-fired after a previous modifier was applied.
+				if = {
+					limit = { has_location_modifier = sia_manhattan_chartered_seat_of_authority }
+					remove_location_modifier = sia_manhattan_chartered_seat_of_authority
+				}
+
+				if = {
+					limit = { has_location_modifier = sia_manhattan_chartered_civic_district }
+					remove_location_modifier = sia_manhattan_chartered_civic_district
+				}
+
+				if = {
+					limit = { has_location_modifier = sia_manhattan_chartered_port_market }
+					remove_location_modifier = sia_manhattan_chartered_port_market
+				}
+
+				if = {
+					limit = {
+						root = { has_variable = SIA_manhattan_charter_authority_seat }
+					}
+					add_location_modifier = {
+						modifier = sia_manhattan_chartered_seat_of_authority
+						years = -1
+						mode = replace
+					}
+					add_location_modifier = {
+						modifier = sia_manhattan_chartered_district
+						years = -1
+						mode = replace
+					}
+				}
+
+				if = {
+					limit = {
+						root = { has_variable = SIA_manhattan_charter_civic_district }
+					}
+					add_location_modifier = {
+						modifier = sia_manhattan_chartered_civic_district
+						years = -1
+						mode = replace
+					}
+					add_location_modifier = {
+						modifier = sia_manhattan_chartered_district
+						years = -1
+						mode = replace
+					}
+				}
+
+				if = {
+					limit = {
+						root = { has_variable = SIA_manhattan_charter_port_market }
+					}
+					add_location_modifier = {
+						modifier = sia_manhattan_chartered_port_market
+						years = -1
+						mode = replace
+					}
+					add_location_modifier = {
+						modifier = sia_manhattan_chartered_district
+						years = -1
+						mode = replace
+					}
+				}
+			}
+		}
+
+		SIA_manhattan_apply_foundation_combined_modifier = yes
+
+		# Remove the temporary survivors' government, if present.
+		if = {
+			limit = {
+				has_reform = government_reform:SIA_shipwrecked_survivors_government
+			}
+			remove_reform = government_reform:SIA_shipwrecked_survivors_government
+		}
+
+		# Apply the chosen permanent government reform and rename/readjective the country.
+		if = {
+			limit = {
+				has_variable = SIA_manhattan_charter_governor_council
+			}
+
+			add_reform = government_reform:SIA_manhattan_governor_council
+			change_country_name = SIA_COUNTRY_MANHATTAN_GOVERNORATE
+			change_country_adjective = SIA_COUNTRY_MANHATTAN_ADJ
+
+			add_government_power = government_power_weak_bonus
+			location:manhattan = {
+				change_control = control_weak_bonus
+			}
+		}
+
+		if = {
+			limit = {
+				has_variable = SIA_manhattan_charter_civic_compact
+			}
+
+			add_reform = government_reform:SIA_manhattan_civic_compact
+			change_country_name = SIA_COUNTRY_MANHATTAN_COMPACT
+			change_country_adjective = SIA_COUNTRY_MANHATTAN_ADJ
+
+			add_stability = stability_weak_bonus
+			location:manhattan = {
+				change_development = development_weak_bonus
+			}
+		}
+
+		if = {
+			limit = {
+				has_variable = SIA_manhattan_charter_merchant_magistracy
+			}
+
+			add_reform = government_reform:SIA_manhattan_merchant_magistracy
+			change_country_name = SIA_COUNTRY_MANHATTAN_MAGISTRACY
+			change_country_adjective = SIA_COUNTRY_MANHATTAN_ADJ
+
+			add_gold = 10
+			location:manhattan = {
+				change_control = control_weak_bonus
+			}
+		}
+
+		# Fallback for console/testing edge cases where .092 fires without a government-choice variable.
+		if = {
+			limit = {
+				NOT = { has_variable = SIA_manhattan_charter_governor_council }
+				NOT = { has_variable = SIA_manhattan_charter_civic_compact }
+				NOT = { has_variable = SIA_manhattan_charter_merchant_magistracy }
+			}
+
+			add_reform = government_reform:SIA_manhattan_civic_compact
+			change_country_name = SIA_COUNTRY_MANHATTAN_COMPACT
+			change_country_adjective = SIA_COUNTRY_MANHATTAN_ADJ
+		}
+
+		# Clean up charter-chain variables.
+		remove_variable = SIA_manhattan_charter_authority_seat
+		remove_variable = SIA_manhattan_charter_civic_district
+		remove_variable = SIA_manhattan_charter_port_market
+		remove_variable = SIA_manhattan_charter_governor_council
+		remove_variable = SIA_manhattan_charter_civic_compact
+		remove_variable = SIA_manhattan_charter_merchant_magistracy
+		remove_variable = SIA_manhattan_event_chain_active
+	}
+}

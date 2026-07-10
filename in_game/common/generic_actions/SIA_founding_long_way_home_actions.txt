@@ -1,0 +1,338 @@
+﻿SIA_lwh_rebuild_the_waterfront = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_long_way_home_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_long_way_home_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_long_way_home_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            NOT = { has_variable = SIA_lwh_waterfront_rebuilt }
+            NOT = { has_variable = SIA_lwh_european_contact_restored }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+
+        scope:actor = {
+            gold >= 150
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            add_gold = -150
+            set_variable = SIA_lwh_waterfront_rebuilt
+            trigger_event_non_silently = SIA_founding_long_way_home.100
+            set_variable = SIA_lwh_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}
+
+SIA_lwh_exploit_the_local_waters = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_long_way_home_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_long_way_home_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_long_way_home_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            has_variable = SIA_lwh_waterfront_rebuilt
+            NOT = { has_variable = SIA_lwh_local_waters_exploited }
+            NOT = { has_variable = SIA_lwh_european_contact_restored }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+
+        scope:actor = {
+            gold >= 125
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            add_gold = -125
+            set_variable = SIA_lwh_local_waters_exploited
+            trigger_event_non_silently = SIA_founding_long_way_home.200
+            set_variable = SIA_lwh_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}
+
+SIA_lwh_charter_the_coasting_service = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_long_way_home_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_long_way_home_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_long_way_home_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            has_variable = SIA_lwh_local_waters_exploited
+            NOT = { has_variable = SIA_lwh_coasting_service_chartered }
+            NOT = { has_variable = SIA_lwh_european_contact_restored }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+
+        scope:actor = {
+            gold >= 225
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            add_gold = -225
+            set_variable = SIA_lwh_coasting_service_chartered
+            trigger_event_non_silently = SIA_founding_long_way_home.300
+            set_variable = SIA_lwh_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}
+
+SIA_lwh_build_blue_water_hulls = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_long_way_home_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_long_way_home_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_long_way_home_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            has_variable = SIA_lwh_coasting_service_chartered
+            NOT = { has_variable = SIA_lwh_blue_water_hulls_built }
+            NOT = { has_variable = SIA_lwh_european_contact_restored }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+
+        scope:actor = {
+            gold >= 400
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            add_gold = -400
+            set_variable = SIA_lwh_blue_water_hulls_built
+            trigger_event_non_silently = SIA_founding_long_way_home.400
+            set_variable = SIA_lwh_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}
+
+SIA_lwh_probe_the_north_atlantic = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_long_way_home_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_long_way_home_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_long_way_home_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            has_variable = SIA_lwh_blue_water_hulls_built
+            NOT = { has_variable = SIA_lwh_north_atlantic_probed }
+            NOT = { has_variable = SIA_lwh_european_contact_restored }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+
+        scope:actor = {
+            gold >= 275
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            add_gold = -275
+            set_variable = SIA_lwh_north_atlantic_probed
+            trigger_event_non_silently = SIA_founding_long_way_home.500
+            set_variable = SIA_lwh_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}
+
+SIA_lwh_make_the_final_leap = {
+    type = situation
+    show_message = no
+    ai_tick = never
+    automation_tick = never
+
+    select_trigger = {
+        looking_for_a = situation
+        target_flag = recipient
+        cache_targets = yes
+        max_targets_for_ui = 1
+
+        visible = {
+            this = situation:SIA_founding_long_way_home_situation
+        }
+
+        enabled = {
+            this = situation:SIA_founding_long_way_home_situation
+        }
+    }
+
+    potential = {
+        scope:recipient = situation:SIA_founding_long_way_home_situation
+        scope:actor = {
+            this = c:SWS
+            is_ai = no
+            has_variable = SIA_lwh_north_atlantic_probed
+            NOT = { has_variable = SIA_lwh_european_contact_restored }
+            NOT = { has_variable = SIA_manhattan_event_chain_active }
+            NOT = { has_variable = SIA_frontier_event_chain_active }
+            NOT = { has_variable = SIA_lwh_event_chain_active }
+        }
+    }
+
+    allow = {
+        location:manhattan = {
+            owner = scope:actor
+        }
+
+        scope:actor = {
+            gold >= 500
+        }
+    }
+
+    effect = {
+        scope:actor = {
+            add_gold = -500
+            trigger_event_non_silently = SIA_founding_long_way_home.600
+            set_variable = SIA_lwh_event_chain_active
+        }
+    }
+
+    ai_will_do = 0
+}

@@ -1,0 +1,170 @@
+﻿sia_manhattan_makeshift_district = {
+	local_monthly_development = -0.001
+	local_monthly_prosperity = -0.001
+	local_distance_from_capital_speed_propagation = -0.05
+	local_population_capacity = 0.25
+}
+
+sia_manhattan_surveyed_district = {
+	local_monthly_development = 0.001
+	local_monthly_prosperity = 0.001
+	local_distance_from_capital_speed_propagation = 0.05
+	local_population_capacity = 0.5
+	local_supply_limit_modifier = 0.025
+}
+
+sia_manhattan_chartered_district = {
+	local_monthly_development = 0.002
+	local_monthly_prosperity = 0.002
+	local_population_capacity = 1.0
+	local_supply_limit_modifier = 0.05
+	local_distance_from_capital_speed_propagation = 0.1
+}
+
+SIA_manhattan_survey_settler_compensation = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.001
+}
+
+SIA_manhattan_reserved_commons = {
+	game_data = {
+		category = location
+	}
+	local_monthly_development = 0.001
+	local_supply_limit_modifier = 0.01
+}
+
+sia_manhattan_ordered_island_farms = {
+	game_data = {
+		category = location
+	}
+	local_monthly_prosperity = 0.0005
+	local_supply_limit_modifier = 0.01
+}
+
+sia_manhattan_managed_woodlots = {
+	game_data = {
+		category = location
+	}
+	local_monthly_prosperity = 0.00025
+	local_supply_limit_modifier = 0.005
+}
+
+sia_manhattan_opened_clay_and_bog_iron_works = {
+	game_data = {
+		category = location
+	}
+	local_monthly_development = 0.00025
+	local_supply_limit_modifier = 0.005
+}
+
+sia_manhattan_developed_shore_economy = {
+	game_data = {
+		category = location
+	}
+	local_monthly_prosperity = 0.00025
+	local_supply_limit_modifier = 0.005
+}
+
+sia_manhattan_permanent_wharf = {
+	game_data = {
+		category = location
+	}
+	harbor_suitability = 0.2
+	local_supply_limit_modifier = 0.03
+	local_monthly_prosperity = 0.0005
+}
+
+sia_manhattan_organized_workshops = {
+	game_data = {
+		category = location
+	}
+	local_monthly_prosperity = 0.0005
+	local_supply_limit_modifier = 0.005
+}
+
+sia_manhattan_established_market_and_government = {
+	game_data = {
+		category = location
+	}
+
+	local_distance_from_capital_speed_propagation = 0.05
+	local_monthly_prosperity = 0.0005
+	local_monthly_development = 0.00025
+	local_supply_limit_modifier = 0.01
+}
+
+sia_manhattan_chartered_seat_of_authority = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.00075
+	local_monthly_development = 0.00025
+	local_supply_limit_modifier = 0.02
+	local_distance_from_capital_speed_propagation = 0.05
+}
+
+sia_manhattan_chartered_civic_district = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.0005
+	local_monthly_development = 0.00075
+	local_supply_limit_modifier = 0.01
+}
+
+sia_manhattan_chartered_port_market = {
+	game_data = {
+		category = location
+	}
+
+	harbor_suitability = 0.1
+	local_monthly_prosperity = 0.00075
+	local_monthly_development = 0.00025
+	local_supply_limit_modifier = 0.01
+}
+
+# Combined final situation modifiers for performance/readability
+sia_manhattan_foundation_authority_seat = {
+    game_data = {
+        category = location
+    }
+
+    harbor_suitability = 0.2
+    local_distance_from_capital_speed_propagation = 0.25
+    local_monthly_development = 0.00375
+    local_monthly_prosperity = 0.00625
+    local_population_capacity = 1.5
+    local_supply_limit_modifier = 0.165
+}
+
+sia_manhattan_foundation_civic_district = {
+    game_data = {
+        category = location
+    }
+
+    harbor_suitability = 0.2
+    local_distance_from_capital_speed_propagation = 0.2
+    local_monthly_development = 0.00425
+    local_monthly_prosperity = 0.006
+    local_population_capacity = 1.5
+    local_supply_limit_modifier = 0.155
+}
+
+sia_manhattan_foundation_port_market = {
+    game_data = {
+        category = location
+    }
+
+    harbor_suitability = 0.3
+    local_distance_from_capital_speed_propagation = 0.2
+    local_monthly_development = 0.00375
+    local_monthly_prosperity = 0.00625
+    local_population_capacity = 1.5
+    local_supply_limit_modifier = 0.155
+}

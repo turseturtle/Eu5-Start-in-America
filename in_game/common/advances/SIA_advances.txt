@@ -1,0 +1,41 @@
+﻿INJECT:agriculture_advance = {
+	unlock_building = sia_beehouse
+
+	unlock_building = sia_mixed_grain_fields
+
+	
+}
+
+INJECT:mining_advance = {
+	unlock_building = sia_amber_clay_pit
+
+}
+
+INJECT:bronze_working = {
+	unlock_building = sia_base_metal_mine
+	unlock_building = sia_mineral_streamworks
+
+
+}
+
+INJECT:iron_working = {
+	unlock_building = sia_bog_iron_works
+
+}
+
+INJECT:advanced_mining = {
+	unlock_building = sia_alum_shale_quarry
+
+	
+}
+
+INJECT:fine_metals_mining = {
+	unlock_building = sia_cinnabar_mine
+
+	
+}
+
+INJECT:ranching = {
+	unlock_building = sia_pastoral_range
+
+}
